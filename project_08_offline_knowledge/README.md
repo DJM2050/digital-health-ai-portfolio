@@ -1,6 +1,6 @@
 # Project 08 — Offline Knowledge & Job-Aid Distribution
 
-**Status:** Initial runnable implementation committed; CI verification pending. **Data mode:** synthetic only.
+**Status:** Implemented synthetic reference service; full repository CI passed, including eight Project 08 tests, bundle generation, and Qdrant integration job. [CI run 49798901648](https://github.com/DJM2050/digital-health-ai-portfolio/actions/runs/49798901648). **Data mode:** synthetic only.
 
 ## Purpose
 
