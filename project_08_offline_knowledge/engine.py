@@ -18,7 +18,7 @@ def parse_time(value: str, field: str) -> datetime:
     if result.tzinfo is None: raise BundleError(f"{field} must include a timezone")
     return result.astimezone(timezone.utc)
 def version_tuple(value: str) -> tuple[int,...]:
-    if not isinstance(value,str) or not re.fullmatch(r"0|[1-9][0-9]*(?:\.(?:0|[1-9][0-9]*)){1,2}",value):
+    if not isinstance(value,str) or not re.fullmatch(r"(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){1,2}",value):
         raise BundleError("version must be numeric major.minor or major.minor.patch")
     return tuple(int(x) for x in value.split(".")) + (0,) * (3-len(value.split(".")))
 def validate_entries(entries: list[dict]) -> list[dict]:
@@ -27,6 +27,7 @@ def validate_entries(entries: list[dict]) -> list[dict]:
     for entry in entries:
         if not isinstance(entry,dict): raise BundleError("each entry must be an object")
         required=("content_id","language","title","body","source","review_status")
+        if set(entry)!=set(required): raise BundleError("entry contains missing or unsupported fields")
         if any(not isinstance(entry.get(k),str) or not entry[k].strip() for k in required): raise BundleError("each entry requires content_id, language, title, body, source and review_status")
         if not ID.fullmatch(entry["content_id"]): raise BundleError("content_id has invalid characters or length")
         if not re.fullmatch(r"[a-z]{2,3}(?:-[A-Z]{2})?",entry["language"]): raise BundleError("language must be an explicit language code")
@@ -39,7 +40,7 @@ def validate_entries(entries: list[dict]) -> list[dict]:
     return clean
 
 def issue_bundle(*,bundle_id: str,version: str,issued_at: str,expires_at: str,content: list[dict],key_id: str,signing_key: bytes) -> dict:
-    if not ID.fullmatch(bundle_id) or not ID.fullmatch(key_id): raise BundleError("bundle_id and key_id must be safe identifiers")
+    if not isinstance(bundle_id,str) or not isinstance(key_id,str) or not ID.fullmatch(bundle_id) or not ID.fullmatch(key_id): raise BundleError("bundle_id and key_id must be safe identifiers")
     if not isinstance(signing_key,bytes) or len(signing_key)<32: raise BundleError("signing key must contain at least 32 bytes")
     version_tuple(version); issued=parse_time(issued_at,"issued_at"); expires=parse_time(expires_at,"expires_at")
     if expires<=issued: raise BundleError("expires_at must be later than issued_at")
