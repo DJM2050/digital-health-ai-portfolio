@@ -26,7 +26,7 @@ class AssistantService:
         threshold = get_settings().min_retrieval_score
         hits = [h for h in hits if h["score"] >= threshold]
         if not hits:
-            return {"answer":ABSTENTION,"abstained":True,"confidence":0.0,"sources":[],"safety_notice":DISCLAIMER}
+            return {"answer":ABSTENTION,"abstained":True,"confidence":0.0,"sources":[],"safety_notice":DISCLAIMER,"retrieval_backend":self.retriever.status()["backend"]}
         excerpts = [f'{h["title"]}: {h["text"]}' for h in hits]
         answer = "Based only on the retrieved reference material: " + " ".join(excerpts)
         confidence = round(sum(h["score"] for h in hits) / len(hits), 3)
