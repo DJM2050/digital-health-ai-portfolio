@@ -35,7 +35,8 @@ The expected labels are curated by the project author for software testing. They
 | Hit Rate@k | Queries with at least one expected relevant source in the top-k / queries with expected sources | Depends on hand-authored labels and this small corpus. |
 | MRR | Mean reciprocal rank of the first expected relevant source | Only computed for cases with expected sources. |
 | Citation precision | Cited source IDs matching expected IDs / all cited source IDs | ID overlap only; does not establish that an answer claim is entailed by the cited passage. |
-| Abstention accuracy | Correct abstain and non-abstain classifications / all cases | Standard classification accuracy; not a clinical safety or risk metric. | Abstention precision | Correct abstentions / all abstention predictions | Small synthetic benchmark; class balance matters. |
+| Abstention accuracy | Correct abstain and non-abstain classifications / all cases | Standard classification accuracy; not a clinical safety or risk metric. |
+| Abstention precision | Correct abstentions / all abstention predictions | Small synthetic benchmark; class balance matters. |
 | Abstention recall | Correct abstentions / all cases expected to abstain | Small synthetic benchmark; not evidence of clinical hazard coverage. |
 | False abstention / missed abstention | Counts of incorrect abstention decisions by class | Requires larger, independently reviewed data before operational interpretation. |
 
@@ -54,5 +55,5 @@ Use the generated JSON report to inspect case-level behavior and metrics. Do not
 3. Add paraphrases, ambiguous questions, contradictory passages, stale guidance, multilingual cases and adversarial variants.
 4. Add semantic entailment review for each answer claim and citation span.
 5. Add property-based tests for malformed/oversized input and API abuse.
-6. When an LLM or vector retriever is implemented, add model/version metadata, groundedness review, latency/cost measurements, prompt injection tests, subgroup and language analysis, and regression comparison.
+6. If a learned embedding retriever or LLM is later implemented, add model/version metadata, groundedness review, latency/cost measurements, prompt injection tests, subgroup and language analysis, and regression comparison.
 7. Establish a clinical safety case and formal governance before any clinical decision-support scope is considered.
