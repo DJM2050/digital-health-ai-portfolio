@@ -8,6 +8,7 @@ from __future__ import annotations
 import hashlib
 import math
 import uuid
+import time
 from collections import Counter
 from functools import lru_cache
 from typing import Any
@@ -39,6 +40,7 @@ class QdrantSparseRetriever:
         self.local = LocalRetriever()
         self._client = None
         self._initialized = False
+        self._last_attempt = 0.0
         self._status: dict[str, Any] = {
             "backend": "local-fallback",
             "state": "not_configured",
@@ -47,8 +49,10 @@ class QdrantSparseRetriever:
 
     def _initialize(self) -> None:
         if self._initialized:
-            return
+            if self._status.get("state") != "degraded" or time.monotonic() - self._last_attempt < 15:
+                return
         self._initialized = True
+        self._last_attempt = time.monotonic()
         settings = get_settings()
         if not settings.qdrant_url:
             return
