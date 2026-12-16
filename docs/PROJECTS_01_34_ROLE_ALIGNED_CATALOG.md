@@ -2,7 +2,7 @@
 
 **Programme:** Senior Manager, Digital Health (Ethiopia) portfolio extension  
 **Purpose:** Add role-specific engineering and delivery evidence before the existing Projects 35–51.  
-**Status at publication:** Project definitions are a delivery backlog, not a claim that all 34 systems have been implemented. Projects 01–07 have initial implementation/evidence packs; Projects 08–34 remain planned until code, tests and review evidence are committed.
+**Status at publication:** Project definitions are a delivery backlog, not a claim that all 34 systems have been implemented. Projects 01–09 have initial implementation/evidence packs; Projects 10–34 remain planned until code, tests and review evidence are committed.
 
 ## Design rules
 
@@ -26,7 +26,7 @@
 | 06 | Referral & Counter-Referral Coordination | Cross-facility workflow | Cross-system referral identity, destination acknowledgement, counter-referral, overdue queue, reconciliation and hash-chain audit | 02–03, 14–18 | **Implemented — CI passed** |
 | 07 | Supervisor Field Operations Console | Supervisor experience and operational oversight | Team workload, sync status, overdue follow-up and exception queue using synthetic records | 02, 06, 20, 23, 40 | **Implemented — CI passed** |
 | 08 | Offline Knowledge & Job-Aid Distribution | Low-connectivity access | Signed/versioned content bundles, integrity checks, expiry and offline update workflow | 36, 44 | **Implemented — CI passed** |
-| 09 | Android Device Trust & Secure Session Lifecycle | Mobile security | Token lifecycle, device binding concepts, secure logout, key rotation and lost-device response tests | 36, 42, 30 | Planned |
+| 09 | Android Device Trust & Secure Session Lifecycle | Mobile security | Device enrollment, external attestation boundary, device-bound sessions, refresh-token rotation/replay detection, logout, key rotation and lost-device revocation tests | 36, 42, 30 | **Implemented — CI pending** |
 | 10 | Multilingual Health Content Governance Studio | Amharic/Afaan Oromoo content quality | Translation workflow, reviewer roles, terminology glossary, version approval and quality checks | 44, 12 | Planned |
 | 11 | Low-Resource Speech Accessibility Lab | Voice and accessibility | Offline/online ASR-TTS benchmark harness and language-specific evaluation protocol | 10, 27 | Planned |
 | 12 | Clinical Content Versioning & Approval Registry | Content governance | Versioned content lifecycle, source provenance, approval, effective dates and rollback | 01, 10, 13 | Planned |
