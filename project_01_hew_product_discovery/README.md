@@ -133,6 +133,21 @@ Project 01 is complete as a discovery pack when:
 
 It is **not** complete as a field-validated product until authorized HEW/user research and clinical/government approvals occur.
 
+## Runnable requirements-register validator
+
+The initial product-discovery pack includes a small standard-library Python validator for the machine-readable requirement register.
+
+From the repository root:
+
+```powershell
+python -m unittest project_01_hew_product_discovery.tests.test_validate -v
+python project_01_hew_product_discovery/validate.py
+```
+
+The validator checks the register schema version, synthetic-data classification, required fields, unique requirement IDs, priority values and non-empty acceptance evidence. It intentionally does not judge whether a requirement is clinically correct, sufficiently complete or approved by stakeholders.
+
+Current register: [requirements.json](requirements.json). The automated tests cover the valid register, duplicate IDs, missing acceptance criteria, non-synthetic classification and unsupported priority values.
+
 ## Relationship to existing portfolio
 
 - Project 36 provides the current Android offline-first reference implementation.
