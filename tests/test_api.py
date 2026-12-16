@@ -17,6 +17,7 @@ def test_assistant_returns_grounded_sources():
     assert body["abstained"] is False
     assert body["sources"]
     assert body["sources"][0]["source_id"] == "IMM-001"
+    assert body["retrieval_backend"] in {"local-fallback", "qdrant-sparse"}
 
 def test_assistant_abstains_on_unrelated_question():
     response = client.post("/v1/assistant/ask", headers={"X-API-Key":KEY}, json={"question":"Explain orbital mechanics on Mars"})
@@ -31,3 +32,12 @@ def test_fhir_patient_is_synthetic_and_protected():
 def test_unknown_fhir_resource_returns_404():
     response = client.get("/v1/fhir/Patient/missing", headers={"X-API-Key":KEY})
     assert response.status_code == 404
+
+
+def test_readiness_reports_retrieval_backend_state():
+    response = client.get("/v1/ready")
+    assert response.status_code == 200
+    body = response.json()
+    assert body["status"] == "ready"
+    assert body["retrieval"] in {"local-fallback", "qdrant-sparse"}
+    assert body["retrieval_status"]["state"] in {"not_configured", "ready", "degraded"}
