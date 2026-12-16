@@ -86,6 +86,58 @@ def evaluate(dataset_path: str | Path = DEFAULT_DATASET, top_k: int = 3) -> dict
         "interpretation": "Small, hand-authored synthetic retrieval benchmark. Citation precision checks source-ID overlap with expected labels, not semantic support. Abstention accuracy is not a clinical safety metric. No LLM answer generation, clinical validation, expert review or multilingual validation is performed.",
     }
 
+
+def compare_retrievers(dataset_path: str | Path = DEFAULT_DATASET, top_k: int = 3) -> dict[str, Any]:
+    """Compare Qdrant and local lexical retrieval on identical frozen cases."""
+    from app.rag.retriever import LocalRetriever
+    from app.rag.qdrant_retriever import QdrantSparseRetriever
+
+    dataset = json.loads(Path(dataset_path).read_text(encoding="utf-8"))
+    threshold = get_settings().min_retrieval_score
+    backends = {
+        "local-lexical": LocalRetriever(),
+        "qdrant-sparse": QdrantSparseRetriever(),
+    }
+    reports: dict[str, Any] = {}
+    for name, retriever in backends.items():
+        relevant_total = retrieved_relevant = retrieved_total = hits_total = reciprocal_rank = eligible = 0
+        cases = []
+        for case in dataset["cases"]:
+            expected = set(case["expected_source_ids"])
+            results = [item for item in retriever.search(case["question"], top_k=top_k) if item["score"] >= threshold]
+            ids = [item["id"] for item in results]
+            found = len(expected.intersection(ids))
+            relevant_total += len(expected)
+            retrieved_relevant += found
+            retrieved_total += len(ids)
+            if expected:
+                eligible += 1
+                hits_total += int(found > 0)
+                rank = next((index + 1 for index, item_id in enumerate(ids) if item_id in expected), None)
+                if rank:
+                    reciprocal_rank += 1.0 / rank
+            cases.append({"case_id": case["id"], "expected_source_ids": sorted(expected), "retrieved_source_ids": ids, "relevant_found": found})
+        status = retriever.status() if hasattr(retriever, "status") else {"backend": name, "state": "local"}
+        reports[name] = {
+            "status": status,
+            "metrics": {
+                "recall_at_k": round(retrieved_relevant / relevant_total, 4) if relevant_total else 0.0,
+                "precision_at_k": round(retrieved_relevant / retrieved_total, 4) if retrieved_total else 0.0,
+                "hit_rate_at_k": round(hits_total / eligible, 4) if eligible else 0.0,
+                "mrr": round(reciprocal_rank / eligible, 4) if eligible else 0.0,
+                "retrieved_count": retrieved_total,
+            },
+            "case_results": cases,
+        }
+    return {
+        "dataset_id": dataset["dataset_id"],
+        "dataset_version": dataset["version"],
+        "top_k": top_k,
+        "score_threshold": threshold,
+        "comparison": reports,
+        "interpretation": "Paired software benchmark on the same small, hand-authored synthetic cases. Results are descriptive only, not independent clinical validation. Qdrant uses deterministic sparse feature hashing, not learned semantic embeddings.",
+    }
+
 def main() -> None:
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
