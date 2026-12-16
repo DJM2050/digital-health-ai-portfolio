@@ -45,3 +45,12 @@ def dhis2_validate(request: PayloadRequest):
 @app.post("/v1/echis/validate")
 def echis_validate(request: PayloadRequest):
     return {"system": "eCHIS", "mode": "simulated-contract-only", **validate_echis_payload(request.payload)}
+
+
+class TerminologyRequest(BaseModel):
+    local_code: str = Field(min_length=1, max_length=128)
+
+@app.post("/v1/terminology/map")
+def terminology_map(request: TerminologyRequest):
+    """Exact-match demonstration crosswalk; unknown codes are never guessed."""
+    return {"system": "LOINC", **map_local_code(request.local_code)}
