@@ -25,7 +25,7 @@
 | 05 | Immunization Session & Defaulter Follow-up | Programme workflow and analytics | Approved-profile metadata, session planning, synthetic booking, attendance, missed-visit work queue and aggregate indicators | 02, 23 | **Implemented — CI passed** |
 | 06 | Referral & Counter-Referral Coordination | Cross-facility workflow | Cross-system referral identity, destination acknowledgement, counter-referral, overdue queue, reconciliation and hash-chain audit | 02–03, 14–18 | **Implemented — CI passed** |
 | 07 | Supervisor Field Operations Console | Supervisor experience and operational oversight | Team workload, sync status, overdue follow-up and exception queue using synthetic records | 02, 06, 20, 23, 40 | **Implemented — CI passed** |
-| 08 | Offline Knowledge & Job-Aid Distribution | Low-connectivity access | Signed/versioned content bundles, integrity checks, expiry and offline update workflow | 36, 44 | Planned |
+| 08 | Offline Knowledge & Job-Aid Distribution | Low-connectivity access | Signed/versioned content bundles, integrity checks, expiry and offline update workflow | 36, 44 | **Implemented — CI pending** |
 | 09 | Android Device Trust & Secure Session Lifecycle | Mobile security | Token lifecycle, device binding concepts, secure logout, key rotation and lost-device response tests | 36, 42, 30 | Planned |
 | 10 | Multilingual Health Content Governance Studio | Amharic/Afaan Oromoo content quality | Translation workflow, reviewer roles, terminology glossary, version approval and quality checks | 44, 12 | Planned |
 | 11 | Low-Resource Speech Accessibility Lab | Voice and accessibility | Offline/online ASR-TTS benchmark harness and language-specific evaluation protocol | 10, 27 | Planned |
