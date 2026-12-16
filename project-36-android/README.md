@@ -15,7 +15,7 @@
 - Retry for network/transient server failures.
 - Terminal 4xx failures are marked failed and removed from automatic retry.
 - JVM unit tests for accepted, duplicate, conflict and retry state transitions.
-- Android instrumentation test is authored for encrypted payload and outbox persistence after Room database close/reopen; execution remains unverified until a stable emulator/device run completes.
+- Android instrumentation test now exercises encrypted payload and durable outbox persistence across Room database close/reopen; execution remains unverified until a stable emulator run completes.
 
 ## Build and test
 
