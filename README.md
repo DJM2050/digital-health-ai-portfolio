@@ -50,7 +50,7 @@ A new 34-project programme extends the portfolio with frontline product discover
 - **[Project 04 — Child Health & Integrated Community Case Workflow](project_04_child_health/README.md)** — synthetic child-health case lifecycle, human-entered escalation request, facility handoff, follow-up and tamper-evident audit.
 - **[Project 05 — Immunization Session & Defaulter Follow-up Operations](project_05_immunization_ops/README.md)** — schedule-profile governance metadata, session capacity, synthetic appointment booking, attendance and missed-visit work queue.
 
-**Status discipline:** Projects 01–04 have committed evidence packs; Projects 02–04 have passed repository CI. Project 05 is implemented and awaiting CI validation. Projects 06–34 remain planned and are not represented as completed implementations. The series is intentionally designed to reuse Projects 35–51 and the companion AI/ML portfolio rather than duplicate existing components.
+**Status discipline:** Projects 01–05 have committed evidence packs; Projects 02–05 have passed repository CI. Projects 06–34 remain planned and are not represented as completed implementations. The series is intentionally designed to reuse Projects 35–51 and the companion AI/ML portfolio rather than duplicate existing components.
 
 The 34 projects are organized into four delivery waves: (A) frontline product and workflow foundation, (B) content/clinical safety/interoperability, (C) data/analytics/AI assurance, and (D) security/deployment/quality/adoption.
 
