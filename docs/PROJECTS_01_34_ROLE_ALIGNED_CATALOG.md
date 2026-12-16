@@ -2,7 +2,7 @@
 
 **Programme:** Senior Manager, Digital Health (Ethiopia) portfolio extension  
 **Purpose:** Add role-specific engineering and delivery evidence before the existing Projects 35–51.  
-**Status at publication:** Project definitions are a delivery backlog, not a claim that all 34 systems have been implemented. Projects 01–12 have initial implementation/evidence packs; Projects 13–34 remain planned until code, tests and review evidence are committed.
+**Status at publication:** Project definitions are a delivery backlog, not a claim that all 34 systems have been implemented. Projects 01–13 have initial implementation/evidence packs; Projects 14–34 remain planned until code, tests and review evidence are committed.
 
 ## Design rules
 
@@ -30,7 +30,7 @@
 | 10 | Multilingual Health Content Governance Studio | Amharic/Afaan Oromoo content quality | Versioned source content, independent source/translation review, glossary governance, publication gates and audit history | 44, 12 | **Implemented — CI passed** |
 | 11 | Low-Resource Speech Accessibility Lab | Voice and accessibility | Unicode-aware WER/CER, per-language ASR scorecards, TTS service metadata evaluation, reproducible synthetic benchmark and evaluation protocol | 10, 27, 44 | **Implemented — CI passed** |
 | 12 | Clinical Content Versioning & Approval Registry | Content governance | Immutable release snapshots, provenance, independent approval, effective-date scheduling, retirement and audited rollback | 01, 10, 13 | **Implemented — CI pending** |
-| 13 | Clinical Safety & Hazard Analysis Workbench | Clinical governance and risk | Hazard log, misuse cases, severity/likelihood controls, safety requirements and human escalation rules | 01, 03–06, 12 | Planned |
+| 13 | Clinical Safety & Hazard Analysis Workbench | Clinical governance and risk | Structured hazard log, 5×5 illustrative risk matrix, independent control verification, risk acceptance gates, closure and hash-linked audit | 01, 03–06, 12 | **Implemented — CI pending** |
 | 14 | FHIR R4 Profile Validation Lab | Interoperability | Profile-aware validation using published StructureDefinitions and positive/negative fixtures | 37 | Planned |
 | 15 | HL7 v2-to-FHIR Mapping & Reconciliation | Interoperability engineering | Versioned ADT/ORU mapping, field-level provenance, error queue and round-trip tests | 14, 37 | Planned |
 | 16 | DHIS2 Metadata & Aggregate Exchange Sandbox | National reporting interoperability | Metadata mapping, aggregate payload validation, simulated import/export, reconciliation and retry | 37–38 | Planned |
