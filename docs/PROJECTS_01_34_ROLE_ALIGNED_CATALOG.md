@@ -2,7 +2,7 @@
 
 **Programme:** Senior Manager, Digital Health (Ethiopia) portfolio extension  
 **Purpose:** Add role-specific engineering and delivery evidence before the existing Projects 35–51.  
-**Status at publication:** Project definitions are a delivery backlog, not a claim that all 34 systems have been implemented. Project 01 has an initial product-discovery evidence pack; all other projects remain planned until code, tests and review evidence are committed.
+**Status at publication:** Project definitions are a delivery backlog, not a claim that all 34 systems have been implemented. Projects 01–02 have initial evidence packs; Projects 03–34 remain planned until code, tests and review evidence are committed.
 
 ## Design rules
 
@@ -19,7 +19,7 @@
 | ID | Project | Main role capability | Planned deliverable / acceptance evidence | Dependency / relationship | Status |
 |---|---|---|---|---|---|
 | 01 | HEW Assist Product Discovery & Workflow Workbench | Product discovery, requirements, stakeholder alignment | Product charter, HEW personas, service blueprint, workflow maps, prioritized backlog, acceptance criteria and traceability | Foundation for 02–08 and 12–13 | **Evidence pack started** |
-| 02 | HEW Task & Encounter Workflow Engine | Frontline digital product engineering | Configurable encounter state machine, validation, save/resume, audit and workflow tests | 01, 36, 42 | Planned |
+| 02 | HEW Task & Encounter Workflow Engine | Frontline digital product engineering | SQLite-backed state machine, role-scoped transitions, save/resume, optimistic concurrency, idempotency, audit and API tests | 01, 36, 42 | **Implemented — CI validation pending** |
 | 03 | Maternal & Newborn Continuity Workflow Simulator | Digital-health workflow design | Synthetic antenatal, birth, postnatal and newborn continuity pathways with referral checkpoints | 01–02, 37 | Planned |
 | 04 | Child Health & Integrated Community Case Workflow | HEP/HEW workflow coverage | Synthetic child-health workflow, danger-sign escalation boundary, follow-up and audit trail | 01–02, 13 | Planned |
 | 05 | Immunization Session & Defaulter Follow-up | Programme workflow and analytics | Session planning, dose schedule rules, missed-visit work queue and aggregate indicators | 02, 23 | Planned |
