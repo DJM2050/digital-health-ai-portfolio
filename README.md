@@ -52,7 +52,7 @@ A new 34-project programme extends the portfolio with frontline product discover
 - **[Project 05 — Immunization Session & Defaulter Follow-up Operations](project_05_immunization_ops/README.md)** — schedule-profile governance metadata, session capacity, synthetic appointment booking, attendance and missed-visit work queue.
 - **[Project 06 — Referral & Counter-Referral Coordination](project_06_referral_coordination/README.md)** — cross-facility referral identity, destination acknowledgement, counter-referral, overdue queue and reconciliation ledger.
 
-**Status discipline:** Projects 01–05 have committed evidence packs; Projects 02–05 have passed repository CI. Project 06 is implemented and awaiting CI validation. Projects 07–34 remain planned and are not represented as completed implementations. The series is intentionally designed to reuse Projects 35–51 and the companion AI/ML portfolio rather than duplicate existing components.
+**Status discipline:** Projects 01–06 have committed evidence packs; Projects 02–06 have passed repository CI. Projects 07–34 remain planned and are not represented as completed implementations. The series is intentionally designed to reuse Projects 35–51 and the companion AI/ML portfolio rather than duplicate existing components.
 
 The 34 projects are organized into four delivery waves: (A) frontline product and workflow foundation, (B) content/clinical safety/interoperability, (C) data/analytics/AI assurance, and (D) security/deployment/quality/adoption.
 
