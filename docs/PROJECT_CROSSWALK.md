@@ -48,8 +48,8 @@ The companion portfolio contains 34 standalone projects and 35 runnable demonstr
 | Project | Capability | Current evidence | Boundary |
 |---|---|---|---|
 | 35 | Digital-health AI assistant and evaluation | FastAPI service, lexical retrieval, synthetic FHIR fixtures, abstention, 10-case benchmark and CI evaluation report | Not a validated clinical LLM; Qdrant is not wired into retrieval; interoperability adapters are stubs. |
-| 36 | Offline-first Android workflow | Kotlin, Room, encrypted payloads, durable outbox, WorkManager, idempotency and conflict state; paired with Project 42 sync endpoint | Android build, JVM tests and APK artifact pass; emulator/device persistence and live Android-to-API integration remain unverified. No field validation or production identity lifecycle. |
-| 37 | Interoperability sandbox | Lightweight FHIR checks, narrow HL7 v2 parser, DHIS2 payload checks and simulated eCHIS contract | Not official profile conformance or live MoH/eCHIS integration. |
+| 36 | Offline-first Android workflow | Kotlin, Room, encrypted payloads, durable outbox, WorkManager, idempotency and conflict state; paired with Project 42 sync endpoint | Android JVM tests, debug APK assembly, verification and artifact upload pass. The first Android 35 emulator attempt timed out before device boot; an Android 34 / 4 GB retry is queued. Emulator/device persistence and live Android-to-API integration remain unverified. No field validation or production identity lifecycle. |
+| 37 | Interoperability sandbox | Lightweight FHIR checks, narrow HL7 v2 parser, DHIS2 payload checks, simulated eCHIS contract, and exact-match four-entry local-code-to-LOINC crosswalk exposed by API | Not official profile conformance or live MoH/eCHIS integration. |
 | 38 | Public-health data engineering | Synthetic ETL, validation, SQLite, regional aggregation and time-aware baseline evaluation | Aggregate synthetic data; no production feed or validated forecast. |
 | 39 | AI quality and governance control plane | Combines Project 35 evaluation and Project 38 quality counts into release-control assessment; fails closed on unavailable lineage/completeness evidence | Synthetic evidence only; not clinical/regulatory approval. Human approval remains mandatory. |
 | 40 | Digital health engineering and assurance dashboard | Consolidates synthetic AI, analytics and governance outputs into a local review dashboard | Static/local evidence viewer; no live telemetry or production health data. |
@@ -69,7 +69,7 @@ The companion portfolio contains 34 standalone projects and 35 runnable demonstr
 Project 35 is the digital-health reference application. The companion projects supply reusable engineering patterns:
 - Project 35 references 19/34 for retrieval, 04/18 for evaluation, 25/26 for privacy/safety, 33 for platform integration and 21/22 for monitoring/model lifecycle.
 - An offline-first Android demonstration should consume the same synthetic workflow contracts.
-- Project 37 now provides initial lightweight FHIR structural checks, a narrow HL7 v2 parser, DHIS2 payload-shape validation and a simulated eCHIS contract; official conformance and live exchange remain gaps.
+- Project 37 provides lightweight FHIR structural checks, a narrow HL7 v2 parser, DHIS2 payload-shape validation, a simulated eCHIS contract and an exact-match four-entry demonstration LOINC crosswalk. Official conformance, national terminology governance and live exchange remain gaps.
 - Project 38 reuses 21/29/32 patterns for reproducible analytics and time-series evaluation. Project 39 consolidates Project 35 and 38 evidence into explicit governance controls. Project 40 makes the evidence reviewable; Project 41 provides the integration façade; Project 42 supplies the durable sync endpoint and conflict semantics for Project 36.
 - Do not copy all 34 projects into this repository. Link to their exact directories in the companion repository.
 
