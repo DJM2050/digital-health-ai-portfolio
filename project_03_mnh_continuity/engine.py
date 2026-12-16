@@ -97,9 +97,13 @@ class ContinuityStore:
             raise ContinuityError("occurred_at must be an ISO-8601 timestamp")
         if parsed.tzinfo is None:
             raise ContinuityError("occurred_at must include a timezone")
-        existing = db.execute("SELECT event_id, event_hash FROM events WHERE event_key=?", (event_key,)).fetchone()
+        existing = db.execute("SELECT * FROM events WHERE event_key=?", (event_key,)).fetchone()
         if existing:
-            return dict(existing)
+            requested = (case_id, event_type, occurred_at, actor_id, actor_role, referral_id, referral_status)
+            recorded = tuple(existing[key] for key in ("case_id", "event_type", "occurred_at", "actor_id", "actor_role", "referral_id", "referral_status"))
+            if requested != recorded:
+                raise ContinuityError("idempotency key was already used for a different event request")
+            return {"event_id": existing["event_id"], "event_hash": existing["event_hash"]}
         if not db.execute("SELECT 1 FROM cases WHERE case_id=?", (case_id,)).fetchone():
             raise ContinuityError("case not found")
         previous = db.execute("SELECT event_hash FROM events WHERE case_id=? ORDER BY rowid DESC LIMIT 1", (case_id,)).fetchone()
@@ -151,8 +155,11 @@ class ContinuityStore:
             raise ContinuityError("invalid referral target status")
         with self._connect() as db:
             db.execute("BEGIN IMMEDIATE")
-            replay = db.execute("SELECT event_id, event_hash FROM events WHERE event_key=?", (event_key,)).fetchone()
+            replay = db.execute("SELECT * FROM events WHERE event_key=?", (event_key,)).fetchone()
             if replay:
+                if (replay["referral_id"], replay["event_type"], replay["actor_id"], replay["actor_role"], replay["occurred_at"]) != (referral_id, event_for[target], actor_id, actor_role, occurred_at):
+                    db.rollback()
+                    raise ContinuityError("idempotency key was already used for a different referral transition")
                 row = db.execute("SELECT * FROM referrals WHERE referral_id=?", (referral_id,)).fetchone()
                 db.commit()
                 return dict(row) if row else None
