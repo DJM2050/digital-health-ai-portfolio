@@ -1,6 +1,6 @@
 # Project 16 — DHIS2 Metadata & Aggregate Exchange Sandbox
 
-**Status:** Implemented synthetic exchange reference service; CI validation pending. **Data mode:** synthetic mock metadata and aggregate values only.
+**Status:** Implemented synthetic exchange reference service; repository CI passed (run 49815856288). **Data mode:** synthetic mock metadata and aggregate values only.
 
 ## Purpose
 Demonstrate governed aggregate-data exchange patterns without connecting to a live DHIS2 instance. The project adds a versioned mock metadata catalog, dataset/org-unit/data-element validation, monthly period checks, duplicate-key detection, idempotent import, normalized export and source-to-aggregate reconciliation.
