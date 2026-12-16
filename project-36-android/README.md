@@ -1,0 +1,50 @@
+# Project 36 — Offline-First Community Health Worker Workflow
+**Status: WAITING —** initial Android implementation and build/unit-test evidence exist, but emulator instrumentation has not been completed reliably because the hosted Android emulator failed to boot. Do not treat Project 36 as end-to-end complete; synthetic-data demonstration only.  
+**Stack:** Kotlin, Android API 26+, Room, WorkManager, Android Keystore AES-GCM.
+
+## Implemented
+- Synthetic home-visit workflow capture.
+- Offline Room persistence.
+- AES-GCM payload encryption with non-exportable Android Keystore key.
+- Transactional local record and durable outbox creation.
+- Distinct stable encounter ID and idempotency UUID; retries reuse the same outbox key.
+- Network-constrained WorkManager synchronization.
+- Project 42-compatible JSON contract at `/api/v1/encounters`.
+- Short-lived demo bearer token encrypted in app-private preferences using a separate Android Keystore AES-GCM key; token is not embedded in BuildConfig.
+- HTTP 409 conflict state; no silent last-write-wins.
+- Retry for network/transient server failures.
+- Terminal 4xx failures are marked failed and removed from automatic retry.
+- JVM unit tests for accepted, duplicate, conflict and retry state transitions.
+- Android instrumentation test is authored for encrypted payload and outbox persistence after Room database close/reopen; execution remains unverified until a stable emulator/device run completes.
+
+## Build and test
+
+Requirements: JDK 17, Android SDK Platform 35, Gradle 8.9+.
+
+```bash
+gradle testDebugUnitTest
+gradle connectedDebugAndroidTest
+gradle assembleDebug
+```
+
+The default endpoint is deliberately `https://example.invalid`. Configure `SYNC_BASE_URL` to a controlled test service before network testing. See [SYNC_CONTRACT.md](SYNC_CONTRACT.md). The matching server implementation is [Project 42](../project_42_sync_service/README.md).
+
+## Current limitations
+- Emulator instrumentation is pending verification. Even after local instrumentation passes, full network synchronization against Project 42, interrupted-network recovery and device testing remain separate acceptance gates.
+- No production identity provider, token refresh, expiry, revocation or device/user authorization.
+- The Android adapter currently supports new-record submission and exact replay; updating an existing record using server versions is not implemented.
+- Conflict is surfaced, not resolved; no supervisor queue.
+- No periodic sync, content-pack download, localization or accessibility audit.
+- Only payload fields are encrypted; Room metadata is not protected by SQLCipher.
+- Device airplane-mode transitions, force-stop/reboot recovery, live API integration, migration, security and performance tests remain outstanding.
+- English-only, one synthetic workflow; not field-ready.
+- Not connected to EPHI, MoH, eCHIS, DHIS2 or Last Mile Health.
+- Not a clinical tool; no diagnosis, triage, prescribing or patient-care decisions.
+
+## Safety and privacy
+Synthetic data only. Never enter patient names, phone numbers, national identifiers, real clinical notes or other personal data. Production use requires security, clinical governance, legal/data-controller approval and validated field testing.
+
+
+## Completion gate
+
+Project 36 stays **WAITING** until the Android CI workflow can boot a supported emulator and pass the instrumentation suite, followed by an end-to-end Android worker → Project 42 API synchronization test using synthetic records. APK assembly or JVM unit tests alone do not satisfy this gate. No public endpoint, production API or user-provided APK is required; the integration can use the repository's local synthetic service and test fixtures.

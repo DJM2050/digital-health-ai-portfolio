@@ -1,0 +1,19 @@
+services:
+  project51:
+    build:
+      context: .
+      dockerfile: project_51_end_to_end_workflow/Dockerfile
+    image: project51-digital-health-workflow:local
+    ports:
+      - "127.0.0.1:8051:8051"
+    environment:
+      PROJECT51_SYNC_DATABASE_PATH: /data/project51-sync.sqlite3
+      PROJECT51_GATEWAY_AUDIT_DATABASE_PATH: /data/project51-gateway-audit.sqlite3
+      PROJECT51_WORKFLOW_DATABASE_PATH: /data/project51-workflow-ledger.sqlite3
+      PROJECT51_SYNC_API_TOKEN: ${PROJECT51_SYNC_API_TOKEN:-project51-synthetic-token}
+      PROJECT51_WORKFLOW_API_TOKEN: ${PROJECT51_WORKFLOW_API_TOKEN:?Set PROJECT51_WORKFLOW_API_TOKEN before starting the service}
+    volumes:
+      - project51-data:/data
+    restart: unless-stopped
+volumes:
+  project51-data:

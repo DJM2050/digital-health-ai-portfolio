@@ -1,0 +1,77 @@
+{
+  "sync_record": {
+    "id": "synthetic-encounter-local-001",
+    "workflow_type": "community_followup",
+    "facility_code": "SYN-FAC-01",
+    "captured_at_epoch_ms": 1797331200000,
+    "payload": {
+      "visit_type": "routine",
+      "completion": "complete"
+    }
+  },
+  "fhir_resource": {
+    "resourceType": "Observation",
+    "status": "final",
+    "code": {
+      "text": "synthetic service indicator"
+    },
+    "subject": {
+      "reference": "Patient/synthetic-001"
+    }
+  },
+  "telemetry_events": [
+    {
+      "service": "sync-api",
+      "status_code": 503,
+      "latency_ms": 2400,
+      "timestamp": "2026-12-15T10:00:00Z",
+      "correlation_id": "synthetic-corr-local-001"
+    }
+  ],
+  "programme_observations": [
+    {
+      "month": "2026-12",
+      "region": "Synthetic North",
+      "facility_id": "SYN-FAC-01",
+      "indicator": "followup_completion",
+      "reported_value": "80",
+      "target_value": "90",
+      "completeness_pct": "98",
+      "reporting_delay_days": "1"
+    }
+  ],
+  "executive_evidence": {
+    "ai_evaluation": {
+      "case_count": 12,
+      "metrics": {
+        "citation_precision": 0.9,
+        "abstention_accuracy": 0.9
+      }
+    },
+    "data_quality": {
+      "input_rows": 10,
+      "accepted_rows": 10,
+      "rejected_rows": 0
+    },
+    "forecast": {
+      "series_evaluated": 4
+    },
+    "ai_governance": {
+      "decision": "HOLD_FOR_HUMAN_REVIEW",
+      "summary": {
+        "passed": 2,
+        "failed": 1
+      }
+    },
+    "operational_ml": {
+      "governance": {
+        "decision": "HOLD_FOR_HUMAN_REVIEW"
+      }
+    },
+    "operations": {
+      "incident_metrics": {
+        "active_incidents": 1
+      }
+    }
+  }
+}

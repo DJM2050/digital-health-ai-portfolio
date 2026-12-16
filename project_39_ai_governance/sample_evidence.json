@@ -1,0 +1,22 @@
+{
+  "service": "synthetic-health-knowledge-assistant",
+  "model_version": "demo-0.1.0",
+  "dataset_version": "synthetic-public-health-v1",
+  "accountable_owner": "digital-health-platform-owner",
+  "model_metrics": {
+    "recall_at_k": 0.86,
+    "abstention_accuracy": 0.95,
+    "citation_precision": 0.95
+  },
+  "data_quality": {
+    "completeness": 0.995,
+    "lineage_coverage": 1
+  },
+  "incidents": [
+    {
+      "id": "INC-001",
+      "severity": "medium",
+      "status": "closed"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+name: Project 51 End-to-End Integration
+on:
+  push:
+    branches:
+      - "feature/**"
+  pull_request:
+    branches:
+      - main
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run complete repository test suite
+        run: python -m pytest -q tests project-37-interoperability/tests project_38_public_health_analytics/tests project_39_ai_governance/tests project_40_dashboard/tests project_41_platform/tests project_42_sync_service/tests project_43_operational_mlops/tests project_44_multilingual_assistant/tests project_45_observability/tests project_46_control_plane/tests project_47_incident_intelligence/tests project_48_integrated_incident_pipeline/tests project_49_programme_performance/tests project_50_executive_intelligence/tests project_51_end_to_end_workflow/tests
+      - name: Build Project 51 non-root container image
+        run: docker build -f project_51_end_to_end_workflow/Dockerfile -t project51-digital-health-workflow:ci .
+      - name: Run containerized end-to-end workflow smoke test
+        env:
+          PROJECT51_WORKFLOW_API_TOKEN: project51-ci-workflow-token
+        run: |
+          DATA_DIR="$(mktemp -d)"
+          chmod 777 "$DATA_DIR"
+          docker run -d --name project51-ci -p 127.0.0.1:8051:8051 -e PROJECT51_SYNC_DATABASE_PATH=/data/project51-sync.sqlite3 -e PROJECT51_GATEWAY_AUDIT_DATABASE_PATH=/data/project51-gateway-audit.sqlite3 -e PROJECT51_WORKFLOW_DATABASE_PATH=/data/project51-workflow-ledger.sqlite3 -e PROJECT51_WORKFLOW_API_TOKEN="$PROJECT51_WORKFLOW_API_TOKEN" -v "$DATA_DIR:/data" project51-digital-health-workflow:ci
+          cleanup() { docker logs project51-ci || true; docker rm -f project51-ci || true; rm -rf "$DATA_DIR"; }
+          trap cleanup EXIT
+          for attempt in $(seq 1 30); do
+            if curl --max-time 5 -fsS http://127.0.0.1:8051/health >/dev/null; then break; fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:8051/health
+          curl --max-time 30 -fsS -X POST http://127.0.0.1:8051/v1/workflows/execute -H "Authorization: Bearer $PROJECT51_WORKFLOW_API_TOKEN" -H "X-Request-ID: project51-ci-run-001" -H "Content-Type: application/json" --data-binary @project_51_end_to_end_workflow/examples/synthetic-workflow.json > /tmp/project51-response.json
+          python -c "import json; d=json.load(open('/tmp/project51-response.json')); assert d['workflow_status']=='completed_with_human_review_boundaries'; assert len(d['trace'])==5; print({'workflow_status':d['workflow_status'],'trace_steps':len(d['trace'])})"
+          curl --max-time 10 -fsS http://127.0.0.1:8051/v1/workflows/project51-ci-run-001 -H "Authorization: Bearer $PROJECT51_WORKFLOW_API_TOKEN" > /tmp/project51-ledger.json
+          python -c "import json; d=json.load(open('/tmp/project51-ledger.json')); assert d['status']=='completed_with_human_review_boundaries'; assert d['attempt']==1; assert len([x for x in d['trace'] if x['sequence']>0])==5; assert d['integrity']['valid'] is True; print({'ledger_status':d['status'],'attempt':d['attempt'],'persisted_stages':len(d['trace'])-1,'integrity_valid':d['integrity']['valid']})"
+          curl --max-time 10 -fsS http://127.0.0.1:8051/v1/workflows/project51-ci-run-001/integrity -H "Authorization: Bearer $PROJECT51_WORKFLOW_API_TOKEN" > /tmp/project51-integrity.json
+          python -c "import json; d=json.load(open('/tmp/project51-integrity.json')); assert d['valid'] is True; assert d['event_count']==6; print({'hash_chain_valid':d['valid'],'events':d['event_count']})"
+      - name: Generate upstream synthetic evidence
+        run: |
+          python -m app.evaluation.runner --output project35-evaluation-report.json
+          python -m project_38_public_health_analytics.run --output-dir project-38-public-health-analytics/output
+          python -m project_39_ai_governance.run --project35-report project35-evaluation-report.json --project38-quality project-38-public-health-analytics/output/data_quality_report.json --accountable-owner ci-synthetic-review-owner --output project39-integrated-governance-report.json
+          python -m project_43_operational_mlops.pipeline --output-dir project_43_operational_mlops/output
+          python -m project_45_observability.run
+          python -m project_46_control_plane.run
+          python -m project_47_incident_intelligence.run
+          python -m project_48_integrated_incident_pipeline.run
+          python -m project_49_programme_performance.run
+      - name: Generate executive evidence pack
+        run: python -m project_50_executive_intelligence.run --root . --output-dir project_50_executive_intelligence/output
+      - name: Upload end-to-end evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: project-51-end-to-end-evidence
+          path: |
+            project_50_executive_intelligence/output/executive-report.json
+            project_50_executive_intelligence/output/index.html
+          if-no-files-found: error

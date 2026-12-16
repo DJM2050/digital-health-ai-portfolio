@@ -1,0 +1,65 @@
+name: CI
+on:
+  push:
+    branches: ["main", "feature/**"]
+  pull_request:
+    branches: ["main"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - run: pip install -r requirements.txt
+      - name: Run repository and Project 43 tests
+        run: python -m pytest -q tests project-37-interoperability/tests project_38_public_health_analytics/tests project_39_ai_governance/tests project_40_dashboard/tests project_41_platform/tests project_42_sync_service/tests project_43_operational_mlops/tests project_44_multilingual_assistant/tests project_45_observability/tests project_46_control_plane/tests project_47_incident_intelligence/tests project_48_integrated_incident_pipeline/tests project_49_programme_performance/tests project_50_executive_intelligence/tests project_51_end_to_end_workflow/tests
+      - name: Generate Project 35 retrieval evaluation report
+        run: python -m app.evaluation.runner --output project35-evaluation-report.json
+      - name: Generate Project 38 synthetic analytics evidence
+        run: python -m project_38_public_health_analytics.run --output-dir project-38-public-health-analytics/output
+      - name: Generate integrated Project 39 governance assessment
+        run: python -m project_39_ai_governance.run --project35-report project35-evaluation-report.json --project38-quality project-38-public-health-analytics/output/data_quality_report.json --accountable-owner ci-synthetic-review-owner --output project39-integrated-governance-report.json
+      - name: Build Project 40 dashboard data
+        run: python -m project_40_dashboard.dashboard --ai-report project35-evaluation-report.json --quality-report project-38-public-health-analytics/output/data_quality_report.json --forecast-report project-38-public-health-analytics/output/forecast_evaluation.json --governance-report project39-integrated-governance-report.json
+      - name: Generate Project 43 ML and monitoring evidence
+        run: python -m project_43_operational_mlops.pipeline --output-dir project_43_operational_mlops/output
+      - name: Generate Project 44 multilingual retrieval evaluation
+        run: python -m project_44_multilingual_assistant.evaluate
+      - name: Generate Project 45 operations observability report
+        run: python -m project_45_observability.run
+      - name: Generate Project 46 integrated control-plane evidence
+        run: python -m project_46_control_plane.run
+      - name: Generate Project 47 incident intelligence evidence
+        run: python -m project_47_incident_intelligence.run
+      - name: Validate Project 48 integrated incident pipeline
+        run: python -c "from fastapi.testclient import TestClient; from project_48_integrated_incident_pipeline.api import app; c=TestClient(app); r=c.get('/health'); assert r.status_code == 200; print(r.json())"
+      - name: Generate Project 48 integrated pipeline evidence
+        run: python -m project_48_integrated_incident_pipeline.run
+      - name: Generate Project 49 programme performance scorecard
+        run: python -m project_49_programme_performance.run
+      - name: Build Project 50 executive programme intelligence pack
+        run: python -m project_50_executive_intelligence.run --root . --output-dir project_50_executive_intelligence/output
+      - name: Validate complete Project 51 cross-service workflow
+        run: python -m pytest -q project_51_end_to_end_workflow/tests
+      - name: Upload AI evaluation, governance, dashboard, ML, multilingual and operations evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: digital-health-ai-evidence-reports
+          path: |
+            project35-evaluation-report.json
+            project39-integrated-governance-report.json
+            project_40_dashboard/dashboard-data.json
+            project_43_operational_mlops/output/model-artifact.json
+            project_43_operational_mlops/output/evaluation-report.json
+            project_44_multilingual_assistant/output/evaluation.json
+            project_45_observability/output/assessment.json
+            project_46_control_plane/output/control-plane-evidence.json
+            project_47_incident_intelligence/output/incident-intelligence-report.json
+            project_48_integrated_incident_pipeline/output/integrated-pipeline-report.json
+            project_49_programme_performance/output/programme-scorecard.json
+            project_50_executive_intelligence/output/executive-report.json
+            project_50_executive_intelligence/output/index.html
+          if-no-files-found: error

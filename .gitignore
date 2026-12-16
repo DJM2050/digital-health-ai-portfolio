@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.coverage
+htmlcov/
+*.py[cod]
+.DS_Store
+.vscode/
+.idea/
+project-38-public-health-analytics/output/

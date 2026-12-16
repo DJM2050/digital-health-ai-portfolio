@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digital Health Engineering & Assurance | Project 40</title>
+<style>
+:root{color-scheme:dark;--bg:#08111f;--panel:#111e30;--panel2:#16263b;--line:#263b54;--text:#edf4fb;--muted:#9bb0c6;--cyan:#55d6e8;--blue:#7ca9ff;--amber:#f3bd64;--red:#ff7d83;--green:#63d7a5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#173453 0,transparent 40%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1440px;margin:auto;padding:28px}.top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:24px}.eyebrow{color:var(--cyan);letter-spacing:.14em;text-transform:uppercase;font-size:11px;font-weight:700}.top h1{font-size:clamp(24px,3vw,38px);line-height:1.1;margin:8px 0}.sub{color:var(--muted);max-width:760px}.tag{border:1px solid #856a3e;color:var(--amber);padding:7px 11px;border-radius:999px;font-size:11px;white-space:nowrap}
+.grid{display:grid;gap:14px}.kpis{grid-template-columns:repeat(6,minmax(0,1fr));margin:20px 0}.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:17px;min-width:0}.metric-label{color:var(--muted);font-size:12px}.metric{font-size:28px;font-weight:750;letter-spacing:-.04em;margin-top:8px}.metric small{font-size:12px;color:var(--muted);font-weight:500}.layout{grid-template-columns:1.15fr .85fr}.section-title{font-size:15px;margin:0 0 14px}.barrow{display:grid;grid-template-columns:140px 1fr 52px;gap:10px;align-items:center;margin:12px 0}.track{height:9px;background:#26384d;border-radius:20px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--blue));border-radius:20px}.fill.bad{background:var(--red)}.decision{display:flex;align-items:center;gap:12px;padding:13px;border-radius:10px;background:#30271d;border:1px solid #6b5533;margin-bottom:15px}.decision strong{color:var(--amber)}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:600}.pill{border:1px solid var(--line);padding:3px 7px;border-radius:99px;font-size:10px}.pill.fail{color:var(--red);border-color:#70414b}.pill.pass{color:var(--green);border-color:#356957}.foot{color:var(--muted);font-size:11px;margin:22px 2px}.error{color:var(--red)}.controls{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:22px 0 8px;color:var(--muted);font-size:11px}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}}@media(max-width:760px){main{padding:16px}.top{display:block}.tag{display:inline-block;margin-top:12px}.kpis{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.barrow{grid-template-columns:110px 1fr 45px}.metric{font-size:24px}}
+</style></head>
+<body><main>
+<header class="top"><div><div class="eyebrow">Project 40 · Digital Health Portfolio</div><h1>Engineering & Assurance Dashboard</h1><div class="sub">A consolidated view of AI evaluation, public-health data engineering, forecast-baseline diagnostics and AI governance evidence from Projects 35, 38 and 39.</div></div><div class="tag">SYNTHETIC DEMONSTRATION DATA</div></header>
+<div id="state" class="sub">Loading generated evidence…</div>
+<section id="kpis" class="grid kpis"></section>
+<section class="grid layout">
+<div class="card"><h2 class="section-title">AI evaluation profile</h2><div id="ai-bars"></div><p class="foot">Recall, precision and citation metrics are benchmark measures. Citation precision is source-ID overlap, not semantic entailment.</p></div>
+<div class="card"><h2 class="section-title">Governance release assessment</h2><div id="decision"></div><div id="controls"></div><p class="foot">A passing automated assessment is eligibility for human approval only. It never authorizes release.</p></div>
+</section>
+<section class="card" style="margin-top:14px"><h2 class="section-title">Regional forecast-baseline diagnostics</h2><div class="table-wrap"><table><thead><tr><th>Region</th><th>Indicator</th><th>Test samples</th><th>MAE</th><th>RMSE</th><th>WAPE</th></tr></thead><tbody id="forecast"></tbody></table></div><p class="foot">Rolling moving-average baseline on synthetic aggregate indicators; not a validated planning forecast.</p></section>
+<section class="card" style="margin-top:14px"><h2 class="section-title">Evidence guardrails</h2><ul id="guardrails"></ul></section>
+<div class="controls"><span id="generated"></span><span>Project 40 · static evidence viewer</span></div>
+</main>
+<script>
+const fmt=(v,p=2)=>Number.isFinite(Number(v))?(Number(v)*100).toFixed(p)+'%':'—';
+const num=(v)=>Number.isFinite(Number(v))?Number(v).toFixed(3):'—';
+function metric(label,value,sub=''){return '<div class="card"><div class="metric-label">'+label+'</div><div class="metric">'+value+'</div><div class="metric-label">'+sub+'</div></div>'}
+function bar(label,value){const n=Math.max(0,Math.min(1,Number(value)||0));return '<div class="barrow"><span>'+label+'</span><div class="track"><div class="fill" style="width:'+(n*100)+'%"></div></div><b>'+fmt(n,1)+'</b></div>'}
+async function load(){try{const r=await fetch('./dashboard-data.json',{cache:'no-store'});if(!r.ok)throw new Error('dashboard-data.json not found; run the Project 40 data builder first.');const d=await r.json();const k=d.kpis;
+document.getElementById('state').textContent='Evidence loaded · '+d.evidence_class+' · '+(d.ai_evaluation.case_count??'—')+' AI benchmark cases';
+document.getElementById('kpis').innerHTML=[
+metric('AI retrieval recall',fmt(k.ai_recall_at_k,1),'Recall@k'),
+metric('Citation precision',fmt(k.citation_precision,1),'Source-ID overlap'),
+metric('Data acceptance',fmt(k.data_acceptance_rate,1),k.data_accepted_rows+' / '+k.data_input_rows+' rows'),
+metric('Forecast series',String(k.forecast_series_evaluated),'Synthetic region / indicator series'),
+metric('Governance controls passed',String(k.governance_controls_passed),'Automated checks'),
+metric('Governance controls failed',String(k.governance_controls_failed),'Includes unavailable evidence')
+].join('');
+document.getElementById('ai-bars').innerHTML=bar('Recall@k',k.ai_recall_at_k)+bar('Precision@k',k.ai_precision_at_k)+bar('MRR',k.ai_mrr)+bar('Citation precision',k.citation_precision)+bar('Abstention accuracy',k.abstention_accuracy);
+const g=d.governance;document.getElementById('decision').innerHTML='<div class="decision"><span>●</span><div><strong>'+g.decision+'</strong><div class="metric-label">'+g.summary.passed+' passed · '+g.summary.failed+' failed</div></div></div>';
+document.getElementById('controls').innerHTML=g.controls.map(c=>'<div class="barrow"><span>'+c.control_id+'</span><span>'+c.area+'</span><span class="pill '+(c.status==='PASS'?'pass':'fail')+'">'+c.status+'</span></div>').join('');
+document.getElementById('forecast').innerHTML=d.regional_forecast_errors.map(x=>'<tr><td>'+x.region+'</td><td>'+x.indicator+'</td><td>'+x.n+'</td><td>'+num(x.mae)+'</td><td>'+num(x.rmse)+'</td><td>'+Number(x.wape_pct).toFixed(2)+'%</td></tr>').join('');
+document.getElementById('guardrails').innerHTML=d.guardrails.map(x=>'<li>'+x+'</li>').join('');
+document.getElementById('generated').textContent='Evidence generated: '+(d.generated_at||'timestamp not supplied');
+}catch(e){document.getElementById('state').innerHTML='<span class="error">'+e.message+'</span>'}}
+load();
+</script></body></html>
