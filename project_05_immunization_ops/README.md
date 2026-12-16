@@ -1,6 +1,6 @@
 # Project 05 — Immunization Session & Defaulter Follow-up Operations
 
-**Status:** Implemented synthetic reference service; automated verification pending CI. **Data mode:** synthetic only.
+**Status:** Implemented synthetic reference service; repository CI passed, including profile governance, session capacity, booking, attendance, missed-visit and API tests. **Data mode:** synthetic only.
 
 ## What it demonstrates
 Configuration-driven programme operations: approved schedule-profile metadata, session planning, synthetic appointment booking, attendance capture, missed-visit work queue and aggregate operational indicators.
