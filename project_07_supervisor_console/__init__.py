@@ -1,0 +1,1 @@
+"""Supervisor console reference implementation."""
