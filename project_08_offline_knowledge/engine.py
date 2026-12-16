@@ -18,9 +18,9 @@ def parse_time(value: str, field: str) -> datetime:
     if result.tzinfo is None: raise BundleError(f"{field} must include a timezone")
     return result.astimezone(timezone.utc)
 def version_tuple(value: str) -> tuple[int,...]:
-    if not isinstance(value,str) or not re.fullmatch(r"0|[1-9][0-9]*(?:\\.(?:0|[1-9][0-9]*)){1,2}",value):
+    if not isinstance(value,str) or not re.fullmatch(r"0|[1-9][0-9]*(?:\.(?:0|[1-9][0-9]*)){1,2}",value):
         raise BundleError("version must be numeric major.minor or major.minor.patch")
-    return tuple(int(x) for x in value.split("."))
+    return tuple(int(x) for x in value.split(".")) + (0,) * (3-len(value.split(".")))
 def validate_entries(entries: list[dict]) -> list[dict]:
     if not isinstance(entries,list) or not entries or len(entries)>2000: raise BundleError("entries must contain 1 to 2000 records")
     seen=set(); clean=[]
@@ -76,7 +76,7 @@ def install_bundle(bundle: dict, *, keyring: dict[str,bytes], now: str, destinat
     current_version=prior.get("version") if isinstance(prior,dict) else None
     result=verify_bundle(bundle,keyring=keyring,now=now,installed_version=current_version)
     destination.parent.mkdir(parents=True,exist_ok=True); state_path.parent.mkdir(parents=True,exist_ok=True)
-    data=canonical(bundle)+b"\\n"; tmp=destination.with_suffix(destination.suffix+".tmp"); tmp.write_bytes(data); tmp.replace(destination)
+    data=canonical(bundle)+b"\n"; tmp=destination.with_suffix(destination.suffix+".tmp"); tmp.write_bytes(data); tmp.replace(destination)
     state={"bundle_id":result["bundle_id"],"version":result["version"],"installed_at":parse_time(now,"now").isoformat(),"content_sha256":result["content_sha256"]}
-    stmp=state_path.with_suffix(state_path.suffix+".tmp"); stmp.write_text(json.dumps(state,indent=2)+"\\n",encoding="utf-8"); stmp.replace(state_path)
+    stmp=state_path.with_suffix(state_path.suffix+".tmp"); stmp.write_text(json.dumps(state,indent=2)+"\n",encoding="utf-8"); stmp.replace(state_path)
     return {**result,"installed":True,"destination":str(destination)}
