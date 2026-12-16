@@ -48,7 +48,7 @@ The companion portfolio contains 34 standalone projects and 35 runnable demonstr
 | Project | Capability | Current evidence | Boundary |
 |---|---|---|---|
 | 35 | Digital-health AI assistant and evaluation | FastAPI service, lexical retrieval, synthetic FHIR fixtures, abstention, 10-case benchmark and CI evaluation report | Not a validated clinical LLM; Qdrant is not wired into retrieval; interoperability adapters are stubs. |
-| 36 | Offline-first Android workflow | Kotlin, Room, encrypted payloads, durable outbox, WorkManager, idempotency and conflict state | Reference demo only; no live backend, field validation or production identity lifecycle. |
+| 36 | Offline-first Android workflow | Kotlin, Room, encrypted payloads, durable outbox, WorkManager, idempotency and conflict state; paired with Project 42 sync endpoint | Android build, JVM tests and APK artifact pass; emulator/device persistence and live Android-to-API integration remain unverified. No field validation or production identity lifecycle. |
 | 37 | Interoperability sandbox | Lightweight FHIR checks, narrow HL7 v2 parser, DHIS2 payload checks and simulated eCHIS contract | Not official profile conformance or live MoH/eCHIS integration. |
 | 38 | Public-health data engineering | Synthetic ETL, validation, SQLite, regional aggregation and time-aware baseline evaluation | Aggregate synthetic data; no production feed or validated forecast. |
 | 39 | AI quality and governance control plane | Combines Project 35 evaluation and Project 38 quality counts into release-control assessment; fails closed on unavailable lineage/completeness evidence | Synthetic evidence only; not clinical/regulatory approval. Human approval remains mandatory. |
