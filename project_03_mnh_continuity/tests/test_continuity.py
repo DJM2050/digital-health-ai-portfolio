@@ -82,3 +82,14 @@ def test_event_key_cannot_be_reused_for_different_event(tmp_path):
     with pytest.raises(ContinuityError, match="different event request"):
         store.record_event(case_id=case["case_id"],event_type="birth_event_recorded",occurred_at=T1,
             actor_id="hew-demo",actor_role="hew",event_key="same-event-key-001")
+
+
+def test_referral_issue_replay_returns_same_referral(tmp_path):
+    store=ContinuityStore(str(tmp_path/"db.sqlite")); case=make_case(store)
+    args=dict(case_id=case["case_id"],destination_code="FAC-002",reason_code="DEMO-REFERRAL",
+        actor_id="hew-demo",actor_role="hew",occurred_at=T0,event_key="same-referral-key-001")
+    first=store.issue_referral(**args)
+    replay=store.issue_referral(**args)
+    assert first["referral_id"] == replay["referral_id"]
+    assert first["version"] == replay["version"] == 1
+    assert len(store.timeline(case["case_id"])) == 1
