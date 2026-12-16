@@ -44,7 +44,7 @@ This repository currently contains a runnable FastAPI reference implementation w
 
 **Known boundaries:** retrieval is currently a local lexical baseline; the 10-case benchmark is hand-authored and synthetic, with no independent clinical review; the safety gate is a narrow deterministic pattern check, not a clinical safety classifier or comprehensive prompt-injection defense; Qdrant is provisioned but not wired into the retrieval path; DHIS2/eCHIS adapters are stubs; FHIR fixtures are synthetic demonstrations rather than full profile-conformance validation. This is not a medical device or clinical decision-support system and must not be used to diagnose, triage, prescribe or make patient-care decisions.
 
-Project 36's Android unit/build tasks have passed in earlier runs, including debug APK assembly, but the hosted emulator/instrumentation stage has not completed reliably because the emulator failed to boot. **Project 36 is intentionally marked WAITING and is not presented as end-to-end complete.** Its Android-to-Project 42 live workflow remains unverified. See [GitHub Actions](https://github.com/DJM2050/digital-health-ai-projects/actions) for run-level evidence. Build success does not establish field readiness.
+Project 36's Android unit/build tasks have passed in earlier runs, including debug APK assembly, but the hosted emulator/instrumentation stage has not completed reliably because the emulator failed to boot. **Project 36 is intentionally marked WAITING and is not presented as end-to-end complete.** Its Android-to-Project 42 live workflow remains unverified. See [this repository's GitHub Actions](https://github.com/DJM2050/digital-health-ai-portfolio/actions) for run-level evidence. Build success does not establish field readiness.
 
 ### Project 35 — AI evaluation and safety test pack
 
@@ -106,7 +106,7 @@ A deterministic synthetic-data assessment evaluates model retrieval quality, abs
 - **[Project 41 — Platform Integration Gateway](project_41_platform/README.md):** role-protected API façade for lightweight FHIR/HL7/DHIS2 checks, a simulated eCHIS contract, request correlation, bounded audit metadata and Prometheus-style metrics.
 - **[Project 42 — Offline Sync Ingestion Service](project_42_sync_service/README.md):** durable SQLite-backed sync API with idempotent replay, optimistic version checks, explicit HTTP 409 conflict handling and payload-free audit metadata. Designed as a server-side contract for Project 36's Android outbox.
 
-The latest integrated CI run before Project 42 was added passed the full test suite and evidence generation. Project 42 is now included in CI; its new run must pass before the complete 35–42 evidence chain is described as validated. All three are synthetic portfolio demonstrations, not production health integrations.
+The current `main` CI run completed successfully and executed the repository test suite plus synthetic evidence-generation steps for Projects 35 and 38–51, including Project 42 and the Project 51 cross-service workflow. This validates the automated checks in that run only; it does not establish clinical validation, production integration or field readiness. All three are synthetic portfolio demonstrations, not production health integrations.
 
 
 ### Project 45 — Operations observability and incident assurance
