@@ -117,11 +117,11 @@ class WorkflowEngine:
             raise WorkflowError("a stable idempotency key is required")
         with self._connect() as db:
             db.execute("BEGIN IMMEDIATE")
-            prior = db.execute("SELECT task_id FROM workflow_audit WHERE event_key=?", (idempotency_key,)).fetchone()
+            prior = db.execute("SELECT task_id, to_status, actor_id, actor_role FROM workflow_audit WHERE event_key=?", (idempotency_key,)).fetchone()
             if prior:
-                if prior["task_id"] != task_id:
+                if (prior["task_id"], prior["to_status"], prior["actor_id"], prior["actor_role"]) != (task_id, target, actor_id, actor_role):
                     db.rollback()
-                    raise WorkflowError("idempotency key was already used for another task")
+                    raise WorkflowError("idempotency key was already used for a different transition request")
                 row = db.execute("SELECT * FROM tasks WHERE task_id=?", (task_id,)).fetchone()
                 db.commit()
                 return self._record(row)
