@@ -25,7 +25,7 @@ API docs: `/docs`.
 - `POST /v1/echis/validate`
 
 ## Important conformance boundary
-The FHIR checks are intentionally lightweight structural checks, not validation against the official HL7 FHIR R4 StructureDefinitions or Ethiopia implementation guides. HL7 parsing covers only a narrow synthetic message subset. DHIS2 validation checks payload shape only; it does not authenticate to or exchange data with a DHIS2 instance. The eCHIS endpoint validates a locally defined mock contract only. No OpenHIM gateway is deployed.
+The FHIR checks are intentionally lightweight structural checks, not validation against the official HL7 FHIR R4 StructureDefinitions or Ethiopia implementation guides. The terminology crosswalk contains only four explicit demonstration mappings; it is not a complete LOINC catalogue, national value set, or clinically approved terminology service. HL7 parsing covers only a narrow synthetic message subset. DHIS2 validation checks payload shape only; it does not authenticate to or exchange data with a DHIS2 instance. The eCHIS endpoint validates a locally defined mock contract only. No OpenHIM gateway is deployed.
 
 ## Safety and privacy
-Synthetic fixtures only. Do not submit patient data, credentials or confidential health information. This is an engineering demonstration, not a clinical system. Real integration requires data-controller authorization, approved specifications, terminology mapping, security review, operational ownership and conformance testing.
+Synthetic fixtures only. Do not submit patient data, credentials or confidential health information. This is an engineering demonstration, not a clinical system. Real integration requires data-controller authorization, approved specifications, clinically governed terminology mapping, security review, operational ownership and conformance testing. Every demonstration mapping must be reviewed by qualified local clinical and terminology stakeholders before reuse.
