@@ -48,7 +48,7 @@ A new 34-project programme extends the portfolio with frontline product discover
 - **[Project 03 — Maternal & Newborn Continuity Workflow Simulator](project_03_mnh_continuity/README.md)** — synthetic continuity event tracking, referral handoffs, role-constrained status transitions and hash-chain audit integrity.
 - **[Project 04 — Child Health & Integrated Community Case Workflow](project_04_child_health/README.md)** — synthetic child-health case lifecycle, human-entered escalation request, facility handoff, follow-up and tamper-evident audit.
 
-**Status discipline:** Projects 01–04 have committed evidence packs; Projects 02–03 have passed repository CI. Project 04 automated verification is pending. Projects 05–34 remain planned and are not represented as completed implementations. The series is intentionally designed to reuse Projects 35–51 and the companion AI/ML portfolio rather than duplicate existing components.
+**Status discipline:** Projects 01–04 have committed evidence packs; Projects 02–04 have passed repository CI. Projects 05–34 remain planned and are not represented as completed implementations. The series is intentionally designed to reuse Projects 35–51 and the companion AI/ML portfolio rather than duplicate existing components.
 
 The 34 projects are organized into four delivery waves: (A) frontline product and workflow foundation, (B) content/clinical safety/interoperability, (C) data/analytics/AI assurance, and (D) security/deployment/quality/adoption.
 
