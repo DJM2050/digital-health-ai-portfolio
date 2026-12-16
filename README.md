@@ -30,11 +30,12 @@ For a hiring manager, technical reviewer or delivery partner, the recommended se
 3. **[Projects 01–34 master catalogue](docs/PROJECTS_01_34_ROLE_ALIGNED_CATALOG.md)** — review the new role-aligned engineering programme and its implementation status.
 4. **[Project 01 product-discovery pack](project_01_hew_product_discovery/README.md)** — inspect the initial HEW workflow and requirements evidence.
 5. **[Project 02 workflow engine](project_02_hew_task_workflow/README.md)** — inspect the executable state machine, API, audit trail and test suite.
-6. **[Project 51 end-to-end workflow](project_51_end_to_end_workflow/README.md)** — inspect the integrated workflow, resilience, execution ledger and integrity controls.
-7. **[Projects 35–38](#core-digital-health-engineering)** — review the application, mobile, interoperability and data foundations.
-8. **[Projects 39–50](#integrated-platform-assurance-and-programme-intelligence)** — inspect governance, operations, ML and programme intelligence.
-9. **[Professional experience evidence](docs/PROFESSIONAL_EXPERIENCE_EVIDENCE.md)** — separate employment experience from repository-authored demonstrations.
-10. **[Evidence and validation standard](docs/EVIDENCE_AND_VALIDATION_STANDARD.md)** — review what each test or demonstration does and does not prove.
+6. **[Project 03 maternal and newborn continuity simulator](project_03_mnh_continuity/README.md)** — inspect synthetic care milestones, referral handoffs and event integrity.
+7. **[Project 51 end-to-end workflow](project_51_end_to_end_workflow/README.md)** — inspect the integrated workflow, resilience, execution ledger and integrity controls.
+8. **[Projects 35–38](#core-digital-health-engineering)** — review the application, mobile, interoperability and data foundations.
+9. **[Projects 39–50](#integrated-platform-assurance-and-programme-intelligence)** — inspect governance, operations, ML and programme intelligence.
+10. **[Professional experience evidence](docs/PROFESSIONAL_EXPERIENCE_EVIDENCE.md)** — separate employment experience from repository-authored demonstrations.
+11. **[Evidence and validation standard](docs/EVIDENCE_AND_VALIDATION_STANDARD.md)** — review what each test or demonstration does and does not prove.
 
 ## New role-aligned engineering series: Projects 01–34
 
@@ -43,8 +44,9 @@ A new 34-project programme extends the portfolio with frontline product discover
 - **[Projects 01–34 master catalogue](docs/PROJECTS_01_34_ROLE_ALIGNED_CATALOG.md)** — scope, role capability, dependencies, acceptance evidence, delivery waves and status for every project.
 - **[Project 01 — HEW Assist Product Discovery & Workflow Workbench](project_01_hew_product_discovery/README.md)** — initial product charter, stakeholder map, illustrative service blueprint, 12 traceable requirements, non-functional requirements, delivery increments, risks and definition of done.
 - **[Project 02 — HEW Task & Encounter Workflow Engine](project_02_hew_task_workflow/README.md)** — runnable SQLite-backed workflow engine, FastAPI endpoints, role-boundary enforcement, optimistic concurrency, idempotent transitions and metadata-only audit trail.
+- **[Project 03 — Maternal & Newborn Continuity Workflow Simulator](project_03_mnh_continuity/README.md)** — synthetic continuity event tracking, referral handoffs, role-constrained status transitions and hash-chain audit integrity.
 
-**Status discipline:** Projects 01–02 have committed evidence packs; Project 02 automated verification is pending the latest CI run. Projects 03–34 remain planned and are not represented as completed implementations. The series is intentionally designed to reuse Projects 35–51 and the companion AI/ML portfolio rather than duplicate existing components.
+**Status discipline:** Projects 01–03 have committed evidence packs. Project 03 automated verification is pending the latest CI run. Projects 04–34 remain planned and are not represented as completed implementations. The series is intentionally designed to reuse Projects 35–51 and the companion AI/ML portfolio rather than duplicate existing components.
 
 The 34 projects are organized into four delivery waves: (A) frontline product and workflow foundation, (B) content/clinical safety/interoperability, (C) data/analytics/AI assurance, and (D) security/deployment/quality/adoption.
 
