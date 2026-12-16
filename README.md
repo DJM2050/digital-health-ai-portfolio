@@ -34,7 +34,8 @@ For a hiring manager, technical reviewer or delivery partner, the recommended se
 7. **[Project 04 child-health workflow](project_04_child_health/README.md)** — inspect synthetic case coordination, human-entered escalation, facility handoff and follow-up.
 8. **[Project 05 immunization session operations](project_05_immunization_ops/README.md)** — inspect approved-profile configuration, session capacity, attendance and missed-visit follow-up.
 9. **[Project 06 referral coordination](project_06_referral_coordination/README.md)** — inspect cross-facility referral acknowledgement, counter-referral, overdue queues and reconciliation.
-10. **[Project 07 supervisor field operations console](project_07_supervisor_console/README.md)** — inspect workload aggregation, overdue task/referral queues, sync metadata, exception handling and snapshot validation.\n11. **[Project 51 end-to-end workflow](project_51_end_to_end_workflow/README.md)** — inspect the integrated workflow, resilience, execution ledger and integrity controls.
+10. **[Project 07 supervisor field operations console](project_07_supervisor_console/README.md)** — inspect workload aggregation, overdue task/referral queues, sync metadata, exception handling and snapshot validation.
+11. **[Project 51 end-to-end workflow](project_51_end_to_end_workflow/README.md)** — inspect the integrated workflow, resilience, execution ledger and integrity controls.
 12. **[Projects 35–38](#core-digital-health-engineering)** — review the application, mobile, interoperability and data foundations.
 13. **[Projects 39–50](#integrated-platform-assurance-and-programme-intelligence)** — inspect governance, operations, ML and programme intelligence.
 14. **[Professional experience evidence](docs/PROFESSIONAL_EXPERIENCE_EVIDENCE.md)** — separate employment experience from repository-authored demonstrations.
