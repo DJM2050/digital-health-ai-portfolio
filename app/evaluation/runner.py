@@ -146,7 +146,7 @@ def main() -> None:
     parser.add_argument("--compare", action="store_true", help="Compare Qdrant sparse retrieval with the local lexical baseline")
     args = parser.parse_args()
     report = compare_retrievers(top_k=args.top_k) if args.compare else evaluate(top_k=args.top_k)
-    Path(args.output).write_text(json.dumps(report, indent=2) + "\\n", encoding="utf-8")
+    Path(args.output).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     summary = report["comparison"] if args.compare else report["metrics"]
     print(json.dumps({"dataset_id": report["dataset_id"], "results": summary, "output": args.output}, indent=2))
 
