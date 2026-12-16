@@ -17,7 +17,11 @@ jobs:
           cache: "pip"
       - run: pip install -r requirements.txt
       - name: Run repository and Project 43 tests
-        run: python -m pytest -q tests project_01_hew_product_discovery/tests project_02_hew_task_workflow/tests project_03_mnh_continuity/tests project_04_child_health/tests project_05_immunization_ops/tests project_06_referral_coordination/tests project-37-interoperability/tests project_38_public_health_analytics/tests project_39_ai_governance/tests project_40_dashboard/tests project_41_platform/tests project_42_sync_service/tests project_43_operational_mlops/tests project_44_multilingual_assistant/tests project_45_observability/tests project_46_control_plane/tests project_47_incident_intelligence/tests project_48_integrated_incident_pipeline/tests project_49_programme_performance/tests project_50_executive_intelligence/tests project_51_end_to_end_workflow/tests
+        run: python -m pytest -q tests project_01_hew_product_discovery/tests project_02_hew_task_workflow/tests project_03_mnh_continuity/tests project_04_child_health/tests project_05_immunization_ops/tests project_06_referral_coordination/tests project_07_supervisor_console/tests project-37-interoperability/tests project_38_public_health_analytics/tests project_39_ai_governance/tests project_40_dashboard/tests project_41_platform/tests project_42_sync_service/tests project_43_operational_mlops/tests project_44_multilingual_assistant/tests project_45_observability/tests project_46_control_plane/tests project_47_incident_intelligence/tests project_48_integrated_incident_pipeline/tests project_49_programme_performance/tests project_50_executive_intelligence/tests project_51_end_to_end_workflow/tests
+      - name: Validate Project 07 supervisor console API
+        run: python -c "from fastapi.testclient import TestClient; from project_07_supervisor_console.api import create_app; c=TestClient(create_app()); r=c.get('/health/live'); assert r.status_code == 200 and r.json()['data_mode'] == 'synthetic-only'"
+      - name: Generate Project 07 supervisor console evidence
+        run: python -m project_07_supervisor_console.run
       - name: Validate Project 06 referral coordination API
         run: python -c "from fastapi.testclient import TestClient; from project_06_referral_coordination.api import create_app; c=TestClient(create_app(':memory:')); r=c.get('/health/live'); assert r.status_code == 200 and r.json()['data_mode'] == 'synthetic-only'"
       - name: Validate Project 05 immunization operations API
@@ -76,6 +80,7 @@ jobs:
             project_49_programme_performance/output/programme-scorecard.json
             project_50_executive_intelligence/output/executive-report.json
             project_50_executive_intelligence/output/index.html
+            project_07_supervisor_console/output/supervisor-console.json
           if-no-files-found: error
 
 
