@@ -1,6 +1,6 @@
 # Project 13 — Clinical Safety & Hazard Analysis Workbench
 
-**Status:** Implemented synthetic governance reference service; CI validation pending. **Data mode:** synthetic scenarios only.
+**Status:** Implemented synthetic governance reference service; repository CI passed (run 49814296829). **Data mode:** synthetic scenarios only.
 
 ## Purpose
 Provide a structured hazard log and control-assurance workflow for digital-health product teams. It complements Project 12's content release governance by tracking hazardous situations, potential harms, risk assessments, mitigations, independent control verification and accountable residual-risk decisions.
