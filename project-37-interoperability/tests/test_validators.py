@@ -79,3 +79,18 @@ def test_terminology_crosswalk_is_exact_and_never_guesses():
     unknown = map_local_code("SYNTH-UNKNOWN")
     assert not unknown["mapped"]
     assert unknown["reason"] == "NO_EXACT_MAPPING"
+
+
+def test_terminology_api_returns_exact_mapping_and_explicit_unmapped():
+    from fastapi.testclient import TestClient
+    from project_37_interoperability.main import app
+
+    client = TestClient(app)
+    mapped = client.post("/v1/terminology/map", json={"local_code": "SYNTH-SBP"})
+    assert mapped.status_code == 200
+    assert mapped.json()["mapped"] is True
+    assert mapped.json()["target"]["code"] == "8480-6"
+
+    unknown = client.post("/v1/terminology/map", json={"local_code": "UNKNOWN-CODE"})
+    assert unknown.status_code == 200
+    assert unknown.json()["mapped"] is False
