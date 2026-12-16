@@ -16,3 +16,4 @@ class AskResponse(BaseModel):
     confidence: float
     sources: list[SourceEvidence]
     safety_notice: str = "Demonstration only; not clinical advice or decision support."
+    retrieval_backend: str = "local-fallback"
