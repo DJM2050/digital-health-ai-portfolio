@@ -56,7 +56,7 @@ A new 34-project programme extends the portfolio with frontline product discover
 - **[Project 08 — Offline Knowledge & Job-Aid Distribution](project_08_offline_knowledge/README.md)** — signed content bundles, integrity verification, expiry, key rotation and rollback protection.
 - **[Project 09 — Android Device Trust & Secure Session Lifecycle](project_09_device_trust/README.md)** — device enrollment, external attestation boundary, bound sessions, refresh-token replay detection, lost-device revocation and key rotation.
 
-**Status discipline:** Projects 01–09 have committed evidence packs. Projects 02–08 have passed repository CI; Project 01 is a discovery/evidence pack rather than a deployed application. Project 09 has an implemented reference service and is awaiting CI validation. Projects 10–34 remain planned and are not represented as completed implementations. The series is intentionally designed to reuse Projects 35–51 and the companion AI/ML portfolio rather than duplicate existing components.
+**Status discipline:** Projects 01–09 have committed evidence packs. Projects 02–08 have passed repository CI; Project 01 is a discovery/evidence pack rather than a deployed application. Project 09 has an implemented reference service and passed repository CI (run 49805455071). Projects 10–34 remain planned and are not represented as completed implementations. The series is intentionally designed to reuse Projects 35–51 and the companion AI/ML portfolio rather than duplicate existing components.
 
 The 34 projects are organized into four delivery waves: (A) frontline product and workflow foundation, (B) content/clinical safety/interoperability, (C) data/analytics/AI assurance, and (D) security/deployment/quality/adoption.
 
