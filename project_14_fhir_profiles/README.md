@@ -1,6 +1,6 @@
 # Project 14 — FHIR R4 Profile Validation Lab
 
-**Status:** Implemented selected-profile validation lab; CI validation pending. **Data mode:** synthetic fixtures only.
+**Status:** Implemented selected-profile validation lab; repository CI passed (run 49814824805). **Data mode:** synthetic fixtures only.
 
 ## Purpose
 Extend Project 37's lightweight FHIR resource-shape checks with an explicit, versioned local profile pack, profile selection, selected cardinality/type/code/reference checks, positive and negative fixtures, and a reproducible validation report.
