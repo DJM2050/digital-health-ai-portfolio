@@ -1,6 +1,6 @@
 # Project 07 — Supervisor Field Operations Console
 
-**Status:** Runnable reference implementation committed; CI verification pending. **Data mode:** synthetic only.
+**Status:** Implemented synthetic reference service; repository CI passed, including aggregation, filters, overdue logic, API ingestion, schema rejection and evidence generation. [CI run 49795503513](https://github.com/DJM2050/digital-health-ai-portfolio/actions/runs/49795503513). **Data mode:** synthetic only.
 
 ## Purpose
 A supervisor-facing operational console consolidating normalized field-work snapshots into team workload, overdue tasks, referral follow-up, device synchronization and operational exceptions. This is not clinical decision support.
