@@ -1,6 +1,6 @@
 # Project 06 — Referral & Counter-Referral Coordination
 
-**Status:** Implemented synthetic reference service; automated verification pending CI. **Data mode:** synthetic only.
+**Status:** Implemented synthetic reference service; repository CI passed, including cross-facility lifecycle, role authorization, duplicate prevention, overdue reconciliation and API tests. **Data mode:** synthetic only.
 
 ## Purpose
 A cross-facility coordination ledger that complements Project 03's referral lifecycle. It registers an external referral identifier, tracks source and destination systems, validates acknowledgement/receipt/counter-referral handoffs, reconciles status and exposes overdue and event-integrity views.
