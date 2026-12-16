@@ -1,6 +1,6 @@
 # Project 02 — HEW Task & Encounter Workflow Engine
 
-**Status:** Implemented reference service; automated verification is pending the next repository CI run. **Data mode:** synthetic only.
+**Status:** Implemented reference service; repository CI passed, including lifecycle, API, idempotency, concurrency and persistence tests. **Data mode:** synthetic only.
 
 ## Purpose
 A small, executable domain service for task lifecycle management in a low-connectivity community-health workflow. It demonstrates controlled state transitions, save/resume, optimistic concurrency, idempotent transition replay, metadata-only audit history and a versioned HTTP interface. It is not a clinical protocol, official HEW workflow specification or production eCHIS implementation.
