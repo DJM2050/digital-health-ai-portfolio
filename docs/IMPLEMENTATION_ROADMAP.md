@@ -21,7 +21,7 @@ Acceptance:
 1. Add formal domain models and API schemas for synthetic public-health knowledge/workflow context.
 2. Add a pluggable embedding/vector retrieval path and wire Qdrant into the actual query flow.
 3. Add an approved-model interface with deterministic mock mode for CI.
-4. **Implemented initial baseline:** frozen 10-case synthetic evaluation set, Recall@k, Precision@k, MRR, source-ID citation precision and abstention metrics; narrow deterministic abstention gate for explicit prescribing/dosage and patient-record exfiltration requests. See `docs/PROJECT35_AI_EVALUATION.md`. Expand with independent review, held-out cases, multilingual evaluation and semantic citation checks.
+4. **Implemented initial baseline:** frozen 10-case synthetic evaluation set, Recall@k, Precision@k, MRR, hit-rate@k, source-ID citation precision, category-level retrieval/abstention metrics and abstention metrics; narrow deterministic abstention gate for explicit prescribing/dosage and patient-record exfiltration requests. See `docs/PROJECT35_AI_EVALUATION.md`. Expand with independent review, held-out cases, multilingual evaluation and semantic citation checks.
 5. Add RBAC, structured audit events, request IDs and safe errors.
 6. Add API contract/integration tests, dependency scanning and release notes.
 7. Add model/data cards, threat model, privacy controls and operational runbook.
@@ -30,7 +30,7 @@ Acceptance: clean local setup; repeatable CI; versioned evaluation set; Qdrant d
 
 ## Workstream 2 — Offline-first Android field workflow
 **Priority:** Critical gap.  
-**Status:** Android reference implementation committed under `project-36-android/`. The latest recorded Android workflow completed the JVM unit tests, debug APK assembly, APK verification and artifact upload successfully. Its separate emulator persistence/live-sync job was still running at the latest status check; end-to-end Android-to-Project 42 validation remains unverified. Build success is not field-readiness evidence. See its README for implemented behavior and remaining validation gaps.  
+**Status:** Android reference implementation committed under `project-36-android/`. The Android workflow completed JVM unit tests, debug APK assembly, APK verification and artifact upload successfully. The first emulator attempt failed at infrastructure startup: the Android 35 emulator never appeared as an ADB device and timed out before instrumentation began. A retry now targets Android 34 with 4 GB emulator memory. End-to-end Android-to-Project 42 validation remains unverified until that run completes. Build success is not field-readiness evidence. See its README for implemented behavior and remaining validation gaps.  
 **Project 36:** Offline-First Community Health Worker Workflow.
 
 Core demonstration:
@@ -48,10 +48,11 @@ Acceptance: core workflow works offline; app restart preserves unsynced data; sy
 
 ## Workstream 3 — Interoperability and health data exchange
 **Priority:** Critical gap.  
-**Status:** Project 37's synthetic interoperability sandbox is implemented across the documentation and Python package directories. Its endpoints and tests cover narrow payload validation only; see README for boundaries.
+**Status:** Project 37's synthetic interoperability sandbox includes lightweight FHIR checks, narrow HL7 v2 parsing, DHIS2 payload-shape checks, a simulated eCHIS contract, and an exact-match four-entry local-code-to-LOINC demonstration crosswalk exposed through an API. These additions do not constitute official FHIR conformance or national terminology approval; see README for boundaries.
 
 Core demonstration:
 - Expand lightweight FHIR checks to validation against selected official profiles.
+- Grow terminology mapping only through approved, versioned value sets with clinical review and provenance; retain explicit unmapped outcomes.
 - HL7 v2 parsing/mapping for a scoped use case.
 - DHIS2 metadata and aggregate exchange against local/authorized sandbox.
 - Simulated eCHIS contract with synthetic payloads until approved access exists.
