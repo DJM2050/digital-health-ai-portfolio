@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from app.api.auth import require_api_key
 from app.schemas.assistant import AskRequest, AskResponse
 from app.rag.answer import AssistantService
+from app.rag.qdrant_retriever import get_retriever
 from app.services.fhir import FHIRService
 from app.adapters.dhis2 import DHIS2Adapter
 from app.adapters.echis import ECHISAdapter
@@ -16,7 +17,8 @@ def health():
 
 @router.get("/ready")
 def ready():
-    return {"status":"ready","retrieval":"local-fallback","qdrant_configured":False}
+    retrieval = get_retriever().status()
+    return {"status":"ready","retrieval":retrieval["backend"],"retrieval_status":retrieval}
 
 @router.post("/assistant/ask", response_model=AskResponse, dependencies=[Depends(require_api_key)])
 def ask(payload: AskRequest):
