@@ -1,6 +1,6 @@
 # Project 03 — Maternal & Newborn Continuity Workflow Simulator
 
-**Status:** Implemented synthetic reference service; automated verification pending CI. **Data mode:** synthetic only.
+**Status:** Implemented synthetic reference service; repository CI passed, including continuity, referral lifecycle, idempotency, role-boundary and hash-chain tests. **Data mode:** synthetic only.
 
 ## What it demonstrates
 A small service for recording continuity-of-care milestones and tracking referral handoffs across community and facility roles. It is designed as an engineering demonstration of event capture, traceability and referral status—not as a maternal/newborn clinical pathway or decision-support tool.
