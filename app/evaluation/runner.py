@@ -62,9 +62,11 @@ def evaluate(dataset_path: str | Path = DEFAULT_DATASET, top_k: int = 3) -> dict
             "abstention_correct": abstained == should_abstain,
         })
     count = len(rows)
+    retriever_status = service.retriever.status()
     return {
         "dataset_id": dataset["dataset_id"], "dataset_version": dataset["version"],
-        "retriever": "LocalRetriever lexical overlap baseline", "top_k": top_k,
+        "retriever": retriever_status["backend"],
+        "retriever_status": retriever_status, "top_k": top_k,
         "case_count": count,
         "metrics": {
             "recall_at_k": round(total_retrieved_relevant / total_relevant, 4) if total_relevant else 0.0,
