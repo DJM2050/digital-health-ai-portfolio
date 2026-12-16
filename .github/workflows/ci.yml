@@ -65,3 +65,41 @@ jobs:
             project_50_executive_intelligence/output/executive-report.json
             project_50_executive_intelligence/output/index.html
           if-no-files-found: error
+
+
+  qdrant-integration:
+    runs-on: ubuntu-latest
+    services:
+      qdrant:
+        image: qdrant/qdrant:v1.12.5
+        ports:
+          - 6333:6333
+    env:
+      QDRANT_URL: http://localhost:6333
+      QDRANT_COLLECTION: project35_ci_sparse
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - run: pip install -r requirements.txt
+      - name: Wait for Qdrant readiness
+        run: |
+          for attempt in {1..30}; do
+            if curl --fail --silent http://localhost:6333/healthz >/dev/null; then
+              echo "Qdrant is ready"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Qdrant did not become ready"
+          exit 1
+      - name: Test Qdrant sparse retrieval and assistant integration
+        run: python -m pytest -q tests/test_qdrant_retriever.py tests/test_api.py tests/test_evaluation.py
+      - name: Generate Qdrant-backed Project 35 evaluation
+        run: python -m app.evaluation.runner --output qdrant-project35-evaluation.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: project35-qdrant-evaluation
+          path: qdrant-project35-evaluation.json
