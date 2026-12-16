@@ -65,11 +65,13 @@ class ClinicalContentRegistry:
    if r["status"]=="active": return self.get(r["release_id"])
   candidates=[]
   for r in self.releases.values():
-   if r["content_id"]!=content_id or r["language"]!=language or r["status"] not in {"approved","active"}: continue
+   if r["content_id"]!=content_id or r["language"]!=language or r["status"] not in {"approved","active","scheduled"}: continue
    start=parse_dt(r["effective_from"]); end=parse_dt(r["effective_until"]) if r["effective_until"] else None
    if start<=moment and (end is None or moment<end): candidates.append(r)
   if not candidates: raise ReleaseError("no effective approved release")
   chosen=max(candidates,key=lambda x:(parse_dt(x["effective_from"]),x["content_version"]))
+  if chosen["status"]=="scheduled":
+   chosen["status"]="active"; self._event(chosen["release_id"],"activated_by_effective_date","effective-date-scheduler")
   return self.get(chosen["release_id"])
  def activate(self,rid,actor_id,at=None):
   r=self._get(rid); moment=parse_dt(at) if at else datetime.now(timezone.utc)
