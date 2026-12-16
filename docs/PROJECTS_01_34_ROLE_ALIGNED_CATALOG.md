@@ -2,7 +2,7 @@
 
 **Programme:** Senior Manager, Digital Health (Ethiopia) portfolio extension  
 **Purpose:** Add role-specific engineering and delivery evidence before the existing Projects 35–51.  
-**Status at publication:** Project definitions are a delivery backlog, not a claim that all 34 systems have been implemented. Projects 01–03 have initial evidence packs; Projects 04–34 remain planned until code, tests and review evidence are committed.
+**Status at publication:** Project definitions are a delivery backlog, not a claim that all 34 systems have been implemented. Projects 01–04 have initial evidence packs; Projects 05–34 remain planned until code, tests and review evidence are committed.
 
 ## Design rules
 
@@ -21,7 +21,7 @@
 | 01 | HEW Assist Product Discovery & Workflow Workbench | Product discovery, requirements, stakeholder alignment | Product charter, HEW personas, service blueprint, workflow maps, prioritized backlog, acceptance criteria and traceability | Foundation for 02–08 and 12–13 | **Evidence pack started** |
 | 02 | HEW Task & Encounter Workflow Engine | Frontline digital product engineering | SQLite-backed state machine, role-scoped transitions, save/resume, optimistic concurrency, idempotency, audit and API tests | 01, 36, 42 | **Implemented — CI passed** |
 | 03 | Maternal & Newborn Continuity Workflow Simulator | Digital-health workflow design | Synthetic milestone timeline, referral lifecycle, role boundaries, idempotent events, hash-chain audit and API tests | 01–02, 37 | **Implemented — CI passed** |
-| 04 | Child Health & Integrated Community Case Workflow | HEP/HEW workflow coverage | Synthetic child-health workflow, danger-sign escalation boundary, follow-up and audit trail | 01–02, 13 | Planned |
+| 04 | Child Health & Integrated Community Case Workflow | HEP/HEW workflow coverage | Synthetic child-health case lifecycle, human-entered escalation, facility handoff, follow-up, role controls, idempotent audit and API tests | 01–02, 13 | **Implemented — CI validation pending** |
 | 05 | Immunization Session & Defaulter Follow-up | Programme workflow and analytics | Session planning, dose schedule rules, missed-visit work queue and aggregate indicators | 02, 23 | Planned |
 | 06 | Referral & Counter-Referral Coordination | Cross-facility workflow | Referral lifecycle, status acknowledgement, escalation and reconciliation | 02–03, 14–18 | Planned |
 | 07 | Supervisor Field Operations Console | Supervisor experience and operational oversight | Team workload, sync status, overdue follow-up and exception queue using synthetic records | 02, 20, 23, 40 | Planned |
