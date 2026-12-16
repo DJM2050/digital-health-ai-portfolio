@@ -1,0 +1,93 @@
+# Projects 01–34 — Digital Health Product & Delivery Engineering Series
+
+**Programme:** Senior Manager, Digital Health (Ethiopia) portfolio extension  
+**Purpose:** Add role-specific engineering and delivery evidence before the existing Projects 35–51.  
+**Status at publication:** Project definitions are a delivery backlog, not a claim that all 34 systems have been implemented. Project 01 has an initial product-discovery evidence pack; all other projects remain planned until code, tests and review evidence are committed.
+
+## Design rules
+
+1. Build on the existing Projects 35–51 rather than recreate them.
+2. Prefer one integrated, testable product capability per project over superficial repository count.
+3. Use synthetic data, locally generated fixtures and public specifications. Do not require employer credentials, patient data or private government endpoints.
+4. Label eCHIS and DHIS2 integrations as simulated until an authorized sandbox is used.
+5. Do not present AI prototypes as clinical decision support. Clinical content and workflow require qualified review before any real use.
+6. Every implementation should include a README, architecture, threat/privacy considerations, tests, demo data, reproducible run instructions and explicit limitations.
+7. A project is “verified” only when the relevant automated tests and CI run pass. A design document alone is not an implementation.
+
+## Programme map
+
+| ID | Project | Main role capability | Planned deliverable / acceptance evidence | Dependency / relationship | Status |
+|---|---|---|---|---|---|
+| 01 | HEW Assist Product Discovery & Workflow Workbench | Product discovery, requirements, stakeholder alignment | Product charter, HEW personas, service blueprint, workflow maps, prioritized backlog, acceptance criteria and traceability | Foundation for 02–08 and 12–13 | **Evidence pack started** |
+| 02 | HEW Task & Encounter Workflow Engine | Frontline digital product engineering | Configurable encounter state machine, validation, save/resume, audit and workflow tests | 01, 36, 42 | Planned |
+| 03 | Maternal & Newborn Continuity Workflow Simulator | Digital-health workflow design | Synthetic antenatal, birth, postnatal and newborn continuity pathways with referral checkpoints | 01–02, 37 | Planned |
+| 04 | Child Health & Integrated Community Case Workflow | HEP/HEW workflow coverage | Synthetic child-health workflow, danger-sign escalation boundary, follow-up and audit trail | 01–02, 13 | Planned |
+| 05 | Immunization Session & Defaulter Follow-up | Programme workflow and analytics | Session planning, dose schedule rules, missed-visit work queue and aggregate indicators | 02, 23 | Planned |
+| 06 | Referral & Counter-Referral Coordination | Cross-facility workflow | Referral lifecycle, status acknowledgement, escalation and reconciliation | 02–03, 14–18 | Planned |
+| 07 | Supervisor Field Operations Console | Supervisor experience and operational oversight | Team workload, sync status, overdue follow-up and exception queue using synthetic records | 02, 20, 23, 40 | Planned |
+| 08 | Offline Knowledge & Job-Aid Distribution | Low-connectivity access | Signed/versioned content bundles, integrity checks, expiry and offline update workflow | 36, 44 | Planned |
+| 09 | Android Device Trust & Secure Session Lifecycle | Mobile security | Token lifecycle, device binding concepts, secure logout, key rotation and lost-device response tests | 36, 42, 30 | Planned |
+| 10 | Multilingual Health Content Governance Studio | Amharic/Afaan Oromoo content quality | Translation workflow, reviewer roles, terminology glossary, version approval and quality checks | 44, 12 | Planned |
+| 11 | Low-Resource Speech Accessibility Lab | Voice and accessibility | Offline/online ASR-TTS benchmark harness and language-specific evaluation protocol | 10, 27 | Planned |
+| 12 | Clinical Content Versioning & Approval Registry | Content governance | Versioned content lifecycle, source provenance, approval, effective dates and rollback | 01, 10, 13 | Planned |
+| 13 | Clinical Safety & Hazard Analysis Workbench | Clinical governance and risk | Hazard log, misuse cases, severity/likelihood controls, safety requirements and human escalation rules | 01, 03–06, 12 | Planned |
+| 14 | FHIR R4 Profile Validation Lab | Interoperability | Profile-aware validation using published StructureDefinitions and positive/negative fixtures | 37 | Planned |
+| 15 | HL7 v2-to-FHIR Mapping & Reconciliation | Interoperability engineering | Versioned ADT/ORU mapping, field-level provenance, error queue and round-trip tests | 14, 37 | Planned |
+| 16 | DHIS2 Metadata & Aggregate Exchange Sandbox | National reporting interoperability | Metadata mapping, aggregate payload validation, simulated import/export, reconciliation and retry | 37–38 | Planned |
+| 17 | eCHIS Contract & Conformance Simulator | eCHIS integration | Versioned mock contract, schema evolution, contract tests and explicit non-production boundary | 37, 41 | Planned |
+| 18 | OpenHIM-Style Mediation & Routing Lab | Integration architecture | Local mediation routes, adapter isolation, request correlation, retry and dead-letter handling | 14–17, 41 | Planned |
+| 19 | Health Terminology Mapping & Value-Set Service | Semantic interoperability | Versioned sample terminology maps, exact/ambiguous/unmapped outcomes and review queue | 14–17, 37 | Planned |
+| 20 | Health Data Quality & Lineage Observatory | Data governance | Completeness, validity, timeliness, uniqueness, lineage and anomaly reports for synthetic data | 38, 39, 49 | Planned |
+| 21 | Public-Health Data Lakehouse & ETL Pipeline | Data engineering | Layered raw/validated/curated pipeline, schema contracts, lineage and reproducible transformations | 20, 38 | Planned |
+| 22 | Public-Health Forecasting & Model Comparison Lab | Data science / ML | Baseline comparisons, temporal validation, uncertainty, subgroup diagnostics and model card | 21, 43 | Planned |
+| 23 | Health Programme Indicator & Cohort Analytics | Monitoring and evaluation | Indicator definitions, denominator logic, cohort windows, disaggregation and reproducible scorecards | 20–22, 49 | Planned |
+| 24 | Geographic Equity & Service Coverage Analytics | Public-health analytics | Synthetic geospatial coverage, access gaps, uncertainty and privacy-aware aggregation | 21, 23 | Planned |
+| 25 | Governed AI Model Gateway for Health Knowledge | AI architecture | Provider abstraction, policy routing, rate limits, prompt/version logging and fail-closed controls | 35, 39 | Planned |
+| 26 | Expert-Reviewed Health RAG Evaluation Suite | LLM/NLP quality | Curated synthetic/public-source test protocol, retrieval/grounding metrics, abstention and reviewer rubric | 35, 44, 12 | Planned |
+| 27 | Low-Resource Language Model Adaptation Lab | Fine-tuning / NLP | Reproducible PEFT experiment on permitted non-sensitive corpus, baseline comparison and model card | 10–11, 26 | Planned |
+| 28 | Multilingual Speech-to-Text & Text-to-Speech Pipeline | Local-language AI | Modular speech pipeline, language detection boundary, latency/quality evaluation and fallback | 11, 27 | Planned |
+| 29 | Health AI Red-Team & Prompt-Injection Test Harness | AI security | Attack corpus, tool/data boundary tests, refusal/abstention assertions and regression report | 25–28, 39 | Planned |
+| 30 | Health Data Privacy & Threat-Modelling Lab | Privacy/security governance | Data-flow inventory, DPIA-style assessment, threat model, retention and incident playbook using synthetic architecture | 02, 09, 14–18, 25 | Planned |
+| 31 | Digital Health DevSecOps Supply-Chain Pipeline | Secure delivery | SAST/dependency/container scanning, SBOM, artifact provenance and policy gates | 02–30, 35–51 | Planned |
+| 32 | Sovereign / On-Prem Digital Health Deployment & DR Lab | Infrastructure and operations | Compose/Kubernetes deployment profiles, backup/restore, offline package and disaster-recovery exercise | 31, 35, 41, 42, 45–48 | Planned |
+| 33 | End-to-End QA, UAT & Field Simulation Harness | QA leadership | API/mobile/contract/accessibility/resilience test plans, synthetic field scenarios, defect and release evidence | 02–32, 36–51 | Planned |
+| 34 | HEW Training, ToT & Learning Platform Integration | Capacity building and adoption | Facilitator guide, modular curriculum, assessments, train-back, completion analytics and Moodle/OppiaMobile adapter boundary | 01–13, 44, 49 | Planned |
+
+## Delivery waves
+
+### Wave A — Product and frontline workflow foundation
+Projects 01–09. Establish user needs, workflow semantics, mobile task lifecycle, referral and offline/device trust.
+
+### Wave B — Content, clinical safety and interoperability
+Projects 10–19. Establish language/content approval, clinical governance and verifiable exchange contracts.
+
+### Wave C — Data, analytics and AI assurance
+Projects 20–29. Build governed data pipelines, public-health analytics and health-specific AI quality/security controls.
+
+### Wave D — Secure delivery, deployment and adoption
+Projects 30–34. Complete privacy/security assurance, deployment/DR, QA/UAT and training/adoption evidence.
+
+## Definition of done for each project
+
+- Clear user/problem statement and role requirement mapping.
+- Architecture and data-flow diagram with trust boundaries.
+- Synthetic data and reproducible local setup.
+- Unit tests plus appropriate API, contract, integration or UI tests.
+- Negative tests for invalid input, unauthorized access and failure conditions.
+- Security/privacy and accessibility considerations.
+- Demo script and sample output.
+- README describing implemented behavior, validation result and limitations.
+- CI result linked to the exact commit.
+- No production, clinical, government integration or patient-outcome claim without independent evidence.
+
+## Priority order
+
+The highest-value first sequence is **01 → 02 → 08 → 09 → 14 → 16 → 20 → 26 → 29 → 30 → 33 → 34**. This sequence strengthens product discovery, field workflow, offline reliability, interoperability, data quality, AI assurance, security and adoption before expanding lower-priority demonstrations.
+
+## Relationship to Projects 35–51
+
+Projects 01–34 add role-specific product, workflow, interoperability, security, data, AI evaluation and adoption evidence. Projects 35–51 remain the existing AI assistant, Android reference app, interoperability sandbox, analytics, governance, operations, incident intelligence and integrated workflow series. Shared components should be reused; duplicated implementations should be avoided.
+
+## Evidence and claim boundary
+
+This catalogue describes intended engineering work. A planned project is not a completed project, and a synthetic reference implementation is not a deployed health service. Clinical workflows, language content, interoperability profiles and security controls require domain-expert and authorized stakeholder review before operational use.
