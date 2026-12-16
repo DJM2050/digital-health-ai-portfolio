@@ -14,7 +14,11 @@ class ReconciliationService:
   if digest in self.by_hash:
    record=self.records[self.by_hash[digest]]
    return {**record,"duplicate":True}
-  result=map_message(message)
+  try:
+   result=map_message(message)
+  except ValueError as exc:
+   rid="rec-"+digest[:16]
+   result={"reconciliation_id":rid,"message_control_id":None,"message_type":None,"mapping_version":"1.0.0","status":"rejected","bundle":None,"field_provenance":[],"mapped_observation_count":0,"errors":[{"segment":"MESSAGE","field":"$","code":"INVALID_HL7_MESSAGE","message":str(exc)}],"source_message_sha256":digest}
   result["submitted_by"]=actor_id; result["created_at"]=now(); result["duplicate"]=False
   self.records[result["reconciliation_id"]]=result; self.by_hash[digest]=result["reconciliation_id"]
   if result["errors"]:
