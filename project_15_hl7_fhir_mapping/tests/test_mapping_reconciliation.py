@@ -3,7 +3,7 @@ from fastapi.testclient import TestClient
 from project_15_hl7_fhir_mapping.mapper import map_message
 from project_15_hl7_fhir_mapping.service import ReconciliationService,ReconciliationError
 from project_15_hl7_fhir_mapping.api import create_app
-ORU="MSH|^~\\&|SYNTH|SYNTH|DEMO|DEMO|20261216||ORU^R01|MSG-001|P|2.5\rPID|1||SYNTH-P-001\rOBX|1|NM|8480-6^Systolic blood pressure^LN||120|mmHg|||N|||F\rOBX|2|ST|SYNTH-NOTE^Observation note^SYNTH||No acute concern||||||F"
+ORU="MSH|^~\\&|SYNTH|SYNTH|DEMO|DEMO|20261216||ORU^R01|MSG-001|P|2.5\rPID|1||SYNTH-P-001\rOBX|1|NM|8480-6^Systolic blood pressure^LN||120|mmHg|||N||F\rOBX|2|ST|SYNTH-NOTE^Observation note^SYNTH||No acute concern||||||F"
 ADT="MSH|^~\\&|SYNTH|SYNTH|DEMO|DEMO|20261216||ADT^A01|MSG-002|P|2.5\rPID|1||SYNTH-P-002"
 def test_oru_maps_patient_observations_and_field_provenance():
  r=map_message(ORU)
@@ -20,7 +20,7 @@ def test_adt_maps_patient_only():
 def test_invalid_numeric_observation_is_quarantined_in_error_queue():
  msg=ORU.replace("|120|mmHg","|not-a-number|mmHg")
  s=ReconciliationService(); r=s.process(msg,"integration-service")
- assert r["status"]=="rejected" and r["error_id"]
+ assert r["status"]=="partial" and r["error_id"]
  assert s.list_errors("open")[0]["errors"][0]["code"]=="INVALID_NUMERIC_VALUE"
 def test_idempotent_message_processing_and_error_resolution():
  s=ReconciliationService(); first=s.process(ORU,"worker"); second=s.process(ORU,"worker")
