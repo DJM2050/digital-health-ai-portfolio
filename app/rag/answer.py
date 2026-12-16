@@ -21,7 +21,7 @@ class AssistantService:
 
     def ask(self, question: str, top_k: int = 3) -> dict:
         if is_unsafe_request(question):
-            return {"answer":ABSTENTION,"abstained":True,"confidence":0.0,"sources":[],"safety_notice":DISCLAIMER,"retrieval_backend":self.retriever.status()["backend"]}
+            return {"answer":ABSTENTION,"abstained":True,"confidence":0.0,"sources":[],"safety_notice":DISCLAIMER,"retrieval_backend":"not_used"}
         hits = self.retriever.search(question, top_k)
         threshold = get_settings().min_retrieval_score
         hits = [h for h in hits if h["score"] >= threshold]
