@@ -47,7 +47,7 @@ The companion portfolio contains 34 standalone projects and 35 runnable demonstr
 
 | Project | Capability | Current evidence | Boundary |
 |---|---|---|---|
-| 35 | Digital-health AI assistant and evaluation | FastAPI service, lexical retrieval, synthetic FHIR fixtures, abstention, 10-case benchmark and CI evaluation report | Not a validated clinical LLM; Qdrant is not wired into retrieval; interoperability adapters are stubs. |
+| 35 | Digital-health AI assistant and evaluation | FastAPI service, lexical retrieval, synthetic FHIR fixtures, abstention, 10-case benchmark, Recall@k/Precision@k/MRR/hit-rate@k, citation-ID precision and category-level retrieval/abstention metrics | Not a validated clinical LLM; Qdrant is not wired into retrieval; interoperability adapters are stubs. |
 | 36 | Offline-first Android workflow | Kotlin, Room, encrypted payloads, durable outbox, WorkManager, idempotency and conflict state; paired with Project 42 sync endpoint | Android JVM tests, debug APK assembly, verification and artifact upload pass. The first Android 35 emulator attempt timed out before device boot; an Android 34 / 4 GB retry is queued. Emulator/device persistence and live Android-to-API integration remain unverified. No field validation or production identity lifecycle. |
 | 37 | Interoperability sandbox | Lightweight FHIR checks, narrow HL7 v2 parser, DHIS2 payload checks, simulated eCHIS contract, and exact-match four-entry local-code-to-LOINC crosswalk exposed by API | Not official profile conformance or live MoH/eCHIS integration. |
 | 38 | Public-health data engineering | Synthetic ETL, validation, SQLite, regional aggregation and time-aware baseline evaluation | Aggregate synthetic data; no production feed or validated forecast. |
@@ -67,7 +67,7 @@ The companion portfolio contains 34 standalone projects and 35 runnable demonstr
 ## Integration strategy
 
 Project 35 is the digital-health reference application. The companion projects supply reusable engineering patterns:
-- Project 35 references 19/34 for retrieval, 04/18 for evaluation, 25/26 for privacy/safety, 33 for platform integration and 21/22 for monitoring/model lifecycle.
+- Project 35 references 19/34 for retrieval, 04/18 for evaluation, 25/26 for privacy/safety, 33 for platform integration and 21/22 for monitoring/model lifecycle. Its CI now reports hit-rate@k and category-level retrieval/abstention metrics alongside the original aggregate measures.
 - An offline-first Android demonstration should consume the same synthetic workflow contracts.
 - Project 37 provides lightweight FHIR structural checks, a narrow HL7 v2 parser, DHIS2 payload-shape validation, a simulated eCHIS contract and an exact-match four-entry demonstration LOINC crosswalk. Official conformance, national terminology governance and live exchange remain gaps.
 - Project 38 reuses 21/29/32 patterns for reproducible analytics and time-series evaluation. Project 39 consolidates Project 35 and 38 evidence into explicit governance controls. Project 40 makes the evidence reviewable; Project 41 provides the integration façade; Project 42 supplies the durable sync endpoint and conflict semantics for Project 36.
