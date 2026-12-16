@@ -48,7 +48,7 @@ Project 36's Android unit/build tasks have passed in earlier runs, including deb
 
 ### Project 35 — AI evaluation and safety test pack
 
-A frozen 10-case synthetic benchmark now measures retrieval Recall@k, Precision@k, MRR, Hit Rate@k, source-ID citation precision, category-level retrieval performance and abstention behavior. A narrow deterministic gate abstains on explicit prescribing/dosage requests and patient-record exfiltration language. The benchmark is a software regression tool only; source-ID overlap is not semantic citation entailment, and the safety gate is not clinically validated. See [Project 35 evaluation protocol](docs/PROJECT35_AI_EVALUATION.md).
+A frozen 10-case synthetic benchmark now measures retrieval Recall@k, Precision@k, MRR, Hit Rate@k, source-ID citation precision, category-level retrieval performance and abstention behavior. A paired comparison command and live-Qdrant CI job compare Qdrant sparse retrieval with the local lexical baseline on identical cases. A narrow deterministic gate abstains on explicit prescribing/dosage requests and patient-record exfiltration language. The benchmark is a software regression tool only; source-ID overlap is not semantic citation entailment, and the safety gate is not clinically validated. See [Project 35 evaluation protocol](docs/PROJECT35_AI_EVALUATION.md).
 
 ### Project 38 — Public-Health Data Engineering & Analytics Lab
 
