@@ -97,9 +97,9 @@ jobs:
           exit 1
       - name: Test Qdrant sparse retrieval and assistant integration
         run: python -m pytest -q tests/test_qdrant_retriever.py tests/test_api.py tests/test_evaluation.py
-      - name: Generate Qdrant-backed Project 35 evaluation
-        run: python -m app.evaluation.runner --output qdrant-project35-evaluation.json
+      - name: Generate paired Qdrant versus lexical Project 35 evaluation
+        run: python -m app.evaluation.runner --compare --output project35-retrieval-comparison.json
       - uses: actions/upload-artifact@v4
         with:
           name: project35-qdrant-evaluation
-          path: qdrant-project35-evaluation.json
+          path: project35-retrieval-comparison.json
