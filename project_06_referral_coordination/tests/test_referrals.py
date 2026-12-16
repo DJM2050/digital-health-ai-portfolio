@@ -15,7 +15,8 @@ def test_destination_only_acknowledgement_and_counter_referral(tmp_path):
  s=ReferralCoordinator(str(tmp_path/"x.db"));r=setup(s)
  with pytest.raises(ReferralCoordinationError,match="only destination"):s.transition(r["referral_id"],"acknowledged","hew","hew","HEW-APP",T0,1,"r-event-101")
  r=s.transition(r["referral_id"],"acknowledged","facility","facility_worker","HOSP-002",T0,1,"r-event-102")
- with pytest.raises(ReferralCoordinationError,match="counter-referral"):s.transition(r["referral_id"],"received","facility","facility_worker","HEW-APP",T1,2,"r-event-103")
+ r=s.transition(r["referral_id"],"received","facility","facility_worker","HOSP-002",T1,2,"r-event-103")
+ with pytest.raises(ReferralCoordinationError,match="counter-referral"):s.transition(r["referral_id"],"counter_referral_sent","facility","facility_worker","HEW-APP",T1,3,"r-event-104")
 def test_duplicate_external_referral_and_stale_version(tmp_path):
  s=ReferralCoordinator(str(tmp_path/"x.db"));r=setup(s)
  with pytest.raises(ReferralCoordinationError,match="already registered"):setup(s)
