@@ -34,11 +34,11 @@ For a hiring manager, technical reviewer or delivery partner, the recommended se
 7. **[Project 04 child-health workflow](project_04_child_health/README.md)** — inspect synthetic case coordination, human-entered escalation, facility handoff and follow-up.
 8. **[Project 05 immunization session operations](project_05_immunization_ops/README.md)** — inspect approved-profile configuration, session capacity, attendance and missed-visit follow-up.
 9. **[Project 06 referral coordination](project_06_referral_coordination/README.md)** — inspect cross-facility referral acknowledgement, counter-referral, overdue queues and reconciliation.
-10. **[Project 51 end-to-end workflow](project_51_end_to_end_workflow/README.md)** — inspect the integrated workflow, resilience, execution ledger and integrity controls.
-11. **[Projects 35–38](#core-digital-health-engineering)** — review the application, mobile, interoperability and data foundations.
-12. **[Projects 39–50](#integrated-platform-assurance-and-programme-intelligence)** — inspect governance, operations, ML and programme intelligence.
-13. **[Professional experience evidence](docs/PROFESSIONAL_EXPERIENCE_EVIDENCE.md)** — separate employment experience from repository-authored demonstrations.
-14. **[Evidence and validation standard](docs/EVIDENCE_AND_VALIDATION_STANDARD.md)** — review what each test or demonstration does and does not prove.
+10. **[Project 07 supervisor field operations console](project_07_supervisor_console/README.md)** — inspect workload aggregation, overdue task/referral queues, sync metadata, exception handling and snapshot validation.\n11. **[Project 51 end-to-end workflow](project_51_end_to_end_workflow/README.md)** — inspect the integrated workflow, resilience, execution ledger and integrity controls.
+12. **[Projects 35–38](#core-digital-health-engineering)** — review the application, mobile, interoperability and data foundations.
+13. **[Projects 39–50](#integrated-platform-assurance-and-programme-intelligence)** — inspect governance, operations, ML and programme intelligence.
+14. **[Professional experience evidence](docs/PROFESSIONAL_EXPERIENCE_EVIDENCE.md)** — separate employment experience from repository-authored demonstrations.
+15. **[Evidence and validation standard](docs/EVIDENCE_AND_VALIDATION_STANDARD.md)** — review what each test or demonstration does and does not prove.
 
 ## New role-aligned engineering series: Projects 01–34
 
@@ -52,7 +52,7 @@ A new 34-project programme extends the portfolio with frontline product discover
 - **[Project 05 — Immunization Session & Defaulter Follow-up Operations](project_05_immunization_ops/README.md)** — schedule-profile governance metadata, session capacity, synthetic appointment booking, attendance and missed-visit work queue.
 - **[Project 06 — Referral & Counter-Referral Coordination](project_06_referral_coordination/README.md)** — cross-facility referral identity, destination acknowledgement, counter-referral, overdue queue and reconciliation ledger.
 
-**Status discipline:** Projects 01–06 have committed evidence packs; Projects 02–06 have passed repository CI. Projects 07–34 remain planned and are not represented as completed implementations. The series is intentionally designed to reuse Projects 35–51 and the companion AI/ML portfolio rather than duplicate existing components.
+**Status discipline:** Projects 01–07 have committed evidence packs; Projects 02–06 have passed repository CI. Project 07 has an initial runnable implementation and awaits CI verification. Projects 08–34 remain planned and are not represented as completed implementations. The series is intentionally designed to reuse Projects 35–51 and the companion AI/ML portfolio rather than duplicate existing components.
 
 The 34 projects are organized into four delivery waves: (A) frontline product and workflow foundation, (B) content/clinical safety/interoperability, (C) data/analytics/AI assurance, and (D) security/deployment/quality/adoption.
 
