@@ -8,6 +8,7 @@ Demonstrate a small, testable interoperability boundary for common digital-healt
 - HL7 v2 pipe-delimited message parsing for a deliberately narrow ADT/ORU demonstration.
 - DHIS2-style aggregate data-value payload validation.
 - An explicitly simulated eCHIS payload contract.
+- An exact-match local-code-to-LOINC demonstration crosswalk; unknown codes remain unmapped.
 - Traceable validation errors and safe handling of unsupported inputs.
 
 ## Run
@@ -23,6 +24,7 @@ API docs: `/docs`.
 - `POST /v1/hl7v2/parse`
 - `POST /v1/dhis2/validate`
 - `POST /v1/echis/validate`
+- `POST /v1/terminology/map` (example body: `{"local_code":"SYNTH-SBP"}`)
 
 ## Important conformance boundary
 The FHIR checks are intentionally lightweight structural checks, not validation against the official HL7 FHIR R4 StructureDefinitions or Ethiopia implementation guides. The terminology crosswalk contains only four explicit demonstration mappings; it is not a complete LOINC catalogue, national value set, or clinically approved terminology service. HL7 parsing covers only a narrow synthetic message subset. DHIS2 validation checks payload shape only; it does not authenticate to or exchange data with a DHIS2 instance. The eCHIS endpoint validates a locally defined mock contract only. No OpenHIM gateway is deployed.
