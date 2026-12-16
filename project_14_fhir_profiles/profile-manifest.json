@@ -1,0 +1,22 @@
+{
+  "fhirRelease": "4.0.1",
+  "profiles": [
+    {
+      "canonical": "https://portfolio.example.org/fhir/StructureDefinition/community-patient",
+      "version": "1.0.0",
+      "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Patient",
+      "source": "https://hl7.org/fhir/R4/patient.html",
+      "status": "draft",
+      "scope": "Illustrative local profile with required id, identifier and name constraints."
+    },
+    {
+      "canonical": "https://portfolio.example.org/fhir/StructureDefinition/community-observation",
+      "version": "1.0.0",
+      "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "source": "https://hl7.org/fhir/R4/observation.html",
+      "status": "draft",
+      "scope": "Illustrative local profile with required status, code and Patient subject constraints."
+    }
+  ],
+  "conformanceBoundary": "Selected constraints only; not a complete HL7 FHIR R4 StructureDefinition validator."
+}
