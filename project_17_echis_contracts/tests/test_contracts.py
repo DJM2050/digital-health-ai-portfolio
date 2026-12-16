@@ -24,6 +24,8 @@ def test_compatibility_detects_optional_addition_and_breaking_required_field():
 def test_event_ingest_is_idempotent_and_invalid_event_quarantined():
  s=ContractService(); first=s.ingest(EVENT,"1.0.0","gateway"); second=s.ingest(EVENT,"1.0.0","gateway")
  assert first["status"]=="accepted" and second["duplicate"]
+ conflict=s.ingest({**EVENT,"data":{"visitCount":2}},"1.0.0","gateway")
+ assert conflict["status"]=="quarantined" and conflict["validation"]["errors"][0]["code"]=="EVENT_ID_PAYLOAD_CONFLICT"
  bad=s.ingest({**EVENT,"eventType":"bad"},"1.0.0","gateway")
  assert bad["status"]=="quarantined" and s.list_errors()
 def test_api_exposes_contract_versions_and_rejects_extra_fields():
