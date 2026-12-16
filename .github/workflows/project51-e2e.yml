@@ -2,6 +2,7 @@ name: Project 51 End-to-End Integration
 on:
   push:
     branches:
+      - "main"
       - "feature/**"
   pull_request:
     branches:
