@@ -19,14 +19,14 @@ Acceptance:
 **Priority:** High.
 
 1. Add formal domain models and API schemas for synthetic public-health knowledge/workflow context.
-2. Add a pluggable embedding/vector retrieval path and wire Qdrant into the actual query flow.
+2. **Implemented:** optional Qdrant sparse-vector retrieval is wired into the assistant query flow, with deterministic feature hashing, lazy indexing, explicit local lexical fallback and bounded retry after degraded connections. This is not a learned embedding model.
 3. Add an approved-model interface with deterministic mock mode for CI.
-4. **Implemented initial baseline:** frozen 10-case synthetic evaluation set, Recall@k, Precision@k, MRR, hit-rate@k, source-ID citation precision, category-level retrieval/abstention metrics and abstention metrics; narrow deterministic abstention gate for explicit prescribing/dosage and patient-record exfiltration requests. See `docs/PROJECT35_AI_EVALUATION.md`. Expand with independent review, held-out cases, multilingual evaluation and semantic citation checks.
+4. **Implemented initial baseline:** frozen 10-case synthetic evaluation set, Recall@k, Precision@k, MRR, hit-rate@k, source-ID citation precision, category-level retrieval/abstention metrics and abstention metrics; narrow deterministic abstention gate for explicit prescribing/dosage and patient-record exfiltration requests. A paired Qdrant-versus-lexical comparison command now runs against identical cases, with a dedicated live-Qdrant CI job and comparison artifact. See `docs/PROJECT35_AI_EVALUATION.md`. Expand with independent review, held-out cases, multilingual evaluation and semantic citation checks.
 5. Add RBAC, structured audit events, request IDs and safe errors.
 6. Add API contract/integration tests, dependency scanning and release notes.
 7. Add model/data cards, threat model, privacy controls and operational runbook.
 
-Acceptance: clean local setup; repeatable CI; versioned evaluation set; Qdrant demonstrably used if described as integrated; clinical safety limits remain explicit.
+Acceptance: clean local setup; repeatable CI; versioned evaluation set; paired retrieval evidence; clinical safety limits remain explicit. Learned embeddings, independent held-out validation and clinical review remain gaps.
 
 ## Workstream 2 — Offline-first Android field workflow
 **Priority:** Critical gap.  
