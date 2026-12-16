@@ -41,3 +41,41 @@ def test_echis_mock_contract_only():
         "payloadVersion": "0.1",
     }
     assert validate_echis_payload(payload)["valid"]
+
+
+def test_fhir_rejects_non_object_meta():
+    result = validate_fhir_resource({"resourceType": "Patient", "id": "synthetic-002", "meta": []})
+    assert not result["valid"]
+    assert {"path": "meta", "code": "EXPECTED_OBJECT"} in result["errors"]
+
+
+def test_hl7_rejects_unsupported_message_type():
+    message = "MSH|^~\\\\&|SYNTH|SYNTH|DEMO|DEMO|20261215||ORM^O01|MSG2|P|2.5\\rPID|1||SYNTH-PAT-002"
+    try:
+        parse_hl7v2_message(message)
+        assert False, "Expected ValueError"
+    except ValueError as exc:
+        assert "Only synthetic" in str(exc)
+
+
+def test_dhis2_rejects_empty_values_and_reports_paths():
+    result = validate_dhis2_payload({
+        "dataSet": "SYNTH-DS", "period": "202612", "orgUnit": "SYNTH-OU",
+        "dataValues": [{"dataElement": "", "value": None}],
+    })
+    assert not result["valid"]
+    assert {e["path"] for e in result["errors"]} == {
+        "dataValues[0].dataElement", "dataValues[0].value"
+    }
+
+
+def test_terminology_crosswalk_is_exact_and_never_guesses():
+    from project_37_interoperability.terminology import map_local_code
+
+    mapped = map_local_code("SYNTH-SBP")
+    assert mapped["mapped"]
+    assert mapped["target"]["system"] == "http://loinc.org"
+    assert mapped["target"]["code"] == "8480-6"
+    unknown = map_local_code("SYNTH-UNKNOWN")
+    assert not unknown["mapped"]
+    assert unknown["reason"] == "NO_EXACT_MAPPING"
