@@ -46,7 +46,7 @@ A new 34-project programme extends the portfolio with frontline product discover
 - **[Project 02 — HEW Task & Encounter Workflow Engine](project_02_hew_task_workflow/README.md)** — runnable SQLite-backed workflow engine, FastAPI endpoints, role-boundary enforcement, optimistic concurrency, idempotent transitions and metadata-only audit trail.
 - **[Project 03 — Maternal & Newborn Continuity Workflow Simulator](project_03_mnh_continuity/README.md)** — synthetic continuity event tracking, referral handoffs, role-constrained status transitions and hash-chain audit integrity.
 
-**Status discipline:** Projects 01–03 have committed evidence packs. Project 03 automated verification is pending the latest CI run. Projects 04–34 remain planned and are not represented as completed implementations. The series is intentionally designed to reuse Projects 35–51 and the companion AI/ML portfolio rather than duplicate existing components.
+**Status discipline:** Projects 01–03 have committed evidence packs; Projects 02–03 have passed repository CI. Projects 04–34 remain planned and are not represented as completed implementations. The series is intentionally designed to reuse Projects 35–51 and the companion AI/ML portfolio rather than duplicate existing components.
 
 The 34 projects are organized into four delivery waves: (A) frontline product and workflow foundation, (B) content/clinical safety/interoperability, (C) data/analytics/AI assurance, and (D) security/deployment/quality/adoption.
 
