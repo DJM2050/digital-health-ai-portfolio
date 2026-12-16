@@ -60,3 +60,18 @@ def test_evaluation_reports_category_level_retrieval_and_abstention_metrics():
         assert 0.0 <= metrics["retrieval_hit_rate"] <= 1.0
         assert metrics["cases"] >= 1
     assert 0.0 <= report["metrics"]["hit_rate_at_k"] <= 1.0
+
+
+def test_paired_retriever_comparison_reports_both_backends_and_case_alignment():
+    from app.evaluation.runner import compare_retrievers
+
+    report = compare_retrievers()
+    comparison = report["comparison"]
+    assert set(comparison) == {"local-lexical", "qdrant-sparse"}
+    assert report["dataset_version"] == "1.0.0"
+    local_cases = comparison["local-lexical"]["case_results"]
+    qdrant_cases = comparison["qdrant-sparse"]["case_results"]
+    assert [row["case_id"] for row in local_cases] == [row["case_id"] for row in qdrant_cases]
+    for result in comparison.values():
+        for metric in ("recall_at_k", "precision_at_k", "hit_rate_at_k", "mrr"):
+            assert 0.0 <= result["metrics"][metric] <= 1.0
