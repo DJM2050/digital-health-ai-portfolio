@@ -53,7 +53,7 @@ A new 34-project programme extends the portfolio with frontline product discover
 - **[Project 05 — Immunization Session & Defaulter Follow-up Operations](project_05_immunization_ops/README.md)** — schedule-profile governance metadata, session capacity, synthetic appointment booking, attendance and missed-visit work queue.
 - **[Project 06 — Referral & Counter-Referral Coordination](project_06_referral_coordination/README.md)** — cross-facility referral identity, destination acknowledgement, counter-referral, overdue queue and reconciliation ledger.\n- **[Project 07 — Supervisor Field Operations Console](project_07_supervisor_console/README.md)** — team workload, overdue follow-up, device sync metadata, operational exceptions, API and normalized snapshot contract.
 
-**Status discipline:** Projects 01–07 have committed evidence packs. Projects 02–07 have passed repository CI; Project 01 is a discovery/evidence pack rather than a deployed application. Project 08 has an initial runnable implementation pending CI verification; Projects 09–34 remain planned and are not represented as completed implementations. The series is intentionally designed to reuse Projects 35–51 and the companion AI/ML portfolio rather than duplicate existing components.
+**Status discipline:** Projects 01–07 have committed evidence packs. Projects 02–08 have passed repository CI; Project 01 is a discovery/evidence pack rather than a deployed application. Projects 08 has a runnable offline bundle implementation and passed CI; Projects 09–34 remain planned and are not represented as completed implementations. The series is intentionally designed to reuse Projects 35–51 and the companion AI/ML portfolio rather than duplicate existing components.
 
 The 34 projects are organized into four delivery waves: (A) frontline product and workflow foundation, (B) content/clinical safety/interoperability, (C) data/analytics/AI assurance, and (D) security/deployment/quality/adoption.
 
@@ -207,7 +207,7 @@ This repository is an evidence portfolio supporting role evaluation. It is not a
 
 ## Validation and current status
 
-- **Project 07:** supervisor console tests, API smoke test and synthetic evidence generation passed in [CI run 49795503513](https://github.com/DJM2050/digital-health-ai-portfolio/actions/runs/49795503513).\n- **Project 51:** latest dedicated end-to-end workflow completed successfully on the commit linked above.
+- **Project 07:** supervisor console tests, API smoke test and synthetic evidence generation passed in [CI run 49795503513](https://github.com/DJM2050/digital-health-ai-portfolio/actions/runs/49795503513).\n- **Project 08:** offline bundle integrity, HMAC signature, key rotation, expiry, rollback protection and installation tests passed in [CI run 49798901648](https://github.com/DJM2050/digital-health-ai-portfolio/actions/runs/49798901648).\n- **Project 51:** latest dedicated end-to-end workflow completed successfully on the commit linked above.
 - **Project 36:** APK build and JVM unit-test job passed; emulator persistence and live sync integration test remains in progress. Project 36 stays **WAITING** until a final successful emulator result is recorded.
 - **Other projects:** consult the repository's [GitHub Actions history](https://github.com/DJM2050/digital-health-ai-portfolio/actions) and each project README for the exact checks and boundaries. Do not infer clinical validation or production readiness from CI.
 
