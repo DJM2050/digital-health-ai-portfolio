@@ -1,6 +1,6 @@
 # Project 04 — Child Health & Integrated Community Case Workflow
 
-**Status:** Implemented synthetic reference service; automated verification pending CI. **Data mode:** synthetic only.
+**Status:** Implemented synthetic reference service; repository CI passed, including child-health lifecycle, role-boundary, idempotency, version and hash-chain tests. **Data mode:** synthetic only.
 
 ## Scope
 This service demonstrates child-health case coordination: contact and assessment event capture, human-entered escalation requests, facility handoff, follow-up scheduling and case closure. It does not calculate danger signs, diagnose, triage, recommend treatment or determine clinical urgency.
