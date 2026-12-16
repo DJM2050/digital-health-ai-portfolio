@@ -1,6 +1,6 @@
 # Project 11 — Low-Resource Speech Accessibility Lab
 
-**Status:** Implemented benchmark harness; CI validation pending. **Data mode:** synthetic fixtures only.
+**Status:** Implemented benchmark harness; repository CI passed (run 49809140722). **Data mode:** synthetic fixtures only.
 
 ## Purpose
 Establish a reproducible evaluation scaffold for speech accessibility in English, Amharic and Afaan Oromoo. It complements Project 44's multilingual text retrieval, Project 10's content approval lifecycle and Project 08's offline distribution. This project measures ASR transcript error and TTS service metadata; it does not claim to ship speech models.
