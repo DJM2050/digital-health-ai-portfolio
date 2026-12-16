@@ -139,6 +139,15 @@ class ContinuityStore:
             if not db.execute("SELECT 1 FROM cases WHERE case_id=?", (case_id,)).fetchone():
                 db.rollback()
                 raise ContinuityError("case not found")
+            prior = db.execute("SELECT * FROM events WHERE event_key=?", (event_key,)).fetchone()
+            if prior:
+                prior_referral = db.execute("SELECT * FROM referrals WHERE referral_id=?", (prior["referral_id"],)).fetchone()
+                matches = prior_referral and prior["case_id"] == case_id and prior["event_type"] == "referral_issued" and prior["actor_id"] == actor_id and prior["actor_role"] == actor_role and prior["occurred_at"] == occurred_at and prior_referral["destination_code"] == destination_code and prior_referral["reason_code"] == reason_code
+                if not matches:
+                    db.rollback()
+                    raise ContinuityError("idempotency key was already used for a different referral request")
+                db.commit()
+                return dict(prior_referral)
             db.execute("INSERT INTO referrals VALUES (?, ?, ?, ?, 'issued', 1, ?, ?)",
                        (referral_id, case_id, destination_code, reason_code, now, now))
             self._append_event(db, case_id=case_id, event_type="referral_issued", occurred_at=occurred_at,
