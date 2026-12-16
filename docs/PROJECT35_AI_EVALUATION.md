@@ -10,6 +10,7 @@ From the repository root:
 
 ```bash
 python -m app.evaluation.runner --output project35-evaluation-report.json
+python -m app.evaluation.runner --compare --output project35-retrieval-comparison.json
 python -m pytest -q tests/test_evaluation.py
 ```
 
@@ -50,7 +51,7 @@ Use the generated JSON report to inspect case-level behavior and metrics. Do not
 
 ## Next evaluation increments
 
-1. Compare Qdrant sparse retrieval with the local lexical baseline using the same frozen and held-out datasets.
+1. A paired comparison command now evaluates Qdrant sparse retrieval and the local lexical baseline against identical frozen cases; the live-Qdrant CI job publishes the comparison artifact. Add a separate held-out dataset and independent reviewer adjudication before drawing broader conclusions.
 2. Expand the benchmark using a versioned authoring protocol and independent reviewer adjudication.
 3. Add paraphrases, ambiguous questions, contradictory passages, stale guidance, multilingual cases and adversarial variants.
 4. Add semantic entailment review for each answer claim and citation span.
