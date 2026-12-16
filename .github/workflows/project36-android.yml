@@ -75,7 +75,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
-      - name: Install Android SDK platform and build tools
+      - name: Install Android SDK platform and emulator image
         shell: bash
         run: |
           SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
@@ -84,7 +84,7 @@ jobs:
             echo "Android sdkmanager not found under $SDK_ROOT"
             exit 1
           fi
-          "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0" "platform-tools" "system-images;android-35;google_apis;x86_64"
+          "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0" "platform-tools" "system-images;android-34;google_apis;x86_64"
       # JVM tests already run and pass in the independent build job. Avoid
       # a second dependency-resolution pass before emulator setup.
       - name: Start isolated Project 42 sync service
@@ -109,12 +109,12 @@ jobs:
         env:
           ORG_GRADLE_PROJECT_syncBaseUrl: http://10.0.2.2:8000
         with:
-          api-level: 35
+          api-level: 34
           target: google_apis
           arch: x86_64
           profile: pixel_2
           emulator-boot-timeout: 900
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -memory 2048 -cores 2
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -memory 4096 -cores 2
           disable-animations: true
           script: |
             set -o pipefail
