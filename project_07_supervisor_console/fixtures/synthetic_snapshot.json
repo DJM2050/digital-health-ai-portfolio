@@ -1,0 +1,17 @@
+{"snapshot_id":"demo-supervisor-snapshot-2026-12-15","generated_at":"2026-12-15T16:00:00Z",
+"tasks":[
+{"task_id":"TASK-1001","facility_code":"FAC-ADD-01","region":"Central","assigned_to":"hew-demo-01","status":"in_progress","updated_at":"2026-12-15T10:00:00Z","due_at":"2026-12-15T12:00:00Z"},
+{"task_id":"TASK-1002","facility_code":"FAC-ADD-01","region":"Central","assigned_to":"hew-demo-01","status":"saved","updated_at":"2026-12-15T11:00:00Z","due_at":"2026-12-16T12:00:00Z"},
+{"task_id":"TASK-1003","facility_code":"FAC-ORO-02","region":"West","assigned_to":"hew-demo-02","status":"submitted","updated_at":"2026-12-15T09:30:00Z","due_at":"2026-12-15T14:00:00Z"},
+{"task_id":"TASK-1004","facility_code":"FAC-ORO-02","region":"West","assigned_to":"hew-demo-03","status":"accepted","updated_at":"2026-12-15T08:00:00Z","due_at":"2026-12-14T12:00:00Z"}],
+"referrals":[
+{"referral_id":"REF-2001","source_facility":"FAC-ADD-01","destination_facility":"FAC-ADD-02","region":"Central","status":"issued","due_at":"2026-12-15T13:00:00Z"},
+{"referral_id":"REF-2002","source_facility":"FAC-ORO-02","destination_facility":"FAC-ORO-03","region":"West","status":"received","due_at":"2026-12-16T13:00:00Z"}],
+"devices":[
+{"device_id":"DEV-01","facility_code":"FAC-ADD-01","region":"Central","sync_status":"pending","pending_items":4,"last_sync_at":"2026-12-15T14:00:00Z"},
+{"device_id":"DEV-02","facility_code":"FAC-ORO-02","region":"West","sync_status":"failed","pending_items":7,"last_sync_at":"2026-12-14T15:00:00Z"},
+{"device_id":"DEV-03","facility_code":"FAC-ORO-02","region":"West","sync_status":"synced","pending_items":0,"last_sync_at":"2026-12-15T15:00:00Z"}],
+"exceptions":[
+{"exception_id":"EX-3001","facility_code":"FAC-ADD-01","region":"Central","category":"sync_failure","severity":"high","status":"open","raised_at":"2026-12-15T14:10:00Z"},
+{"exception_id":"EX-3002","facility_code":"FAC-ORO-02","region":"West","category":"missing_followup","severity":"medium","status":"acknowledged","raised_at":"2026-12-15T13:00:00Z"},
+{"exception_id":"EX-3003","facility_code":"FAC-ORO-02","region":"West","category":"data_quality","severity":"low","status":"resolved","raised_at":"2026-12-15T12:00:00Z"}]}
