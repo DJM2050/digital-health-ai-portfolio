@@ -1,6 +1,6 @@
 # Project 15 — HL7 v2-to-FHIR Mapping & Reconciliation Lab
 
-**Status:** Implemented narrow synthetic mapping service; CI validation pending. **Data mode:** synthetic messages only.
+**Status:** Implemented narrow synthetic mapping service; repository CI passed (run 49815437089). **Data mode:** synthetic messages only.
 
 ## Purpose
 Demonstrate a versioned, traceable mapping path from a constrained HL7 v2 ADT/ORU subset into FHIR R4 Patient and Observation resources. The mapper builds on Project 37's narrow HL7 parser and complements Project 14's selected-profile validation.
