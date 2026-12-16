@@ -1,9 +1,10 @@
 name: Project 36 Android CI
 on:
   push:
-    branches: ["feature/project-35-digital-health-ai-assistant"]
+    branches: ["main", "feature/**"]
     paths: ["project-36-android/**", ".github/workflows/project36-android.yml", "project_42_sync_service/**"]
   pull_request:
+    branches: ["main"]
     paths: ["project-36-android/**", ".github/workflows/project36-android.yml", "project_42_sync_service/**"]
   workflow_dispatch:
 
