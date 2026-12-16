@@ -13,7 +13,12 @@ class ContractService:
    key=(version,event_id)
    if key in self.events:
     existing=self.events[key]
-    return {**existing,"duplicate":True}
+    if existing["payload_hash"]==digest:
+     return {**existing,"duplicate":True}
+    conflict_id="q-"+hashlib.sha256((version+"|"+event_id+"|conflict").encode()).hexdigest()[:16]
+    conflict={"error_id":conflict_id,"contract_version":version,"payload_hash":digest,"status":"quarantined","validation":{"valid":False,"contract_version":version,"errors":[{"path":"eventId","code":"EVENT_ID_PAYLOAD_CONFLICT"}]},"actor_id":actor_id,"created_at":datetime.now(timezone.utc).isoformat()}
+    self.errors[conflict_id]=conflict
+    return conflict
    record={"event_id":event_id,"contract_version":version,"payload_hash":digest,"status":"accepted","validation":result,"actor_id":actor_id,"created_at":datetime.now(timezone.utc).isoformat(),"duplicate":False}
    self.events[key]=record; return dict(record)
   eid="q-"+digest[:16]
