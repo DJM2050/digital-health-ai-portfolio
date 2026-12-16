@@ -17,7 +17,9 @@ jobs:
           cache: "pip"
       - run: pip install -r requirements.txt
       - name: Run repository and Project 43 tests
-        run: python -m pytest -q tests project-37-interoperability/tests project_38_public_health_analytics/tests project_39_ai_governance/tests project_40_dashboard/tests project_41_platform/tests project_42_sync_service/tests project_43_operational_mlops/tests project_44_multilingual_assistant/tests project_45_observability/tests project_46_control_plane/tests project_47_incident_intelligence/tests project_48_integrated_incident_pipeline/tests project_49_programme_performance/tests project_50_executive_intelligence/tests project_51_end_to_end_workflow/tests
+        run: python -m pytest -q tests project_01_hew_product_discovery/tests project-37-interoperability/tests project_38_public_health_analytics/tests project_39_ai_governance/tests project_40_dashboard/tests project_41_platform/tests project_42_sync_service/tests project_43_operational_mlops/tests project_44_multilingual_assistant/tests project_45_observability/tests project_46_control_plane/tests project_47_incident_intelligence/tests project_48_integrated_incident_pipeline/tests project_49_programme_performance/tests project_50_executive_intelligence/tests project_51_end_to_end_workflow/tests
+      - name: Validate Project 01 product requirement register
+        run: python project_01_hew_product_discovery/validate.py
       - name: Generate Project 35 retrieval evaluation report
         run: python -m app.evaluation.runner --output project35-evaluation-report.json
       - name: Generate Project 38 synthetic analytics evidence
