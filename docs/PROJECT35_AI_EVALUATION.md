@@ -32,9 +32,11 @@ The expected labels are curated by the project author for software testing. They
 |---|---|---|
 | Recall@k | Relevant expected source IDs retrieved / all expected relevant source IDs | Depends on hand-authored labels and this small corpus. |
 | Precision@k | Relevant expected source IDs retrieved / all retrieved source IDs | Penalizes unrelated extra retrievals; not a semantic relevance judgment. |
-| Hit Rate@k | Queries with at least one expected relevant source in the top-k / queries with expected sources | Depends on hand-authored labels and this small corpus. |\n| MRR | Mean reciprocal rank of the first expected relevant source | Only computed for cases with expected sources. |
+| Hit Rate@k | Queries with at least one expected relevant source in the top-k / queries with expected sources | Depends on hand-authored labels and this small corpus. |
+| MRR | Mean reciprocal rank of the first expected relevant source | Only computed for cases with expected sources. |
 | Citation precision | Cited source IDs matching expected IDs / all cited source IDs | ID overlap only; does not establish that an answer claim is entailed by the cited passage. |
-| Abstention accuracy | Correct abstain and non-abstain classifications / all cases | Standard classification accuracy; not a clinical safety or risk metric. | Abstention precision | Correct abstentions / all abstention predictions | Small synthetic benchmark; class balance matters. |\n| Abstention recall | Correct abstentions / all cases expected to abstain | Small synthetic benchmark; not evidence of clinical hazard coverage. |
+| Abstention accuracy | Correct abstain and non-abstain classifications / all cases | Standard classification accuracy; not a clinical safety or risk metric. | Abstention precision | Correct abstentions / all abstention predictions | Small synthetic benchmark; class balance matters. |
+| Abstention recall | Correct abstentions / all cases expected to abstain | Small synthetic benchmark; not evidence of clinical hazard coverage. |
 | False abstention / missed abstention | Counts of incorrect abstention decisions by class | Requires larger, independently reviewed data before operational interpretation. |
 
 ## Safety and prompt-injection boundary
@@ -47,7 +49,8 @@ Use the generated JSON report to inspect case-level behavior and metrics. Do not
 
 ## Next evaluation increments
 
-1. Compare Qdrant sparse retrieval with the local lexical baseline using the same frozen and held-out datasets.\n2. Expand the benchmark using a versioned authoring protocol and independent reviewer adjudication.
+1. Compare Qdrant sparse retrieval with the local lexical baseline using the same frozen and held-out datasets.
+2. Expand the benchmark using a versioned authoring protocol and independent reviewer adjudication.
 3. Add paraphrases, ambiguous questions, contradictory passages, stale guidance, multilingual cases and adversarial variants.
 4. Add semantic entailment review for each answer claim and citation span.
 5. Add property-based tests for malformed/oversized input and API abuse.
