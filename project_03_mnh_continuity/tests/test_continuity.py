@@ -73,3 +73,12 @@ def test_api_case_referral_and_timeline(tmp_path):
     assert event.status_code==201
     timeline=client.get(f"/v1/cases/{cid}/timeline")
     assert timeline.status_code==200 and timeline.json()["integrity_verified"]
+
+
+def test_event_key_cannot_be_reused_for_different_event(tmp_path):
+    store=ContinuityStore(str(tmp_path/"db.sqlite")); case=make_case(store)
+    store.record_event(case_id=case["case_id"],event_type="follow_up_recorded",occurred_at=T0,
+        actor_id="hew-demo",actor_role="hew",event_key="same-event-key-001")
+    with pytest.raises(ContinuityError, match="different event request"):
+        store.record_event(case_id=case["case_id"],event_type="birth_event_recorded",occurred_at=T1,
+            actor_id="hew-demo",actor_role="hew",event_key="same-event-key-001")
