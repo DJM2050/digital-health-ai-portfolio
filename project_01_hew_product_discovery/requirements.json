@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "programme": "HEW Assist Product Discovery",
+  "data_classification": "synthetic",
+  "requirements": [
+    {
+      "id": "PR-001",
+      "statement": "Resume interrupted draft without losing saved fields",
+      "priority": "Must",
+      "acceptance": "Restart/resume test confirms draft persistence",
+      "planned_project": "02",
+      "domain": "Product"
+    },
+    {
+      "id": "PR-002",
+      "statement": "Complete the approved core task while offline",
+      "priority": "Must",
+      "acceptance": "Airplane-mode workflow retains valid local state",
+      "planned_project": "02",
+      "domain": "Offline"
+    },
+    {
+      "id": "PR-003",
+      "statement": "Assign a stable idempotency key to each outbound event",
+      "priority": "Must",
+      "acceptance": "Duplicate submission produces one logical record",
+      "planned_project": "02",
+      "domain": "Sync"
+    },
+    {
+      "id": "PR-004",
+      "statement": "Expose explicit synchronization states",
+      "priority": "Must",
+      "acceptance": "Pending, accepted, rejected and conflict states are represented",
+      "planned_project": "07",
+      "domain": "Sync"
+    },
+    {
+      "id": "PR-005",
+      "statement": "Reject invalid or incomplete records before submission",
+      "priority": "Must",
+      "acceptance": "Negative validation tests cover required fields and invalid values",
+      "planned_project": "02",
+      "domain": "Quality"
+    },
+    {
+      "id": "PR-006",
+      "statement": "Track referral from initiation through acknowledgement",
+      "priority": "Should",
+      "acceptance": "Referral state transition and reconciliation tests",
+      "planned_project": "06",
+      "domain": "Workflow"
+    },
+    {
+      "id": "PR-007",
+      "statement": "Track content source, version, reviewer and effective date",
+      "priority": "Must",
+      "acceptance": "Approval and rollback test verifies metadata",
+      "planned_project": "12",
+      "domain": "Governance"
+    },
+    {
+      "id": "PR-008",
+      "statement": "Restrict supervisor views by assigned role",
+      "priority": "Must",
+      "acceptance": "Authorization matrix and negative access tests",
+      "planned_project": "07",
+      "domain": "Security"
+    },
+    {
+      "id": "PR-009",
+      "statement": "Use versioned contracts for external data exchange",
+      "priority": "Must",
+      "acceptance": "Contract tests cover compatible and incompatible schemas",
+      "planned_project": "14",
+      "domain": "Interoperability"
+    },
+    {
+      "id": "PR-010",
+      "statement": "Expose completeness and timeliness limitations in analytics",
+      "priority": "Should",
+      "acceptance": "Synthetic indicator reconciliation report",
+      "planned_project": "20",
+      "domain": "Analytics"
+    },
+    {
+      "id": "PR-011",
+      "statement": "Require qualified review of user-facing language content",
+      "priority": "Must",
+      "acceptance": "Approval record and language QA checklist",
+      "planned_project": "10",
+      "domain": "Localization"
+    },
+    {
+      "id": "PR-012",
+      "statement": "Record auditable state changes without logging sensitive payloads",
+      "priority": "Must",
+      "acceptance": "Audit test confirms metadata-only event records",
+      "planned_project": "30",
+      "domain": "Security"
+    }
+  ]
+}
