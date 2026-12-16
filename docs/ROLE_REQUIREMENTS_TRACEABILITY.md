@@ -101,3 +101,23 @@ D: Project 50 integrates synthetic evidence from AI evaluation, public-health da
 ## Project 51 — Cross-service end-to-end engineering evidence
 
 D: Project 51 demonstrates a traced synthetic workflow across Project 41 FHIR validation, Project 42 offline sync ingestion, Project 48 observability/incident intelligence, Project 49 programme scorecard analytics and Project 50 executive evidence consolidation. Resilience evidence includes preflight-before-write validation, configurable downstream timeouts, injected-service outage tests, explicit failed/partial-failure traces, correlation propagation, stable idempotent recovery, and a payload-free SQLite execution ledger with authenticated run lookup, request-fingerprint binding, attempt history and app-restart persistence. On commit `2f9e628b4b3d59c99c6ee5378d3f476aa1d09ba2`, full repository CI passed 135 tests, including 20 Project 51 tests; Docker build, container HTTP execution, authenticated persisted-ledger lookup and SHA-256 event-chain integrity verification passed. Append-only controls and tamper detection are covered by deterministic tests. P: This is a synthetic portfolio demonstration, not production deployment or actual LMH/MoH integration. G: multi-instance distributed orchestration, automatic retry/backoff, circuit breaking, production identity/TLS, real data agreements, full standards conformance, field validation, operational support and programme owner acceptance.
+
+
+## New role-aligned engineering series: Projects 01–34
+
+The new series is a planned evidence programme; only Project 01 currently has a design-stage evidence pack. The catalogue records project-level acceptance evidence and delivery dependencies. Do not treat planned items as completed capabilities.
+
+| Vacancy requirement / gap | New project mapping | Evidence target |
+|---|---|---|
+| Product discovery, HEP Assist / Extension Essentials-type product design | 01–02 | HEW workflow discovery, product charter, task state model, backlog and acceptance tests |
+| Maternal/newborn, child health, immunization and referral workflows | 03–06 | Synthetic workflow state machines, referral acknowledgement and exception handling; clinical review required |
+| Supervisor workflows and offline access | 07–09 | Role-scoped operations console, signed offline content, secure Android session lifecycle |
+| Local-language content and accessibility | 10–11, 27–28 | Qualified translation workflow, speech benchmark and low-resource language model/speech experiments |
+| Clinical content governance and safety | 12–13 | Source/version approval, hazard log, human escalation and explicit non-clinical boundaries |
+| FHIR/HL7/DHIS2/eCHIS interoperability | 14–19 | Published-profile validation, mapping/reconciliation, simulated eCHIS contracts and terminology review |
+| Data quality, engineering, analytics and ML | 20–24 | Lineage-aware ETL, temporal model comparison, indicator/cohort analytics and privacy-aware geographic analysis |
+| Health AI/LLM/NLP and responsible AI | 25–29 | Governed model gateway, expert-reviewed evaluation protocol, permitted adaptation experiments and red-team tests |
+| Privacy, security, DevSecOps and deployment | 30–32 | DPIA-style assessment, threat model, SBOM/security gates, deployment and restore evidence |
+| QA/UAT, field simulation, training and adoption | 33–34 | Reproducible test harness, field-scenario simulations, ToT curriculum and learning-platform integration boundary |
+
+The Projects 01–34 catalogue is at [PROJECTS_01_34_ROLE_ALIGNED_CATALOG.md](PROJECTS_01_34_ROLE_ALIGNED_CATALOG.md). Project 01's initial discovery pack is at [project_01_hew_product_discovery/README.md](../project_01_hew_product_discovery/README.md).
