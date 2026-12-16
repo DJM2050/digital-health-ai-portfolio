@@ -6,7 +6,8 @@ on:
       - "feature/**"
   pull_request:
     branches:
-      - main
+      - main  workflow_dispatch:
+
 jobs:
   integration:
     runs-on: ubuntu-24.04
