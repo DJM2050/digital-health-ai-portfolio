@@ -1,6 +1,6 @@
 # Project 10 — Multilingual Health Content Governance Studio
 
-**Status:** Implemented synthetic reference service; CI validation pending. **Data mode:** synthetic only.
+**Status:** Implemented synthetic reference service; repository CI passed (run 49805999560). **Data mode:** synthetic only.
 
 ## Purpose
 Govern versioned source content and Amharic/Afaan Oromoo/English translations through independent review and controlled publication. This complements Project 44 multilingual retrieval and Project 08 offline bundle signing: Project 10 governs the content lifecycle; it does not replace translation evaluation or distribution.
