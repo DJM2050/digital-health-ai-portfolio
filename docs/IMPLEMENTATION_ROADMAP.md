@@ -30,7 +30,7 @@ Acceptance: clean local setup; repeatable CI; versioned evaluation set; Qdrant d
 
 ## Workstream 2 — Offline-first Android field workflow
 **Priority:** Critical gap.  
-**Status:** Initial Android reference implementation committed under `project-36-android/`. Python CI and Android CI both pass on commit `6952db23405605f26bfac2b7bbd892f151d616e5`, including the configured Android unit-test and APK-build steps. This is build/test evidence only; the app is not field-ready. See its README for implemented behavior and remaining validation gaps.  
+**Status:** Android reference implementation committed under `project-36-android/`. The latest recorded Android workflow completed the JVM unit tests, debug APK assembly, APK verification and artifact upload successfully. Its separate emulator persistence/live-sync job was still running at the latest status check; end-to-end Android-to-Project 42 validation remains unverified. Build success is not field-readiness evidence. See its README for implemented behavior and remaining validation gaps.  
 **Project 36:** Offline-First Community Health Worker Workflow.
 
 Core demonstration:
@@ -48,7 +48,7 @@ Acceptance: core workflow works offline; app restart preserves unsynced data; sy
 
 ## Workstream 3 — Interoperability and health data exchange
 **Priority:** Critical gap.  
-**Status:** Initial Project 37 synthetic interoperability sandbox committed under `project-37-interoperability/` and `project_37_interoperability/`. The initial endpoints and tests cover narrow payload validation only; see README for boundaries.
+**Status:** Project 37's synthetic interoperability sandbox is implemented across the documentation and Python package directories. Its endpoints and tests cover narrow payload validation only; see README for boundaries.
 
 Core demonstration:
 - Expand lightweight FHIR checks to validation against selected official profiles.
@@ -91,7 +91,7 @@ Acceptance: evidence is versioned and traceable; thresholds are approved by acco
 
 ## Workstream 6 — Extension Essentials / learning platform operations
 **Priority:** Medium.  
-**Proposed Project 39:** Digital Learning Platform Integration and Operations.
+**Proposed extension (project number intentionally unassigned):** Digital Learning Platform Integration and Operations. Project 39 is already the AI Quality, Safety & Governance Control Plane; do not reuse its number.
 
 Core demonstration: learning content/competency metadata, simulated OppiaMobile/Moodle integration, enrollment/progress/completion events, ToT plan, hosting/backup/upgrade/migration runbook.
 
