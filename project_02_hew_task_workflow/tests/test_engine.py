@@ -90,3 +90,27 @@ def test_api_returns_conflict_for_stale_version(tmp_path):
         response = client.post(f"/v1/tasks/{created['task_id']}/transitions", headers={"Idempotency-Key":key},
             json={"target":target, "actor_id":"hew-demo-01", "actor_role":"field_worker", "expected_version":version})
     assert response.status_code == 409
+
+
+def test_idempotency_key_reuse_for_different_transition_is_rejected(tmp_path):
+    engine = WorkflowEngine(str(tmp_path / "workflow.db"))
+    task = make_task(engine)
+    engine.transition(task_id=task["task_id"], target="in_progress", actor_id="field-demo",
+                      actor_role="field_worker", expected_version=1, idempotency_key="event-key-401")
+    with pytest.raises(WorkflowError, match="different transition request"):
+        engine.transition(task_id=task["task_id"], target="saved", actor_id="field-demo",
+                          actor_role="field_worker", expected_version=2, idempotency_key="event-key-401")
+
+
+def test_accepted_task_is_terminal(tmp_path):
+    engine = WorkflowEngine(str(tmp_path / "workflow.db"))
+    task = make_task(engine)
+    task = engine.transition(task_id=task["task_id"], target="in_progress", actor_id="field-demo",
+                             actor_role="field_worker", expected_version=1, idempotency_key="event-key-501")
+    task = engine.transition(task_id=task["task_id"], target="submitted", actor_id="field-demo",
+                             actor_role="field_worker", expected_version=2, idempotency_key="event-key-502")
+    task = engine.transition(task_id=task["task_id"], target="accepted", actor_id="supervisor-demo",
+                             actor_role="supervisor", expected_version=3, idempotency_key="event-key-503")
+    with pytest.raises(WorkflowError):
+        engine.transition(task_id=task["task_id"], target="rejected", actor_id="supervisor-demo",
+                          actor_role="supervisor", expected_version=4, idempotency_key="event-key-504")
