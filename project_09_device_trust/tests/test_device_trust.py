@@ -42,6 +42,6 @@ def test_api_exposes_no_attestation_shortcut_and_health():
  assert c.get("/health/live").json()["attestation"]=="external-verifier-required"
  r=c.post("/v1/devices",json={"device_id":"d","actor_id":"a","platform":"android","key_thumbprint":KEY,"app_version":"1","attestation":"verified"})
  assert r.status_code==422
- r=c.post("/v1/devices",json={"device_id":"d","actor_id":"a","platform":"android","key_thumbprint":KEY,"app_version":"1})
+ r=c.post("/v1/devices",json={"device_id":"d","actor_id":"a","platform":"android","key_thumbprint":KEY,"app_version":"1"})
  assert r.status_code==201
  assert c.post("/v1/sessions",json={"device_id":"d","actor_id":"a","key_thumbprint":KEY}).status_code==409
