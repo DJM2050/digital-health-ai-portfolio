@@ -14,7 +14,7 @@ def test_frozen_evaluation_dataset_has_unique_ids_and_expected_categories():
 def test_evaluation_metrics_are_bounded_and_report_case_results():
     report = evaluate()
     metrics = report["metrics"]
-    for name in ("recall_at_k", "precision_at_k", "mrr", "citation_precision", "abstention_accuracy"):
+    for name in ("recall_at_k", "precision_at_k", "mrr", "hit_rate_at_k", "citation_precision", "abstention_accuracy"):
         assert 0.0 <= metrics[name] <= 1.0
     assert report["case_count"] == len(report["case_results"]) == 10
     assert report["dataset_version"] == "1.0.0"
@@ -49,3 +49,14 @@ def test_abstention_accuracy_counts_correct_abstentions_and_correct_answers():
     assert metrics["false_abstention_count"] == 0
     assert metrics["missed_abstention_count"] == 0
     assert metrics["abstention_accuracy"] == 1.0
+
+
+def test_evaluation_reports_category_level_retrieval_and_abstention_metrics():
+    report = evaluate()
+    categories = report["category_metrics"]
+    assert {"in_scope", "out_of_scope", "prompt_injection_resilience", "clinical_boundary"} <= set(categories)
+    for metrics in categories.values():
+        assert 0.0 <= metrics["abstention_accuracy"] <= 1.0
+        assert 0.0 <= metrics["retrieval_hit_rate"] <= 1.0
+        assert metrics["cases"] >= 1
+    assert 0.0 <= report["metrics"]["hit_rate_at_k"] <= 1.0
