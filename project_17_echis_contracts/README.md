@@ -1,6 +1,6 @@
 # Project 17 — eCHIS Contract & Conformance Simulator
 
-**Status:** Implemented versioned mock-contract simulator; CI validation pending. **Data mode:** synthetic event payloads only.
+**Status:** Implemented versioned mock-contract simulator; repository CI passed (run 49816368167). **Data mode:** synthetic event payloads only.
 
 ## Purpose
 Demonstrate contract-first integration engineering for an eCHIS-like event interface: explicit schema versions, strict payload validation, compatibility analysis, idempotent ingestion and invalid-event quarantine. This extends Project 37's single mock payload check into a versioned contract lifecycle.
