@@ -7,6 +7,8 @@ from .validators import (
     validate_dhis2_payload, validate_echis_payload,
 )
 
+from .terminology import map_local_code
+
 app = FastAPI(
     title="Project 37 — Digital Health Interoperability Sandbox",
     version="0.1.0",
