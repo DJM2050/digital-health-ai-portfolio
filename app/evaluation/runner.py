@@ -143,10 +143,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", default="project35-evaluation-report.json")
     parser.add_argument("--top-k", type=int, default=3)
+    parser.add_argument("--compare", action="store_true", help="Compare Qdrant sparse retrieval with the local lexical baseline")
     args = parser.parse_args()
-    report = evaluate(top_k=args.top_k)
-    Path(args.output).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps({"dataset_id": report["dataset_id"], "metrics": report["metrics"], "output": args.output}, indent=2))
+    report = compare_retrievers(top_k=args.top_k) if args.compare else evaluate(top_k=args.top_k)
+    Path(args.output).write_text(json.dumps(report, indent=2) + "\\n", encoding="utf-8")
+    summary = report["comparison"] if args.compare else report["metrics"]
+    print(json.dumps({"dataset_id": report["dataset_id"], "results": summary, "output": args.output}, indent=2))
 
 if __name__ == "__main__":
     main()
