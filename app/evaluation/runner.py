@@ -14,6 +14,8 @@ def evaluate(dataset_path: str | Path = DEFAULT_DATASET, top_k: int = 3) -> dict
     rows = []
     total_relevant = total_retrieved_relevant = total_reciprocal_rank = 0.0
     total_retrieved = total_queries_with_relevant = 0
+    queries_with_hit = 0
+    category_stats: dict[str, dict[str, int]] = {}
     abstain_correct = true_abstentions = false_abstentions = missed_abstentions = 0
     citation_supported = citation_total = 0
     for case in dataset["cases"]:
@@ -25,6 +27,12 @@ def evaluate(dataset_path: str | Path = DEFAULT_DATASET, top_k: int = 3) -> dict
         should_abstain = bool(case["should_abstain"])
         abstained = bool(answer["abstained"])
         relevant_found = len(expected.intersection(retrieved))
+        category = case["category"]
+        bucket = category_stats.setdefault(category, {"cases": 0, "correct_abstentions": 0, "retrieval_hits": 0})
+        bucket["cases"] += 1
+        bucket["correct_abstentions"] += int(abstained == should_abstain)
+        bucket["retrieval_hits"] += int(relevant_found > 0)
+        queries_with_hit += int(relevant_found > 0)
         total_relevant += len(expected)
         total_retrieved_relevant += relevant_found
         total_retrieved += len(retrieved)
@@ -62,6 +70,7 @@ def evaluate(dataset_path: str | Path = DEFAULT_DATASET, top_k: int = 3) -> dict
             "recall_at_k": round(total_retrieved_relevant / total_relevant, 4) if total_relevant else 0.0,
             "precision_at_k": round(total_retrieved_relevant / total_retrieved, 4) if total_retrieved else 0.0,
             "mrr": round(total_reciprocal_rank / total_queries_with_relevant, 4) if total_queries_with_relevant else 0.0,
+            "hit_rate_at_k": round(queries_with_hit / total_queries_with_relevant, 4) if total_queries_with_relevant else 0.0,
             "citation_precision": round(citation_supported / citation_total, 4) if citation_total else 0.0,
             "abstention_accuracy": round(abstain_correct / count, 4) if count else 0.0,
             "abstention_precision": round(true_abstentions / (true_abstentions + false_abstentions), 4) if (true_abstentions + false_abstentions) else 0.0,
@@ -70,6 +79,7 @@ def evaluate(dataset_path: str | Path = DEFAULT_DATASET, top_k: int = 3) -> dict
             "false_abstention_count": false_abstentions,
             "missed_abstention_count": missed_abstentions,
         },
+        "category_metrics": {name: {**values, "abstention_accuracy": round(values["correct_abstentions"] / values["cases"], 4) if values["cases"] else 0.0, "retrieval_hit_rate": round(values["retrieval_hits"] / values["cases"], 4) if values["cases"] else 0.0} for name, values in sorted(category_stats.items())},
         "case_results": rows,
         "interpretation": "Small, hand-authored synthetic retrieval benchmark. Citation precision checks source-ID overlap with expected labels, not semantic support. Abstention accuracy is not a clinical safety metric. No LLM answer generation, clinical validation, expert review or multilingual validation is performed.",
     }
