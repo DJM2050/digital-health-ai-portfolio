@@ -2,7 +2,7 @@
 
 **Programme:** Senior Manager, Digital Health (Ethiopia) portfolio extension  
 **Purpose:** Add role-specific engineering and delivery evidence before the existing Projects 35–51.  
-**Status at publication:** Project definitions are a delivery backlog, not a claim that all 34 systems have been implemented. Projects 01–14 have initial implementation/evidence packs; Projects 15–34 remain planned until code, tests and review evidence are committed.
+**Status at publication:** Project definitions are a delivery backlog, not a claim that all 34 systems have been implemented. Projects 01–15 have initial implementation/evidence packs; Projects 16–34 remain planned until code, tests and review evidence are committed.
 
 ## Design rules
 
@@ -32,7 +32,7 @@
 | 12 | Clinical Content Versioning & Approval Registry | Content governance | Immutable release snapshots, provenance, independent approval, effective-date scheduling, retirement and audited rollback | 01, 10, 13 | **Implemented — CI passed** |
 | 13 | Clinical Safety & Hazard Analysis Workbench | Clinical governance and risk | Structured hazard log, 5×5 illustrative risk matrix, independent control verification, risk acceptance gates, closure and hash-linked audit | 01, 03–06, 12 | **Implemented — CI passed** |
 | 14 | FHIR R4 Profile Validation Lab | Interoperability | Versioned local profile pack, selected FHIR R4 cardinality/type/code/reference checks, positive/negative fixtures and reproducible report | 37 | **Implemented — CI pending** |
-| 15 | HL7 v2-to-FHIR Mapping & Reconciliation | Interoperability engineering | Versioned ADT/ORU mapping, field-level provenance, error queue and round-trip tests | 14, 37 | Planned |
+| 15 | HL7 v2-to-FHIR Mapping & Reconciliation | Interoperability engineering | Versioned ADT/ORU mapping, field-level provenance, deterministic resource IDs, idempotent reconciliation, error queue and synthetic mapping tests | 14, 37 | **Implemented — CI pending** |
 | 16 | DHIS2 Metadata & Aggregate Exchange Sandbox | National reporting interoperability | Metadata mapping, aggregate payload validation, simulated import/export, reconciliation and retry | 37–38 | Planned |
 | 17 | eCHIS Contract & Conformance Simulator | eCHIS integration | Versioned mock contract, schema evolution, contract tests and explicit non-production boundary | 37, 41 | Planned |
 | 18 | OpenHIM-Style Mediation & Routing Lab | Integration architecture | Local mediation routes, adapter isolation, request correlation, retry and dead-letter handling | 14–17, 41 | Planned |
