@@ -62,7 +62,7 @@ jobs:
   emulator-integration:
     name: Emulator persistence and live API integration
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 18
     defaults:
       run:
         working-directory: project-36-android
@@ -113,12 +113,12 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_2
-          emulator-boot-timeout: 900
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -memory 4096 -cores 2
+          emulator-boot-timeout: 600
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -memory 2048 -cores 2
           disable-animations: true
           script: |
             set -o pipefail
-            timeout 15m gradle --no-daemon --stacktrace connectedDebugAndroidTest
+            timeout 8m gradle --no-daemon --max-workers=2 --stacktrace connectedDebugAndroidTest
       - name: Capture emulator diagnostics on failure
         if: failure()
         working-directory: .
