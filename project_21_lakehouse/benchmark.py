@@ -12,7 +12,7 @@ def build_report():
         lakehouse = PublicHealthLakehouse(Path(directory) / "lakehouse")
         manifest = lakehouse.ingest("p21-synthetic-demo-001", generate_rows(12))
         replay = lakehouse.ingest("p21-synthetic-demo-001", generate_rows(12))
-        assert replay["raw_sha256"] == manifest["raw_sha256"]
+        assert replay["layers"]["raw"]["sha256"] == manifest["layers"]["raw"]["sha256"]
         return manifest
 
 
