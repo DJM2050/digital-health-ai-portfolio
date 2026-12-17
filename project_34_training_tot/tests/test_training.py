@@ -9,3 +9,7 @@ def test_assessment_threshold():
 def test_lms_adapter_rejects_unknowns():
  with pytest.raises(ValueError):lms_event("canvas","u","M1","started","now")
  with pytest.raises(ValueError):lms_event("moodle","u","bad","started","now")
+
+def test_lms_event_requires_learner_and_timestamp():
+ with pytest.raises(ValueError):lms_event("moodle","","M1","started","now")
+ with pytest.raises(ValueError):lms_event("moodle","u","M1","started","")
