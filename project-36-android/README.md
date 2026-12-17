@@ -15,7 +15,7 @@
 - Retry for network/transient server failures.
 - Terminal 4xx failures are marked failed and removed from automatic retry.
 - JVM unit tests for accepted, duplicate, conflict and retry state transitions.
-- Android instrumentation test now exercises encrypted payload and durable outbox persistence across Room database close/reopen; execution remains unverified until a stable emulator run completes.
+- Android instrumentation tests cover encrypted payload/outbox persistence across Room database close/reopen and a WorkManager → Project 42 live synthetic sync with authenticated server-version receipt; execution remains unverified until the updated emulator workflow completes.
 
 ## Build and test
 
@@ -30,7 +30,7 @@ gradle assembleDebug
 The default endpoint is deliberately `https://example.invalid`. Configure `SYNC_BASE_URL` to a controlled test service before network testing. See [SYNC_CONTRACT.md](SYNC_CONTRACT.md). The matching server implementation is [Project 42](../project_42_sync_service/README.md).
 
 ## Current limitations
-- Emulator instrumentation is pending verification. Even after local instrumentation passes, full network synchronization against Project 42, interrupted-network recovery and device testing remain separate acceptance gates.
+- Emulator instrumentation is pending verification. The updated suite now includes the real WorkManager-to-Project 42 HTTP path and server-side version receipt; the result must be confirmed in GitHub Actions before this gate is closed. Interrupted-network recovery, force-stop/reboot behavior and physical-device testing remain separate acceptance gates.
 - No production identity provider, token refresh, expiry, revocation or device/user authorization.
 - The Android adapter currently supports new-record submission and exact replay; updating an existing record using server versions is not implemented.
 - Conflict is surfaced, not resolved; no supervisor queue.
@@ -47,4 +47,4 @@ Synthetic data only. Never enter patient names, phone numbers, national identifi
 
 ## Completion gate
 
-Project 36 stays **WAITING** until the Android CI workflow can boot a supported emulator and pass the instrumentation suite, followed by an end-to-end Android worker → Project 42 API synchronization test using synthetic records. APK assembly or JVM unit tests alone do not satisfy this gate. No public endpoint, production API or user-provided APK is required; the integration can use the repository's local synthetic service and test fixtures.
+Project 36 stays **WAITING** until the Android CI workflow boots a supported emulator and passes both instrumentation tests: Room persistence/outbox recovery and WorkManager → Project 42 authenticated API synchronization with a server-version receipt. APK assembly or JVM unit tests alone do not satisfy this gate. No public endpoint, production API or user-provided APK is required; the integration can use the repository's local synthetic service and test fixtures.
