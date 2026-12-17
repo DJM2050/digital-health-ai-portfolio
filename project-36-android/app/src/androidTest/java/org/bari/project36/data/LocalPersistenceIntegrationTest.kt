@@ -5,7 +5,14 @@ import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import kotlinx.coroutines.runBlocking
+import org.bari.project36.BuildConfig
 import org.bari.project36.security.PayloadCipher
+import org.bari.project36.security.SyncTokenStore
+import org.bari.project36.sync.SyncWorker
+import kotlinx.coroutines.delay
+import java.net.HttpURLConnection
+import java.net.URL
+import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
@@ -56,6 +63,60 @@ class LocalPersistenceIntegrationTest {
             assertNotEquals("", outboxAfterReopen.single().idempotencyKey)
         } finally {
             secondOpen.close()
+            context.deleteDatabase(databaseName)
+        }
+    }
+    @Test
+    fun workManagerSyncsEncryptedOutboxToProject42AndVerifiesServerReceipt() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val databaseName = "project36.db"
+        context.deleteDatabase(databaseName)
+        val token = "project36-instrumentation-token"
+        val encounterId = "synthetic-live-sync-002"
+        val payload = """{"visitType":"synthetic_sync_test","synthetic":true}"""
+        val database = Room.databaseBuilder(context, LocalDatabase::class.java, databaseName).build()
+        try {
+            SyncTokenStore(context).save(token)
+            EncounterRepository(database, PayloadCipher()).capture(
+                EncounterDraft(
+                    id = encounterId,
+                    workflowType = "home_visit",
+                    facilityCode = "SYNTH-FAC",
+                    capturedAtEpochMs = 1_765_000_000_001L,
+                    syntheticPayload = payload,
+                )
+            )
+            SyncWorker.enqueue(context)
+
+            var state: String? = null
+            repeat(120) {
+                state = database.encounterDao().encounter(encounterId)?.state
+                if (state == "SYNCED") return@repeat
+                delay(500)
+            }
+            assertEquals("SYNCED", state)
+            assertEquals(0, database.encounterDao().pendingOutbox().size)
+
+            val connection = (URL(
+                BuildConfig.SYNC_BASE_URL.trimEnd('/') +
+                    "/v1/sync/encounters/" + encounterId + "/version"
+            ).openConnection() as HttpURLConnection).apply {
+                requestMethod = "GET"
+                connectTimeout = 5000
+                readTimeout = 5000
+                setRequestProperty("Authorization", "Bearer $token")
+            }
+            try {
+                assertEquals(200, connection.responseCode)
+                val receipt = JSONObject(connection.inputStream.bufferedReader().use { it.readText() })
+                assertEquals(encounterId, receipt.getString("record_id"))
+                assertEquals(1, receipt.getInt("version"))
+            } finally {
+                connection.disconnect()
+            }
+        } finally {
+            database.close()
+            SyncTokenStore(context).clear()
             context.deleteDatabase(databaseName)
         }
     }
