@@ -1,6 +1,6 @@
 # Project 22 — Public-Health Forecasting & Model Comparison Lab
 
-**Status:** Implemented synthetic reference evaluation; CI validation pending. **Data mode:** synthetic aggregate programme data only.
+**Status:** Implemented synthetic reference evaluation; CI passed in run [50049287074](https://github.com/DJM2050/digital-health-ai-portfolio/actions/runs/50049287074). **Data mode:** synthetic aggregate programme data only.
 
 ## Purpose
 
