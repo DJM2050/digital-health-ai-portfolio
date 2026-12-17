@@ -1,4 +1,4 @@
-# Project 26 — Expert-Reviewed Health RAG Evaluation Suite
+# Project 26 — Evidence-Grounded Health RAG Evaluation Suite
 
 **Status:** Deterministic synthetic evaluation harness; independent expert review not performed.
 
