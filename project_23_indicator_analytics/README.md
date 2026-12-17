@@ -1,6 +1,6 @@
 # Project 23 — Health Programme Indicator & Cohort Analytics
 
-**Status:** Synthetic reference implementation; CI verification pending. **Data mode:** synthetic-only.
+**Status:** Implemented — automated tests and API smoke check passed in [CI run 50050799820](https://github.com/DJM2050/digital-health-ai-portfolio/actions/runs/50050799820). **Data mode:** synthetic-only. **Data mode:** synthetic-only.
 
 ## Purpose
 Governed calculation layer for explicit indicator definitions, cohort windows, numerator/denominator rules, disaggregation, small-cell suppression and reproducible scorecards. Complements Project 20 (quality/lineage), Project 21 (data pipeline), Project 22 (forecast evaluation) and Project 49 (programme scorecard).
