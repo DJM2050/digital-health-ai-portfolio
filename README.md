@@ -36,10 +36,11 @@ For a hiring manager, technical reviewer or delivery partner, the recommended se
 9. **[Project 06 referral coordination](project_06_referral_coordination/README.md)** — inspect cross-facility referral acknowledgement, counter-referral, overdue queues and reconciliation.
 10. **[Project 07 supervisor field operations console](project_07_supervisor_console/README.md)** — inspect workload aggregation, overdue task/referral queues, sync metadata, exception handling and snapshot validation.
 11. **[Project 51 end-to-end workflow](project_51_end_to_end_workflow/README.md)** — inspect the integrated workflow, resilience, execution ledger and integrity controls.
-12. **[Projects 35–38](#core-digital-health-engineering)** — review the application, mobile, interoperability and data foundations.
-13. **[Projects 39–50](#integrated-platform-assurance-and-programme-intelligence)** — inspect governance, operations, ML and programme intelligence.
-14. **[Professional experience evidence](docs/PROFESSIONAL_EXPERIENCE_EVIDENCE.md)** — separate employment experience from repository-authored demonstrations.
-15. **[Evidence and validation standard](docs/EVIDENCE_AND_VALIDATION_STANDARD.md)** — review what each test or demonstration does and does not prove.
+12. **[Project 23 indicator and cohort analytics](project_23_indicator_analytics/README.md)** — inspect governed synthetic definitions, cohort windows, denominator logic, suppression and reproducibility.
+13. **[Projects 35–38](#core-digital-health-engineering)** — review the application, mobile, interoperability and data foundations.
+14. **[Projects 39–50](#integrated-platform-assurance-and-programme-intelligence)** — inspect governance, operations, ML and programme intelligence.
+15. **[Professional experience evidence](docs/PROFESSIONAL_EXPERIENCE_EVIDENCE.md)** — separate employment experience from repository-authored demonstrations.
+16. **[Evidence and validation standard](docs/EVIDENCE_AND_VALIDATION_STANDARD.md)** — review what each test or demonstration does and does not prove.
 
 ## New role-aligned engineering series: Projects 01–34
 
