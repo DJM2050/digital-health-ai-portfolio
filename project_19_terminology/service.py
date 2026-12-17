@@ -9,7 +9,7 @@ class TerminologyService:
  def __init__(self):
   self.mappings=[]; self.review_queue=[]; self.version=1
   self.add_mapping("SYN-ECHIS","ANC1","Antenatal first contact","SYN-INDICATOR","ANC_FIRST_CONTACT","Antenatal first contact","demo-terminology-2026.1","seed-owner")
-  self.add_mapping("SYN-DHIS2","ANC1","ANC first visit","SYN-INDICATOR","ANC_FIRST_CONTACT","Antenatal first contact","demo-terminology-2026.1","seed-owner")
+  self.add_mapping("SYN-DHIS2","ANC1","Antenatal first contact","SYN-INDICATOR","ANC_FIRST_CONTACT","Antenatal first contact","demo-terminology-2026.1","seed-owner")
   self.add_mapping("SYN-ECHIS","PNC1","Postnatal first contact","SYN-INDICATOR","PNC_FIRST_CONTACT","Postnatal first contact","demo-terminology-2026.1","seed-owner")
  def add_mapping(self,source_system,source_code,source_display,target_system,target_code,target_display,source_reference,approved_by):
   fields=[("source_system",source_system),("source_code",source_code),("source_display",source_display),("target_system",target_system),("target_code",target_code),("target_display",target_display),("source_reference",source_reference),("approved_by",approved_by)]
