@@ -2,7 +2,7 @@
 
 **Programme:** Senior Manager, Digital Health (Ethiopia) portfolio extension  
 **Purpose:** Add role-specific engineering and delivery evidence before the existing Projects 35–51.  
-**Status at publication:** Project definitions are a delivery backlog, not a claim that all 34 systems have been implemented. Projects 01–21 have initial implementation/evidence packs; Projects 22–34 remain planned until code, tests and review evidence are committed.
+**Status at publication:** Project definitions are a delivery backlog, not a claim that all 34 systems have been implemented. Projects 01–22 have initial implementation/evidence packs; Projects 23–34 remain planned until code, tests and review evidence are committed.
 
 ## Design rules
 
@@ -39,7 +39,7 @@
 | 19 | Health Terminology Mapping & Value-Set Service | Semantic interoperability | Versioned local maps, exact/ambiguous/unmapped resolution, human review queue and synthetic evidence | 14–17, 37 | **Implemented — CI passed** |
 | 20 | Health Data Quality & Lineage Observatory | Data governance | Downstream quality scorecard, versioned rules, field-level lineage declarations, anomaly findings and human review API over Project 38 ETL evidence | 38, 39, 49 | **Implemented — CI passed** |
 | 21 | Public-Health Data Lakehouse & ETL Pipeline | Data engineering | Immutable raw batch capture, strict versioned contract, Project 38 validated SQLite layer, curated regional/monthly aggregates, checksums, lineage manifest and idempotent replay | 20, 38 | **Implemented — CI passed** |
-| 22 | Public-Health Forecasting & Model Comparison Lab | Data science / ML | Baseline comparisons, temporal validation, uncertainty, subgroup diagnostics and model card | 21, 43 | Planned |
+| 22 | Public-Health Forecasting & Model Comparison Lab | Data science / ML | Last-value, linear-trend and seasonal-naive comparisons; temporal train/validation/test split; walk-forward evaluation; empirical uncertainty bands; regional/indicator diagnostics and model card | 21, 43 | **Implemented — CI pending** |
 | 23 | Health Programme Indicator & Cohort Analytics | Monitoring and evaluation | Indicator definitions, denominator logic, cohort windows, disaggregation and reproducible scorecards | 20–22, 49 | Planned |
 | 24 | Geographic Equity & Service Coverage Analytics | Public-health analytics | Synthetic geospatial coverage, access gaps, uncertainty and privacy-aware aggregation | 21, 23 | Planned |
 | 25 | Governed AI Model Gateway for Health Knowledge | AI architecture | Provider abstraction, policy routing, rate limits, prompt/version logging and fail-closed controls | 35, 39 | Planned |
