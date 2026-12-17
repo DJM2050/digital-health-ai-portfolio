@@ -27,7 +27,7 @@ def test_anomalies_are_reported_without_mutating_source_rows(tmp_path):
 
 def test_human_review_is_required_and_single_transition():
     service=DataQualityObservatory(); rows=generate_rows(12)
-    report=service.assess(rows,{"input_rows":len(rows),"accepted_rows":len(rows)-1,"rejected_rows":1,"duplicate_rows":0},default_lineage(),"review-001")
+    report=service.assess(rows,{"input_rows":len(rows),"accepted_rows":len(rows)-1,"rejected_rows":1,"duplicate_rows":0},default_lineage()[:-1],"review-001")
     finding=report["findings"][0]
     reviewed=service.review_finding(finding["finding_id"],"reviewer-1","accepted","Reviewed synthetic evidence")
     assert reviewed["status"]=="accepted" and reviewed["reviewer_id"]=="reviewer-1"
