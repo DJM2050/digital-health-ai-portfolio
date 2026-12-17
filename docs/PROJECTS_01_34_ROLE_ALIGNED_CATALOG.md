@@ -2,7 +2,7 @@
 
 **Programme:** Senior Manager, Digital Health (Ethiopia) portfolio extension  
 **Purpose:** Add role-specific engineering and delivery evidence before the existing Projects 35–51.  
-**Status at publication:** Project definitions are a delivery backlog, not a claim that all 34 systems have been implemented. Projects 01–34 now have committed implementation or evidence packs. Projects 24–34 automated tests, API smoke checks and evidence benchmarks passed in [CI run 50054115863](https://github.com/DJM2050/digital-health-ai-portfolio/actions/runs/50054115863). Synthetic reference implementations do not imply production, clinical or institutional validation.
+**Current status:** Projects 01–34 have committed implementation or evidence packs. The full repository CI, Qdrant integration, Project 51 containerized integration and supply-chain advisory scan passed on the assurance baseline commit in [CI run 50057338644](https://github.com/DJM2050/digital-health-ai-portfolio/actions/runs/50057338644), [Project 51 run 50057338679](https://github.com/DJM2050/digital-health-ai-portfolio/actions/runs/50057338679) and [security run 50057338680](https://github.com/DJM2050/digital-health-ai-portfolio/actions/runs/50057338680). Project 01 remains a discovery/evidence pack rather than a deployed application. Project 36 Android emulator/device end-to-end validation remains WAITING. Synthetic reference implementations do not imply production, clinical or institutional validation. See the [portfolio-wide assurance and release-readiness report](PORTFOLIO_ASSURANCE_AND_RELEASE_READINESS.md).
 
 ## Design rules
 
