@@ -26,7 +26,8 @@ The portfolio is designed to demonstrate how an AI-enabled frontline health appl
 For a hiring manager, technical reviewer or delivery partner, the recommended sequence is:
 
 1. **[Role requirement traceability](docs/ROLE_REQUIREMENTS_TRACEABILITY.md)** — map role requirements to professional experience, project evidence and remaining gaps.
-2. **[Portfolio architecture](docs/PORTFOLIO_ARCHITECTURE.md)** — understand the target system and how the demonstrations fit together.
+2. **[Ethiopian local-language health AI validation protocol](docs/ETHIOPIAN_LOCAL_LANGUAGE_HEALTH_AI_VALIDATION_PROTOCOL.md)** — Amharic and Afaan Oromoo NLP/speech evaluation, native-speaker contribution, independent review and local deployment requirements.
+3. **[Portfolio architecture](docs/PORTFOLIO_ARCHITECTURE.md)** — understand the target system and how the demonstrations fit together.
 3. **[Projects 01–34 master catalogue](docs/PROJECTS_01_34_ROLE_ALIGNED_CATALOG.md)** — review the new role-aligned engineering programme and its implementation status.
 4. **[Portfolio-wide assurance and release readiness](docs/PORTFOLIO_ASSURANCE_AND_RELEASE_READINESS.md)** — inspect verified CI evidence, cross-project status, critical open gates and production-readiness boundaries.
 4. **[Project 01 product-discovery pack](project_01_hew_product_discovery/README.md)** — inspect the initial HEW workflow and requirements evidence.
