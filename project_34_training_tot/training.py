@@ -13,6 +13,7 @@ def score_assessment(answers,answer_key,pass_mark=0.8):
  return {"correct":correct,"total":total,"score":round(correct/total,4),"pass_mark":pass_mark,"passed":correct/total>=pass_mark}
 def lms_event(platform,learner_id,module_id,status,occurred_at):
  if platform not in {"moodle","oppia_mobile"}:raise ValueError("unsupported LMS adapter")
+ if not learner_id.strip() or not occurred_at.strip():raise ValueError("learner_id and occurred_at are required")
  if module_id not in {m["id"] for m in MODULES}:raise ValueError("unknown curriculum module")
  if status not in {"enrolled","started","completed","assessment_passed"}:raise ValueError("invalid learning status")
  return {"event_type":"learning_progress","platform":platform,"external_learner_ref":learner_id,"module_id":module_id,"status":status,"occurred_at":occurred_at,"synthetic":True}
