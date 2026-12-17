@@ -28,6 +28,7 @@ For a hiring manager, technical reviewer or delivery partner, the recommended se
 1. **[Role requirement traceability](docs/ROLE_REQUIREMENTS_TRACEABILITY.md)** — map role requirements to professional experience, project evidence and remaining gaps.
 2. **[Portfolio architecture](docs/PORTFOLIO_ARCHITECTURE.md)** — understand the target system and how the demonstrations fit together.
 3. **[Projects 01–34 master catalogue](docs/PROJECTS_01_34_ROLE_ALIGNED_CATALOG.md)** — review the new role-aligned engineering programme and its implementation status.
+4. **[Portfolio-wide assurance and release readiness](docs/PORTFOLIO_ASSURANCE_AND_RELEASE_READINESS.md)** — inspect verified CI evidence, cross-project status, critical open gates and production-readiness boundaries.
 4. **[Project 01 product-discovery pack](project_01_hew_product_discovery/README.md)** — inspect the initial HEW workflow and requirements evidence.
 5. **[Project 02 workflow engine](project_02_hew_task_workflow/README.md)** — inspect the executable state machine, API, audit trail and test suite.
 6. **[Project 03 maternal and newborn continuity simulator](project_03_mnh_continuity/README.md)** — inspect synthetic care milestones, referral handoffs and event integrity.
