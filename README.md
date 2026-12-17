@@ -224,6 +224,7 @@ This repository is an evidence portfolio supporting role evaluation. It is not a
 
 ## Validation and current status
 
+- **Project 23:** indicator/cohort analytics tests, benchmark generation and API liveness smoke check passed in [CI run 50050799820](https://github.com/DJM2050/digital-health-ai-portfolio/actions/runs/50050799820). The definitions and records are synthetic demonstration assets only.
 - **Project 07:** supervisor console tests, API smoke test and synthetic evidence generation passed in [CI run 49795503513](https://github.com/DJM2050/digital-health-ai-portfolio/actions/runs/49795503513).\n- **Project 08:** offline bundle integrity, HMAC signature, key rotation, expiry, rollback protection and installation tests passed in [CI run 49798901648](https://github.com/DJM2050/digital-health-ai-portfolio/actions/runs/49798901648).\n- **Project 51:** latest dedicated end-to-end workflow completed successfully on the commit linked above.
 - **Project 36:** APK build and JVM unit-test job passed; emulator persistence and live sync integration test remains in progress. Project 36 stays **WAITING** until a final successful emulator result is recorded.
 - **Other projects:** consult the repository's [GitHub Actions history](https://github.com/DJM2050/digital-health-ai-portfolio/actions) and each project README for the exact checks and boundaries. Do not infer clinical validation or production readiness from CI.
