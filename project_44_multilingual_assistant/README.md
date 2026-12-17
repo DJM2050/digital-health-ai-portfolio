@@ -11,7 +11,7 @@ A small, runnable reference implementation for language-explicit, source-attribu
 - Deterministic routing for emergency-escalation and personal-information guardrails.
 - Exportable offline JSON content pack with SHA-256 integrity verification.
 - FastAPI endpoints for health status and query submission.
-- Twelve-case, three-language retrieval/abstention benchmark and automated tests.
+- Per-language smoke evaluation plus a separately reported challenge suite for Unicode normalization, whitespace/punctuation, code-switching, negation and lexical variants. The challenge suite is author-curated and deliberately reports known failures rather than hiding them.
 
 ## Run locally
 
@@ -30,6 +30,12 @@ Example request:
 ## Offline content pack
 
 Use export_content_pack(path) to write a self-contained JSON pack and load_content_pack(path) to verify its SHA-256 digest before use. The digest detects accidental or unauthorized modification; it is not a digital signature and does not establish publisher identity. A production distribution process needs signed manifests, key rotation, version rollback protection and managed content approvals.
+
+## Evaluation and language-review workflow
+
+Run `python -m project_44_multilingual_assistant.evaluate` to produce a JSON report with separate English, Amharic and Afaan Oromoo results for baseline smoke cases and challenge probes. The challenge suite makes code-switching, negation, normalization and lexical-variant behavior visible. It is not an independent held-out dataset, representative corpus or clinical benchmark. Do not tune the system against these fixtures and describe the scores as independent validation.
+
+The portfolio owner is a native speaker of Amharic and Afaan Oromoo and can contribute first-pass scenario authoring, terminology discussion and language review. Record this as contributor review, not independent approval. A qualified independent bilingual reviewer and a relevant public-health/clinical reviewer must approve operational content. See [Content Review Register](CONTENT_REVIEW.md) and the [Ethiopian Local-Language Health AI Validation Protocol](../../docs/ETHIOPIAN_LOCAL_LANGUAGE_HEALTH_AI_VALIDATION_PROTOCOL.md).
 
 ## Safety, language and deployment boundaries
 
