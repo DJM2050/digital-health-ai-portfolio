@@ -1,6 +1,6 @@
 # Project 21 — Public-Health Data Lakehouse & ETL Pipeline
 
-**Status:** Implemented reference pipeline; CI validation pending. **Data mode:** synthetic aggregate programme data only.
+**Status:** Implemented reference pipeline; CI passed in run [50048901593](https://github.com/DJM2050/digital-health-ai-portfolio/actions/runs/50048901593). **Data mode:** synthetic aggregate programme data only.
 
 ## Purpose
 
