@@ -6,5 +6,5 @@ def test_benchmark_metrics_and_abstention():
 def test_empty_suite_rejected():
  with pytest.raises(ValueError):evaluate([])
 def test_missing_retrieval_fails_case():
- c=[{"case_id":"x","relevant_document_ids":["a"],"retrieved_document_ids":[],"cited_document_ids":[],"should_abstain":False}]
+ c=[{"case_id":"x","relevant_document_ids":["a"],"retrieved_document_ids":[],"cited_document_ids":[],"should_abstain":False,"abstained":False}]
  assert evaluate(c)["passed_cases"]==0
