@@ -7,7 +7,7 @@ def test_exact_code_mapping_returns_versioned_target():
  assert r["outcome"]=="exact" and r["mapping"]["target_code"]=="ANC_FIRST_CONTACT"
  assert r["mapping"]["map_version"]>=1
 def test_display_fallback_reports_ambiguous_instead_of_guessing():
- s=TerminologyService(); r=s.resolve("UNKNOWN-SYSTEM","UNKNOWN-CODE","ANC first visit")
+ s=TerminologyService(); r=s.resolve("UNKNOWN-SYSTEM","UNKNOWN-CODE","Antenatal first contact")
  assert r["outcome"]=="ambiguous" and len(r["candidates"])==2 and r["mapping"] is None
 def test_unmapped_code_creates_deduplicated_review_item():
  s=TerminologyService(); a=s.resolve("SYN-NEW","XYZ9","Unknown indicator"); b=s.resolve("SYN-NEW","XYZ9","Unknown indicator")
@@ -26,5 +26,5 @@ def test_duplicate_mapping_and_closed_queue_rejected():
 def test_api_strict_schema_and_three_outcomes():
  c=TestClient(create_app()); assert c.get("/health/live").json()["official_terminology_service"] is False
  assert c.post("/v1/resolve",json={"source_system":"SYN-ECHIS","source_code":"ANC1"}).json()["outcome"]=="exact"
- assert c.post("/v1/resolve",json={"source_system":"UNKNOWN","source_code":"X","source_display":"ANC first visit"}).json()["outcome"]=="ambiguous"
+ assert c.post("/v1/resolve",json={"source_system":"UNKNOWN","source_code":"X","source_display":"Antenatal first contact"}).json()["outcome"]=="ambiguous"
  r=c.post("/v1/resolve",json={"source_system":"NEW","source_code":"X","extra":True}); assert r.status_code==422
