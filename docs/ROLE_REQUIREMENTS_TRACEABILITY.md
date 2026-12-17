@@ -138,3 +138,6 @@ The Projects 01–34 catalogue is at [PROJECTS_01_34_ROLE_ALIGNED_CATALOG.md](PR
 - **34 Training/ToT:** illustrative curriculum, assessment and Moodle/OppiaMobile-neutral event adapter; no real LMS connection or training delivery.
 
 All 24–34 demonstrations use synthetic/local-only evidence. Automated tests establish only the tested code paths; they do not establish production readiness, clinical validation, legal compliance or partner acceptance.
+
+
+**Automated validation:** Full repository tests, Projects 24–34 API checks and evidence benchmarks passed in [CI run 50054115863](https://github.com/DJM2050/digital-health-ai-portfolio/actions/runs/50054115863). Project 31's separate advisory Bandit/pip-audit workflow completed and uploaded reports in [security run 50054115772](https://github.com/DJM2050/digital-health-ai-portfolio/actions/runs/50054115772). These results validate the automated code paths only; they do not establish clinical, legal, institutional, production or field acceptance.
