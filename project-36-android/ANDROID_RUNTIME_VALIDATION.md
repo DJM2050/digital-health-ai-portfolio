@@ -64,7 +64,7 @@ RT-12 through RT-14 are additional hardening gates before any field pilot. Passi
 - A missing token currently ends the current worker attempt with a failure result. A user action or explicit scheduling policy must enqueue sync again after token configuration.
 - The demo token store is not an OIDC/OAuth2 implementation and has no refresh, expiry, revocation, or user/device authorization lifecycle.
 - Conflict detection exists, but there is no conflict-resolution workflow for a field worker or supervisor.
-- The automated Android workflow now runs one API 35 emulator instrumentation test for encrypted local persistence and outbox recovery. Full WorkManager/network/server integration remains outstanding.
+- The automated Android workflow is configured to run two API 34 emulator instrumentation tests, including WorkManager/network/server integration. This expanded suite is committed but remains unverified until a successful GitHub Actions emulator run completes.
 
 ## Reporting template
 
