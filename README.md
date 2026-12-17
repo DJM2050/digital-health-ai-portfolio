@@ -173,6 +173,23 @@ The workflow exercises the correlated end-to-end path and its resilience/integri
 
 This result validates the automated workflow exercised by that run. It does not establish distributed transactions, production deployment, live DHIS2/eCHIS connectivity, clinical validation or field readiness.
 
+
+## Projects 24–34 — Integrated digital-health delivery extensions
+
+| Project | Implemented capability | Evidence boundary |
+|---|---|---|
+| [24 Geographic coverage](project_24_geographic_coverage/README.md) | Haversine nearest-facility distances, population-weighted regional coverage and uncertainty scenarios | Straight-line synthetic model; not road travel time or official equity analysis |
+| [25 Governed model gateway](project_25_governed_model_gateway/README.md) | Role/task policy, fail-closed authentication, prompt hashing, request limits and local mock route | No external inference provider or clinical generation |
+| [26 RAG evaluation](project_26_rag_evaluation/README.md) | Retrieval recall, MRR, citation-ID precision and abstention scoring | Synthetic authored cases; no independent clinical expert adjudication |
+| [27 Low-resource adaptation](project_27_low_resource_adaptation/README.md) | Permission-gated corpus preparation, deduplication, deterministic holdout and optional local PEFT launcher | No bundled corpus, downloaded model or training result claimed |
+| [28 Speech pipeline](project_28_multilingual_speech_pipeline/README.md) | ASR/TTS adapter boundary, WER/CER and fail-closed engine readiness | No audio engine execution or native-speaker validation |
+| [29 AI red-team](project_29_ai_redteam/README.md) | Prompt-injection, exfiltration, tool-injection and clinical-overreach regression cases | Pattern-based harness; not adversarial robustness certification |
+| [30 Privacy and threat model](project_30_privacy_threat_model/README.md) | Data-flow inventory, STRIDE threat prompts, privacy controls and governance questions | DPIA-style workshop aid; not legal advice or accepted risk assessment |
+| [31 DevSecOps supply chain](project_31_devsecops_supply_chain/README.md) | CycloneDX dependency inventory and basic secret-pattern scan | Not full SAST, vulnerability, container or signed-provenance assurance |
+| [32 Deployment and DR](project_32_sovereign_deployment_dr/README.md) | SQLite online backup, integrity check and SHA-256 verification | Local database exercise; no sovereign hosting or RPO/RTO proof |
+| [33 QA/UAT field simulation](project_33_qa_field_simulation/README.md) | Offline, conflict, outage, privacy and low-connectivity scenario contracts | No physical field testing, device UAT or partner acceptance |
+| [34 Training and ToT](project_34_training_tot/README.md) | Five-module curriculum, assessment scoring, LMS-neutral event mapping and adoption analytics | No live Moodle/OppiaMobile integration or training delivery |
+
 ## Companion AI/ML engineering portfolio
 
 The companion [BARI AI/ML/Agentic Systems Portfolio](https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0) contains 34 standalone engineering projects and 35 runnable demonstrations. Relevant clusters include:
@@ -224,7 +241,7 @@ This repository is an evidence portfolio supporting role evaluation. It is not a
 
 ## Validation and current status
 
-- **Project 23:** indicator/cohort analytics tests, benchmark generation and API liveness smoke check passed in [CI run 50050799820](https://github.com/DJM2050/digital-health-ai-portfolio/actions/runs/50050799820). The definitions and records are synthetic demonstration assets only.
+- **Projects 24–34:** implementation and CI integration committed. Validation is running; status will be updated from the final Actions result. All data, scenarios and adapter examples are synthetic or local-only.
 - **Project 07:** supervisor console tests, API smoke test and synthetic evidence generation passed in [CI run 49795503513](https://github.com/DJM2050/digital-health-ai-portfolio/actions/runs/49795503513).\n- **Project 08:** offline bundle integrity, HMAC signature, key rotation, expiry, rollback protection and installation tests passed in [CI run 49798901648](https://github.com/DJM2050/digital-health-ai-portfolio/actions/runs/49798901648).\n- **Project 51:** latest dedicated end-to-end workflow completed successfully on the commit linked above.
 - **Project 36:** APK build and JVM unit-test job passed; emulator persistence and live sync integration test remains in progress. Project 36 stays **WAITING** until a final successful emulator result is recorded.
 - **Other projects:** consult the repository's [GitHub Actions history](https://github.com/DJM2050/digital-health-ai-portfolio/actions) and each project README for the exact checks and boundaries. Do not infer clinical validation or production readiness from CI.
