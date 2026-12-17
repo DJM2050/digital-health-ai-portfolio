@@ -17,7 +17,7 @@ jobs:
           cache: "pip"
       - run: pip install -r requirements.txt
       - name: Run repository and Project 43 tests
-        run: python -m pytest -q tests project_01_hew_product_discovery/tests project_02_hew_task_workflow/tests project_03_mnh_continuity/tests project_04_child_health/tests project_05_immunization_ops/tests project_06_referral_coordination/tests project_07_supervisor_console/tests project_08_offline_knowledge/tests project_09_device_trust/tests project_10_content_governance/tests project_11_speech_accessibility/tests project_12_clinical_content_registry/tests project_13_clinical_safety/tests project_14_fhir_profiles/tests project_15_hl7_fhir_mapping/tests project_16_dhis2_exchange/tests project_17_echis_contracts/tests project_18_mediation/tests project_19_terminology/tests project-37-interoperability/tests project_38_public_health_analytics/tests project_39_ai_governance/tests project_40_dashboard/tests project_41_platform/tests project_42_sync_service/tests project_43_operational_mlops/tests project_44_multilingual_assistant/tests project_45_observability/tests project_46_control_plane/tests project_47_incident_intelligence/tests project_48_integrated_incident_pipeline/tests project_49_programme_performance/tests project_50_executive_intelligence/tests project_51_end_to_end_workflow/tests
+        run: python -m pytest -q tests project_01_hew_product_discovery/tests project_02_hew_task_workflow/tests project_03_mnh_continuity/tests project_04_child_health/tests project_05_immunization_ops/tests project_06_referral_coordination/tests project_07_supervisor_console/tests project_08_offline_knowledge/tests project_09_device_trust/tests project_10_content_governance/tests project_11_speech_accessibility/tests project_12_clinical_content_registry/tests project_13_clinical_safety/tests project_14_fhir_profiles/tests project_15_hl7_fhir_mapping/tests project_16_dhis2_exchange/tests project_17_echis_contracts/tests project_18_mediation/tests project_19_terminology/tests project_20_data_quality/tests project-37-interoperability/tests project_38_public_health_analytics/tests project_39_ai_governance/tests project_40_dashboard/tests project_41_platform/tests project_42_sync_service/tests project_43_operational_mlops/tests project_44_multilingual_assistant/tests project_45_observability/tests project_46_control_plane/tests project_47_incident_intelligence/tests project_48_integrated_incident_pipeline/tests project_49_programme_performance/tests project_50_executive_intelligence/tests project_51_end_to_end_workflow/tests
       - name: Generate Project 08 signed offline content bundle
         run: python -m project_08_offline_knowledge.run
       - name: Validate Project 09 device trust API
@@ -54,6 +54,10 @@ jobs:
         run: python -c "from fastapi.testclient import TestClient; from project_19_terminology.api import create_app; c=TestClient(create_app()); r=c.get('/health/live'); assert r.status_code == 200 and r.json()['official_terminology_service'] is False"
       - name: Generate Project 19 terminology evidence report
         run: python -m project_19_terminology.benchmark
+      - name: Validate Project 20 data quality observability API
+        run: python -c "from fastapi.testclient import TestClient; from project_20_data_quality.api import create_app; c=TestClient(create_app()); r=c.get('/health/live'); assert r.status_code == 200 and r.json()['live_dhis2_connection'] is False"
+      - name: Generate Project 20 data quality and lineage evidence
+        run: python -m project_20_data_quality.benchmark
       - name: Validate Project 07 supervisor console API
         run: python -c "from fastapi.testclient import TestClient; from project_07_supervisor_console.api import create_app; c=TestClient(create_app()); r=c.get('/health/live'); assert r.status_code == 200 and r.json()['data_mode'] == 'synthetic-only'"
       - name: Generate Project 07 supervisor console evidence
@@ -122,6 +126,7 @@ jobs:
             project_15_hl7_fhir_mapping/output/reconciliation-report.json
             project_16_dhis2_exchange/output/exchange-report.json
             project_17_echis_contracts/output/contract-report.json
+            project_20_data_quality/output/data-quality-lineage-report.json
           if-no-files-found: error
 
 
