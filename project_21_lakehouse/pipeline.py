@@ -98,7 +98,7 @@ class PublicHealthLakehouse:
 
         if manifest_path.exists():
             existing = json.loads(manifest_path.read_text(encoding="utf-8"))
-            if existing["raw_sha256"] != raw_hash:
+            if existing["layers"]["raw"]["sha256"] != raw_hash:
                 raise LakehouseError("batch_id already exists with different source content")
             return existing
 
