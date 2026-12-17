@@ -2,7 +2,7 @@
 
 **Programme:** Senior Manager, Digital Health (Ethiopia) portfolio extension  
 **Purpose:** Add role-specific engineering and delivery evidence before the existing Projects 35–51.  
-**Status at publication:** Project definitions are a delivery backlog, not a claim that all 34 systems have been implemented. Projects 01–22 have initial implementation/evidence packs; Projects 23–34 remain planned until code, tests and review evidence are committed.
+**Status at publication:** Project definitions are a delivery backlog, not a claim that all 34 systems have been implemented. Projects 01–34 now have committed implementation or evidence packs. CI status is recorded separately; synthetic reference implementations do not imply production, clinical or institutional validation.
 
 ## Design rules
 
@@ -41,17 +41,17 @@
 | 21 | Public-Health Data Lakehouse & ETL Pipeline | Data engineering | Immutable raw batch capture, strict versioned contract, Project 38 validated SQLite layer, curated regional/monthly aggregates, checksums, lineage manifest and idempotent replay | 20, 38 | **Implemented — CI passed** |
 | 22 | Public-Health Forecasting & Model Comparison Lab | Data science / ML | Last-value, linear-trend and seasonal-naive comparisons; temporal train/validation/test split; walk-forward evaluation; empirical uncertainty bands; regional/indicator diagnostics and model card | 21, 43 | **Implemented — CI passed** |
 | 23 | Health Programme Indicator & Cohort Analytics | Monitoring and evaluation | Versioned synthetic indicator definition, cohort inclusion/follow-up windows, deduplication, ratio-of-sums, region/facility disaggregation, small-cell suppression, reproducible scorecard and API | 20–22, 49 | Implemented — CI passed |
-| 24 | Geographic Equity & Service Coverage Analytics | Public-health analytics | Synthetic geospatial coverage, access gaps, uncertainty and privacy-aware aggregation | 21, 23 | Planned |
-| 25 | Governed AI Model Gateway for Health Knowledge | AI architecture | Provider abstraction, policy routing, rate limits, prompt/version logging and fail-closed controls | 35, 39 | Planned |
-| 26 | Expert-Reviewed Health RAG Evaluation Suite | LLM/NLP quality | Curated synthetic/public-source test protocol, retrieval/grounding metrics, abstention and reviewer rubric | 35, 44, 12 | Planned |
-| 27 | Low-Resource Language Model Adaptation Lab | Fine-tuning / NLP | Reproducible PEFT experiment on permitted non-sensitive corpus, baseline comparison and model card | 10–11, 26 | Planned |
-| 28 | Multilingual Speech-to-Text & Text-to-Speech Pipeline | Local-language AI | Modular speech pipeline, language detection boundary, latency/quality evaluation and fallback | 11, 27 | Planned |
-| 29 | Health AI Red-Team & Prompt-Injection Test Harness | AI security | Attack corpus, tool/data boundary tests, refusal/abstention assertions and regression report | 25–28, 39 | Planned |
-| 30 | Health Data Privacy & Threat-Modelling Lab | Privacy/security governance | Data-flow inventory, DPIA-style assessment, threat model, retention and incident playbook using synthetic architecture | 02, 09, 14–18, 25 | Planned |
-| 31 | Digital Health DevSecOps Supply-Chain Pipeline | Secure delivery | SAST/dependency/container scanning, SBOM, artifact provenance and policy gates | 02–30, 35–51 | Planned |
-| 32 | Sovereign / On-Prem Digital Health Deployment & DR Lab | Infrastructure and operations | Compose/Kubernetes deployment profiles, backup/restore, offline package and disaster-recovery exercise | 31, 35, 41, 42, 45–48 | Planned |
-| 33 | End-to-End QA, UAT & Field Simulation Harness | QA leadership | API/mobile/contract/accessibility/resilience test plans, synthetic field scenarios, defect and release evidence | 02–32, 36–51 | Planned |
-| 34 | HEW Training, ToT & Learning Platform Integration | Capacity building and adoption | Facilitator guide, modular curriculum, assessments, train-back, completion analytics and Moodle/OppiaMobile adapter boundary | 01–13, 44, 49 | Planned |
+| 24 | Geographic Equity & Service Coverage Analytics | Public-health analytics | Synthetic geospatial coverage, access gaps, uncertainty and privacy-aware aggregation | 21, 23 | Implemented — CI pending |
+| 25 | Governed AI Model Gateway for Health Knowledge | AI architecture | Provider abstraction, policy routing, rate limits, prompt/version logging and fail-closed controls | 35, 39 | Implemented — CI pending |
+| 26 | Expert-Reviewed Health RAG Evaluation Suite | LLM/NLP quality | Curated synthetic/public-source test protocol, retrieval/grounding metrics, abstention and reviewer rubric | 35, 44, 12 | Implemented — CI pending |
+| 27 | Low-Resource Language Model Adaptation Lab | Fine-tuning / NLP | Reproducible PEFT experiment on permitted non-sensitive corpus, baseline comparison and model card | 10–11, 26 | Implemented — CI pending |
+| 28 | Multilingual Speech-to-Text & Text-to-Speech Pipeline | Local-language AI | Modular speech pipeline, language detection boundary, latency/quality evaluation and fallback | 11, 27 | Implemented — CI pending |
+| 29 | Health AI Red-Team & Prompt-Injection Test Harness | AI security | Attack corpus, tool/data boundary tests, refusal/abstention assertions and regression report | 25–28, 39 | Implemented — CI pending |
+| 30 | Health Data Privacy & Threat-Modelling Lab | Privacy/security governance | Data-flow inventory, DPIA-style assessment, threat model, retention and incident playbook using synthetic architecture | 02, 09, 14–18, 25 | Implemented — CI pending |
+| 31 | Digital Health DevSecOps Supply-Chain Pipeline | Secure delivery | SAST/dependency/container scanning, SBOM, artifact provenance and policy gates | 02–30, 35–51 | Implemented — CI pending |
+| 32 | Sovereign / On-Prem Digital Health Deployment & DR Lab | Infrastructure and operations | Compose/Kubernetes deployment profiles, backup/restore, offline package and disaster-recovery exercise | 31, 35, 41, 42, 45–48 | Implemented — CI pending |
+| 33 | End-to-End QA, UAT & Field Simulation Harness | QA leadership | API/mobile/contract/accessibility/resilience test plans, synthetic field scenarios, defect and release evidence | 02–32, 36–51 | Implemented — CI pending |
+| 34 | HEW Training, ToT & Learning Platform Integration | Capacity building and adoption | Facilitator guide, modular curriculum, assessments, train-back, completion analytics and Moodle/OppiaMobile adapter boundary | 01–13, 44, 49 | Implemented — CI pending |
 
 ## Delivery waves
 
