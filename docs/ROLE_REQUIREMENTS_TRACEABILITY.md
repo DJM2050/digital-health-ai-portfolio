@@ -121,3 +121,20 @@ The new series is a planned evidence programme; only Project 01 currently has a 
 | QA/UAT, field simulation, training and adoption | 33–34 | Reproducible test harness, field-scenario simulations, ToT curriculum and learning-platform integration boundary |
 
 The Projects 01–34 catalogue is at [PROJECTS_01_34_ROLE_ALIGNED_CATALOG.md](PROJECTS_01_34_ROLE_ALIGNED_CATALOG.md). Project 01's initial discovery pack is at [project_01_hew_product_discovery/README.md](../project_01_hew_product_discovery/README.md).
+
+
+## Projects 24–34 — Additional role evidence
+
+- **24 Geographic coverage:** synthetic nearest-facility distance, weighted coverage and population uncertainty; road-network, facility capacity and official equity validation remain gaps.
+- **25 Governed model gateway:** allowlisted task routing, role/authentication checks, prompt fingerprinting and fail-closed local stub; no production provider integration or inference.
+- **26 RAG evaluation:** retrieval recall, MRR, citation-ID precision and abstention tests; independent clinical/expert adjudication remains outstanding.
+- **27 Low-resource adaptation:** corpus permission gate, content deduplication, deterministic holdout and optional local PEFT training entry point; no model training or language-quality gain claimed.
+- **28 Speech pipeline:** provider-neutral ASR/TTS contract and WER/CER metrics; no configured speech engine or representative native-speaker evaluation.
+- **29 AI red-team:** deterministic prompt injection, secret disclosure, tool-injection and clinical-overreach test cases; not a substitute for model-specific adversarial testing.
+- **30 Privacy/threat modelling:** synthetic data-flow inventory and STRIDE assessment; legal basis, controller decisions, DPIA approval and residual risk acceptance require the actual organization.
+- **31 DevSecOps:** CycloneDX dependency inventory and basic secret-pattern scan; full SAST, dependency CVE, container, IaC and signed provenance gates remain follow-on work.
+- **32 Deployment/DR:** local SQLite backup/restore integrity and hash verification; no sovereign infrastructure, high availability or measured RPO/RTO claim.
+- **33 QA/UAT:** deterministic field scenario contracts; physical device, field-worker, accessibility, language and partner UAT remain unperformed.
+- **34 Training/ToT:** illustrative curriculum, assessment and Moodle/OppiaMobile-neutral event adapter; no real LMS connection or training delivery.
+
+All 24–34 demonstrations use synthetic/local-only evidence. Automated tests establish only the tested code paths; they do not establish production readiness, clinical validation, legal compliance or partner acceptance.
