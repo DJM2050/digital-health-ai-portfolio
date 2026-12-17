@@ -8,13 +8,15 @@ This plan defines the runtime evidence required before Project 36 can be describ
 
 ## Current verified evidence
 
+**Portfolio status:** implementation milestone closed for demonstration; Android runtime acceptance remains deferred. This is a deliberate evidence boundary, not a claim that emulator tests passed.
+
 - Android Gradle unit-test task completed successfully in GitHub Actions.
 - The debug APK is not yet considered verified for this revision: APK assembly and artifact upload must complete successfully in the current Android CI run before a downloadable build is reported.
 - Project 42 FastAPI tests accept the Android envelope, enforce bearer authentication, reject malformed JSON payloads, and verify exact idempotent replay.
 - Android client and server contract are documented in `SYNC_CONTRACT.md`.
 - Android instrumentation tests cover Room record/outbox persistence and an end-to-end WorkManager submission to Project 42. The live-sync test now independently queries the authenticated server version endpoint after the Android client reports success. These tests remain unverified until the bounded API 35 emulator workflow completes successfully.
 
-These checks do not prove that an installed app can complete a sync against a running Project 42 service or survive an operating-system force-stop/reboot.
+These checks do not prove that an installed app can complete a sync against a running Project 42 service or survive an operating-system force-stop/reboot. Keep the runtime acceptance gate open; the portfolio implementation milestone itself is closed.
 
 ## Runtime validation matrix
 
@@ -64,7 +66,7 @@ RT-12 through RT-14 are additional hardening gates before any field pilot. Passi
 - A missing token currently ends the current worker attempt with a failure result. A user action or explicit scheduling policy must enqueue sync again after token configuration.
 - The demo token store is not an OIDC/OAuth2 implementation and has no refresh, expiry, revocation, or user/device authorization lifecycle.
 - Conflict detection exists, but there is no conflict-resolution workflow for a field worker or supervisor.
-- The automated Android workflow is configured to run two API 34 emulator instrumentation tests, including WorkManager/network/server integration. This expanded suite is committed but remains unverified until a successful GitHub Actions emulator run completes.
+- The automated Android workflow runs two API 34 emulator instrumentation tests, including WorkManager/network/server integration, with a 10-minute emulator boot limit, an 8-minute instrumentation command limit and an 18-minute job limit. The suite remains unverified until a successful GitHub Actions emulator run completes.
 
 ## Reporting template
 
