@@ -2,7 +2,7 @@
 
 **Programme:** Senior Manager, Digital Health (Ethiopia) portfolio extension  
 **Purpose:** Add role-specific engineering and delivery evidence before the existing Projects 35–51.  
-**Status at publication:** Project definitions are a delivery backlog, not a claim that all 34 systems have been implemented. Projects 01–18 have initial implementation/evidence packs; Projects 19–34 remain planned until code, tests and review evidence are committed.
+**Status at publication:** Project definitions are a delivery backlog, not a claim that all 34 systems have been implemented. Projects 01–19 have initial implementation/evidence packs; Projects 20–34 remain planned until code, tests and review evidence are committed.
 
 ## Design rules
 
@@ -36,7 +36,7 @@
 | 16 | DHIS2 Metadata & Aggregate Exchange Sandbox | National reporting interoperability | Versioned mock metadata, aggregate validation, idempotent import, export, reconciliation and synthetic exchange evidence | 37–38 | **Implemented — CI passed** |
 | 17 | eCHIS Contract & Conformance Simulator | eCHIS integration | Versioned mock contracts, compatibility analysis, strict validation, idempotent ingestion, quarantine and synthetic contract evidence | 37, 41 | **Implemented — CI passed** |
 | 18 | OpenHIM-Style Mediation & Routing Lab | Integration architecture | Adapter-isolated routing, correlation propagation, idempotent dispatch, bounded retry, dead-letter handling and synthetic evidence | 14–17, 41 | **Implemented — CI pending** |
-| 19 | Health Terminology Mapping & Value-Set Service | Semantic interoperability | Versioned sample terminology maps, exact/ambiguous/unmapped outcomes and review queue | 14–17, 37 | Planned |
+| 19 | Health Terminology Mapping & Value-Set Service | Semantic interoperability | Versioned local maps, exact/ambiguous/unmapped resolution, human review queue and synthetic evidence | 14–17, 37 | **Implemented — CI pending** |
 | 20 | Health Data Quality & Lineage Observatory | Data governance | Completeness, validity, timeliness, uniqueness, lineage and anomaly reports for synthetic data | 38, 39, 49 | Planned |
 | 21 | Public-Health Data Lakehouse & ETL Pipeline | Data engineering | Layered raw/validated/curated pipeline, schema contracts, lineage and reproducible transformations | 20, 38 | Planned |
 | 22 | Public-Health Forecasting & Model Comparison Lab | Data science / ML | Baseline comparisons, temporal validation, uncertainty, subgroup diagnostics and model card | 21, 43 | Planned |
