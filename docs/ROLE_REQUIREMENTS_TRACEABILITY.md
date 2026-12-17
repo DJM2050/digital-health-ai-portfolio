@@ -37,6 +37,10 @@
 | OppiaMobile or offline-first rural tools (advantage) | D: no direct OppiaMobile project yet | P: EPHI field systems experience is relevant but not equivalent to OppiaMobile development | G: OppiaMobile sandbox exercise and Android offline-first demonstration. |
 | Grant-funded digital public infrastructure (advantage) | D: sample technical concept note only | P: funding success not established in available evidence | G: document actual role and award only if verifiable. |
 
+## Local-language capability and validation
+
+The portfolio owner is a native speaker of Amharic and Afaan Oromoo. This should be presented as a relevant language capability for local NLP, content review and frontline product design—not as a substitute for independent translation review, clinical approval or measured model performance. The new [Ethiopian Local-Language Health AI Validation Protocol](ETHIOPIAN_LOCAL_LANGUAGE_HEALTH_AI_VALIDATION_PROTOCOL.md) defines per-language datasets, code-switching and dialect coverage, evaluation metrics, human review and release gates.
+
 ## Coverage interpretation
 
 The existing AI portfolio is strong in AI engineering, RAG, fine-tuning, MLOps, inference, security and platform integration. EPHI is the primary professional evidence for Ethiopia digital-health systems and public-sector health ecosystem work. Safaricom contributes senior technology leadership and governance; BARI contributes AI/ML advisory and R&D.
