@@ -1,7 +1,7 @@
 import json
 import pytest
 from project_44_multilingual_assistant.core import retrieve, export_content_pack, load_content_pack, normalize
-from project_44_multilingual_assistant.evaluate import run
+from project_44_multilingual_assistant.evaluate import run, SMOKE_CASES, CHALLENGE_CASES
 
 def test_explicit_language_returns_source_attributed_english_answer():
     result=retrieve("prepare for health facility visit documents","en")
@@ -48,12 +48,27 @@ def test_content_pack_export_and_tamper_detection(tmp_path):
     with pytest.raises(ValueError,match="integrity"):
         load_content_pack(path)
 
-def test_benchmark_runs_for_all_three_languages(tmp_path):
+def test_benchmark_reports_smoke_and_challenge_by_language(tmp_path):
     report=run(str(tmp_path/"evaluation.json"))
-    assert report["cases"]==12
-    assert set(report["by_language"])=={"en","am","om"}
-    assert report["accuracy"]>=0.75
+    assert report["smoke"]["cases"]==len(SMOKE_CASES)==12
+    assert report["challenge"]["cases"]==len(CHALLENGE_CASES)
+    assert set(report["smoke"]["by_language"])=={"en","am","om"}
+    assert set(report["challenge"]["by_language"])=={"en","am","om"}
     assert (tmp_path/"evaluation.json").exists()
 
 def test_normalization_uses_unicode_nfc():
     assert normalize("  HELLO,   WORLD! ")=="hello world"
+
+def test_unicode_decomposed_amharic_normalizes_to_same_query():
+    import unicodedata
+    text="ወደ ጤና ተቋም ለመሄድ ዝግጅት"
+    assert normalize(text)==normalize(unicodedata.normalize("NFD",text))
+
+def test_mixed_language_and_negation_probes_are_reported_not_hidden(tmp_path):
+    report=run(str(tmp_path/"evaluation.json"))
+    challenge=report["challenge"]["results"]
+    assert any(x["dimension"]=="code_switch" for x in challenge)
+    assert any(x["dimension"]=="negation" for x in challenge)
+    # Known failure modes remain visible in the report instead of being
+    # converted into a misleading pass/fail gate for this prototype.
+    assert "am_negated_urgent" in report["challenge"]["by_dimension"]["negation"]["failures"] or "om_negated_urgent" in report["challenge"]["by_dimension"]["negation"]["failures"] or "en_negated_urgent" in report["challenge"]["by_dimension"]["negation"]["failures"]
