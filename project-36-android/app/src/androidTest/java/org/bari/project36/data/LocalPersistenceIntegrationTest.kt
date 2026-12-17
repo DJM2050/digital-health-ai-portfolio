@@ -89,10 +89,11 @@ class LocalPersistenceIntegrationTest {
             SyncWorker.enqueue(context)
 
             var state: String? = null
-            repeat(120) {
+            var attempts = 0
+            while (state != "SYNCED" && attempts < 120) {
                 state = database.encounterDao().encounter(encounterId)?.state
-                if (state == "SYNCED") return@repeat
-                delay(500)
+                if (state != "SYNCED") delay(500)
+                attempts += 1
             }
             assertEquals("SYNCED", state)
             assertEquals(0, database.encounterDao().pendingOutbox().size)
