@@ -6,7 +6,7 @@ class Request(BaseModel):
  task:str
  actor_id:str
  role:str
-def create_app(token="ci-project25-token",limit=30):
+def create_app(token=None,limit=30):
  app=FastAPI(title="Project 25 — Governed AI Model Gateway"); gateway=GovernedGateway(token,requests_per_minute=limit);app.state.gateway=gateway
  @app.get("/health/live")
  def health():return {"status":"ok","external_providers_enabled":False,"default_route":"local_deterministic_mock"}
