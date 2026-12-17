@@ -14,3 +14,13 @@ def test_rate_limit_fails_closed():
  g=gateway(1);a={"actor_id":"a","role":"reviewer"}
  g.route("x","evaluation",a,"secret")
  with pytest.raises(RuntimeError):g.route("y","evaluation",a,"secret")
+
+def test_api_fails_closed_without_token_and_accepts_configured_token():
+ from fastapi.testclient import TestClient
+ from project_25_governed_model_gateway.api import create_app
+ client=TestClient(create_app(token="unit-test-token"))
+ assert client.get("/health/live").json()["external_providers_enabled"] is False
+ denied=client.post("/v1/generate",json={"prompt":"summarize synthetic metadata","task":"evaluation","actor_id":"a","role":"reviewer"})
+ assert denied.status_code==401
+ allowed=client.post("/v1/generate",headers={"Authorization":"Bearer unit-test-token"},json={"prompt":"summarize synthetic metadata","task":"evaluation","actor_id":"a","role":"reviewer"})
+ assert allowed.status_code==200 and allowed.json()["provider"]=="local_deterministic_mock"
