@@ -143,3 +143,10 @@ Project 51 runs deterministic preflight validation before durable sync writes; u
 **Verification:** commit `2f9e628b4b3d59c99c6ee5378d3f476aa1d09ba2` passed 135 repository tests, including 20 Project 51 tests. The non-root Docker build, container HTTP workflow, authenticated ledger lookup and hash-chain integrity check also passed. See [Project 51 workflow](../project_51_end_to_end_workflow/README.md), [repository CI](https://github.com/DJM2050/digital-health-ai-projects/actions/runs/49736221248) and [container integration plus artifact](https://github.com/DJM2050/digital-health-ai-projects/actions/runs/49736221189).
 
 **Remaining boundary:** this is an in-process ASGI reference architecture with a durable execution journal, not a distributed workflow engine. Distributed transactions, automatic retry/backoff, circuit breaking, multi-instance coordination, production tracing and live health-system connections remain out of scope. Project 36 remains WAITING until the Android emulator/device integration stage is verified; it must not be marked complete based only on APK build or unit tests.
+
+
+## Workstream 9 — Projects 24–34 integrated extension
+
+Projects 24–34 have been committed as a coherent extension covering geospatial service coverage, governed model access, RAG evaluation, low-resource adaptation, speech integration, AI red-teaming, privacy/threat modelling, supply-chain evidence, local backup/restore, field-scenario QA and ToT/LMS adapter boundaries. Each project has its own README, executable core or integration contract, tests and deterministic benchmark where applicable. The root CI workflow now includes their test suites and evidence artifacts.
+
+**Validation boundaries:** PEFT training requires an explicitly selected local model and permission-cleared corpus; ASR/TTS requires a separately configured engine; no live LMS or health-system integration is claimed. Project 31's basic SBOM/secret-pattern utilities are not a full DevSecOps toolchain. Project 33 scenarios do not replace real device/field UAT. Project 32's SQLite restore test does not establish enterprise disaster recovery.
