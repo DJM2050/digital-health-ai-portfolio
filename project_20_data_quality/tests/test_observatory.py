@@ -16,8 +16,10 @@ def test_clean_batch_scores_dimensions_and_full_lineage(tmp_path):
 
 def test_anomalies_are_reported_without_mutating_source_rows(tmp_path):
     rows=generate_rows(12); original=[r.copy() for r in rows]
-    bad=rows[0].copy(); bad["completeness_pct"]="bad"
-    summary=summary_for(rows+[rows[0].copy(),bad],tmp_path)
+    bad_rows=[]
+    for index in range(40):
+        bad=rows[0].copy(); bad["facility_id"]=f"BAD-{index:03d}"; bad["completeness_pct"]="bad"; bad_rows.append(bad)
+    summary=summary_for(rows+[rows[0].copy()]+bad_rows,tmp_path)
     report=DataQualityObservatory().assess(rows,summary,default_lineage()[:-1],"anomaly-001")
     rule_ids={f["rule_id"] for f in report["findings"]}
     assert {"DQ-VAL-001","DQ-UNQ-001","DQ-LIN-001","DQ-ANOM-001"}.issubset(rule_ids)
