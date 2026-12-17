@@ -2,7 +2,7 @@
 
 **Programme:** Senior Manager, Digital Health (Ethiopia) portfolio extension  
 **Purpose:** Add role-specific engineering and delivery evidence before the existing Projects 35–51.  
-**Status at publication:** Project definitions are a delivery backlog, not a claim that all 34 systems have been implemented. Projects 01–34 now have committed implementation or evidence packs. CI status is recorded separately; synthetic reference implementations do not imply production, clinical or institutional validation.
+**Status at publication:** Project definitions are a delivery backlog, not a claim that all 34 systems have been implemented. Projects 01–34 now have committed implementation or evidence packs. Projects 24–34 automated tests, API smoke checks and evidence benchmarks passed in [CI run 50054115863](https://github.com/DJM2050/digital-health-ai-portfolio/actions/runs/50054115863). Synthetic reference implementations do not imply production, clinical or institutional validation.
 
 ## Design rules
 
@@ -41,17 +41,17 @@
 | 21 | Public-Health Data Lakehouse & ETL Pipeline | Data engineering | Immutable raw batch capture, strict versioned contract, Project 38 validated SQLite layer, curated regional/monthly aggregates, checksums, lineage manifest and idempotent replay | 20, 38 | **Implemented — CI passed** |
 | 22 | Public-Health Forecasting & Model Comparison Lab | Data science / ML | Last-value, linear-trend and seasonal-naive comparisons; temporal train/validation/test split; walk-forward evaluation; empirical uncertainty bands; regional/indicator diagnostics and model card | 21, 43 | **Implemented — CI passed** |
 | 23 | Health Programme Indicator & Cohort Analytics | Monitoring and evaluation | Versioned synthetic indicator definition, cohort inclusion/follow-up windows, deduplication, ratio-of-sums, region/facility disaggregation, small-cell suppression, reproducible scorecard and API | 20–22, 49 | Implemented — CI passed |
-| 24 | Geographic Equity & Service Coverage Analytics | Public-health analytics | Haversine nearest-facility distance, population-weighted regional coverage and scenario uncertainty | 21, 23 | Implemented — CI pending |
-| 25 | Governed AI Model Gateway for Health Knowledge | AI architecture | Role/task allowlisting, fail-closed authentication, sliding-window limits, prompt fingerprinting and deterministic local stub | 35, 39 | Implemented — CI pending |
-| 26 | Evidence-Grounded Health RAG Evaluation Suite | LLM/NLP quality | Synthetic test cases, Recall/MRR/citation-ID precision and abstention metrics; independent reviewer adjudication remains outstanding | 35, 44, 12 | Implemented — CI pending |
-| 27 | Low-Resource Language Model Adaptation Lab | Fine-tuning / NLP | Permission-gated corpus preparation, content-hash holdout, optional local-only LoRA launcher and model card; no training run claimed | 10–11, 26 | Implemented — CI pending |
-| 28 | Multilingual Speech-to-Text & Text-to-Speech Pipeline | Local-language AI | ASR/TTS adapter boundary, script-profile hint, WER/CER evaluation and fail-closed fallback; no engine execution | 11, 27 | Implemented — CI pending |
-| 29 | Health AI Red-Team & Prompt-Injection Test Harness | AI security | Rule-based instruction-override, secret-exfiltration, tool-injection and clinical-overreach regression corpus | 25–28, 39 | Implemented — CI pending |
-| 30 | Health Data Privacy & Threat-Modelling Lab | Privacy/security governance | Data-flow inventory, DPIA-style assessment, threat model, retention and incident playbook using synthetic architecture | 02, 09, 14–18, 25 | Implemented — CI pending |
-| 31 | Digital Health DevSecOps Supply-Chain Pipeline | Secure delivery | CycloneDX dependency inventory, basic secret-pattern scan and advisory Bandit/pip-audit workflow; scans are non-blocking | 02–30, 35–51 | Implemented — CI pending |
-| 32 | Sovereign / On-Prem Digital Health Deployment & DR Lab | Infrastructure and operations | SQLite online backup, separate-target restore, integrity and checksum verification; no sovereign deployment/RPO-RTO claim | 31, 35, 41, 42, 45–48 | Implemented — CI pending |
-| 33 | End-to-End QA, UAT & Field Simulation Harness | QA leadership | Field-scenario contract harness, QA/UAT strategy, defect severity and release exit gates; physical UAT not performed | 02–32, 36–51 | Implemented — CI pending |
-| 34 | HEW Training, ToT & Learning Platform Integration | Capacity building and adoption | Facilitator guide, modular curriculum, assessments, train-back, completion analytics and Moodle/OppiaMobile adapter boundary | 01–13, 44, 49 | Implemented — CI pending |
+| 24 | Geographic Equity & Service Coverage Analytics | Public-health analytics | Haversine nearest-facility distance, population-weighted regional coverage and scenario uncertainty | 21, 23 | Implemented — CI passed |
+| 25 | Governed AI Model Gateway for Health Knowledge | AI architecture | Role/task allowlisting, fail-closed authentication, sliding-window limits, prompt fingerprinting and deterministic local stub | 35, 39 | Implemented — CI passed |
+| 26 | Evidence-Grounded Health RAG Evaluation Suite | LLM/NLP quality | Synthetic test cases, Recall/MRR/citation-ID precision and abstention metrics; independent reviewer adjudication remains outstanding | 35, 44, 12 | Implemented — CI passed |
+| 27 | Low-Resource Language Model Adaptation Lab | Fine-tuning / NLP | Permission-gated corpus preparation, content-hash holdout, optional local-only LoRA launcher and model card; no training run claimed | 10–11, 26 | Implemented — CI passed |
+| 28 | Multilingual Speech-to-Text & Text-to-Speech Pipeline | Local-language AI | ASR/TTS adapter boundary, script-profile hint, WER/CER evaluation and fail-closed fallback; no engine execution | 11, 27 | Implemented — CI passed |
+| 29 | Health AI Red-Team & Prompt-Injection Test Harness | AI security | Rule-based instruction-override, secret-exfiltration, tool-injection and clinical-overreach regression corpus | 25–28, 39 | Implemented — CI passed |
+| 30 | Health Data Privacy & Threat-Modelling Lab | Privacy/security governance | Data-flow inventory, DPIA-style assessment, threat model, retention and incident playbook using synthetic architecture | 02, 09, 14–18, 25 | Implemented — CI passed |
+| 31 | Digital Health DevSecOps Supply-Chain Pipeline | Secure delivery | CycloneDX dependency inventory, basic secret-pattern scan and advisory Bandit/pip-audit workflow; scans are non-blocking | 02–30, 35–51 | Implemented — CI passed |
+| 32 | Sovereign / On-Prem Digital Health Deployment & DR Lab | Infrastructure and operations | SQLite online backup, separate-target restore, integrity and checksum verification; no sovereign deployment/RPO-RTO claim | 31, 35, 41, 42, 45–48 | Implemented — CI passed |
+| 33 | End-to-End QA, UAT & Field Simulation Harness | QA leadership | Field-scenario contract harness, QA/UAT strategy, defect severity and release exit gates; physical UAT not performed | 02–32, 36–51 | Implemented — CI passed |
+| 34 | HEW Training, ToT & Learning Platform Integration | Capacity building and adoption | Facilitator guide, modular curriculum, assessments, train-back, completion analytics and Moodle/OppiaMobile adapter boundary | 01–13, 44, 49 | Implemented — CI passed |
 
 ## Delivery waves
 
