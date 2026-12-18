@@ -5,6 +5,7 @@
 ## Implemented
 
 - Fifteen-control readiness matrix covering residency, egress, encryption, secrets, image signatures, scanning, RBAC, backup/restore, offline installation, monitoring, runbooks and approvals.
+- Allowlisted offline deployment bundle creation, verification and no-overwrite installation with provenance/licence checks and per-file SHA-256. Integrity is not a digital signature.
 - Explicit allowlist-based air-gap bundle builder with path/symlink containment, secret/database/private-key exclusions, redistribution-rights gates, per-file SHA-256 manifest and archive verification.
 - Bundle verifier rejects links/devices, traversal, duplicate paths, extra files and checksum changes; integrity is not a digital signature.
 - Fail-closed readiness decision with missing control IDs.
