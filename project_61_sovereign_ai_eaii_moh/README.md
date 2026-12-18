@@ -20,6 +20,7 @@ python -m project_61_sovereign_ai_eaii_moh.benchmark
 # Build and verify an approved air-gap bundle
 python -m project_61_sovereign_ai_eaii_moh.bundle_cli build ./bundle-source ./bundle-manifest.json ./sovereign-ai-lab.tar.gz
 python -m project_61_sovereign_ai_eaii_moh.bundle_cli verify ./sovereign-ai-lab.tar.gz
+python -m project_61_sovereign_ai_eaii_moh.installer ./sovereign-ai-lab.tar.gz ./offline-install
 ```
 
 ## Not implemented / release gates
