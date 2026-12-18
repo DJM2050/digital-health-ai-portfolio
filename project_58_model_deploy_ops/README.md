@@ -6,6 +6,7 @@
 
 - SHA-256 verification for local model artifacts with path-traversal protection.
 - Deployment gate for artifact provenance, image scans, licence approval, access control, telemetry and rollback.
+- Local OpenAI-compatible chat endpoint adapter for pre-deployed vLLM/TGI-compatible services, with HTTPS enforcement for non-loopback hosts, bounded timeout and strict JSON response parsing.
 - Liveness and fail-closed readiness endpoints.
 - Non-root/read-only container and Kubernetes reference manifests with resource limits and default-deny egress.
 
@@ -21,4 +22,4 @@ The example Kubernetes image uses the reserved `example` registry namespace and 
 
 ## Not implemented / release gates
 
-No vLLM, TGI, Triton or ONNX Runtime inference execution; no GPU, throughput, autoscaling or multi-node serving benchmark. Backend selection depends on model architecture, runtime compatibility and available hardware. Add load tests, p50/p95 latency and throughput, GPU/CPU memory measures, model rollback, SBOM, vulnerability remediation and signed-artifact verification before claiming deployment readiness.
+No actual vLLM/TGI/Triton/ONNX model deployment, GPU execution, throughput benchmark, autoscaling or multi-node serving benchmark. The OpenAI-compatible provider is an HTTP client adapter and only works when a separately managed endpoint is available. Backend selection depends on model architecture, runtime compatibility and available hardware. Add load tests, p50/p95 latency and throughput, GPU/CPU memory measures, model rollback, SBOM, vulnerability remediation and signed-artifact verification before claiming deployment readiness.

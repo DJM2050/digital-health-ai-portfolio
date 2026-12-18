@@ -6,7 +6,7 @@
 
 - Amharic (`am`), Afaan Oromoo (`om`) and Tigrinya (`ti`) transcript normalization and WER/CER.
 - Audio manifest validation for consent, sample rate, channel count, duration, speaker identity and SHA-256.
-- Language-specific score reports.
+- Language-specific score reports use corpus-level micro WER/CER and also report macro-averaged utterance WER to expose weighting differences.
 - Optional Hugging Face CTC adapter that loads processor/model from a local directory only; it never downloads weights.
 - Synthetic-text benchmark and tests.
 

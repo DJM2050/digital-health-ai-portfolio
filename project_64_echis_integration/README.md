@@ -9,6 +9,7 @@
 - In-memory idempotent ingestion; exact replay is acknowledged and changed-payload key reuse conflicts.
 - Generic FHIR Parameters envelope for carrying event metadata; not a profiled clinical resource mapping.
 - FastAPI validation/ingest endpoints and tests.
+- Explicit adapter to the existing Project 17 mock contract v2.0.0, with the Project 17 validator confirming compatibility when the required facility mapping is present.
 
 ## Run
 

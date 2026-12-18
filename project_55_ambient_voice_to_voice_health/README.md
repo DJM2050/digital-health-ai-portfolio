@@ -8,6 +8,7 @@
 - Explicit recording/processing consent gate.
 - Safety-policy check between transcription and text generation.
 - Human-review escalation for clinical-decision requests or missing evidence.
+- Model response must pass citation and clinical-language screening before any TTS frame is emitted.
 - Incremental TTS output-frame events; transient audio bytes are not persisted.
 - Async provider tests and synthetic benchmark.
 

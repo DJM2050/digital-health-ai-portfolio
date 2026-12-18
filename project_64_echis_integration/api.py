@@ -17,5 +17,12 @@ def create_app(store=None):
     def validate(body:Event):return {"valid":not validate_event(body.model_dump()),"errors":validate_event(body.model_dump())}
     @app.post("/v1/events")
     def ingest(body:Event):return app.state.store.ingest(body.model_dump())
+    @app.post("/v1/validate/project17")
+    def validate_against_project17_contract(body:Event):
+        try:
+            return validate_against_project17(body.model_dump())
+        except ValueError as exc:
+            return {"status":"rejected","project17_validation":{"valid":False,
+                "errors":[{"code":"ADAPTER_MAPPING_INVALID","message":str(exc)}]}}
     return app
 app=create_app()
