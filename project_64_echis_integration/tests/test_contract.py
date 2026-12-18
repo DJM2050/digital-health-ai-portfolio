@@ -57,3 +57,15 @@ def test_default_api_store_isolated_in_memory_unless_explicitly_configured(monke
     client=TestClient(create_app())
     assert client.get("/health/live").json()["event_store"]=="sqlite"
     assert client.app.state.store.database_path==":memory:"
+
+
+
+def test_event_rejects_non_string_type_and_oversized_payload():
+    assert any("unsupported event_type" in error for error in validate_event(event(event_type=["household_visit"])))
+    large = event(data={"synthetic": True, "payload": "x" * (1024 * 1024)})
+    assert any("byte limit" in error for error in validate_event(large))
+
+
+def test_event_rejects_non_json_serializable_values():
+    invalid = event(data={"not_json": object()})
+    assert any("JSON-serializable" in error for error in validate_event(invalid))
