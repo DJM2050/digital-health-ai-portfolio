@@ -6,6 +6,8 @@
 
 - WebSocket session protocol: start, bounded binary audio chunks, audio end, cancellation and streamed output frames.
 - Per-session explicit processing consent and demo bearer token checked with constant-time comparison.
+- Optional WSS enforcement for non-loopback clients; local cleartext is permitted only for loopback development.
+- Browser Origin allowlist, evidence-ID shape/size validation, total session duration and TTS frame-size limits.
 - Chunk and total byte limits to bound memory consumption.
 - Provider timeouts and non-sensitive error reporting.
 - ASR transcript is checked by Project 62 before text generation.
@@ -29,7 +31,7 @@ A client must send a JSON start message with `event=start`, explicit `language` 
 - No audio codec validation, sample-rate conversion, VAD, jitter buffer, barge-in, streaming cancellation within an active provider, network quality adaptation or offline queue.
 - No real ASR, LLM or TTS provider is configured by default.
 - No quantization, speculative decoding, hardware benchmark or latency-reduction claim.
-- Demo token map is not OIDC/JWT, identity federation or production device/user authorization.
+- Demo token is not OIDC/JWT, identity federation or production device/user authorization. Production must terminate TLS, configure trusted browser origins, rotate credentials and use a managed identity provider.
 - No physical device, browser microphone or mobile client acceptance testing.
 
 Measure first-audio latency, end-to-end p50/p95, real-time factor, packet loss, interruption recovery and device/network resources before claiming low-latency performance. Clinical decision requests and unsupported evidence must be escalated or abstained; the pattern rules are not clinical validation.

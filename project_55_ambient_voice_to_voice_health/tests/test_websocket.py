@@ -1,4 +1,5 @@
 import json
+import pytest
 from fastapi.testclient import TestClient
 from project_55_ambient_voice_to_voice_health.api import create_app
 
@@ -48,6 +49,11 @@ def test_websocket_streams_bounded_chunks_and_safety_checked_tts_frames():
         assert "transcript_ready" in events and "response_ready" in events and "completed" in events
         assert frames==[b"audio-frame-one",b"audio-frame-two"]
 
+def test_websocket_rejects_unconfigured_token():
+    client=TestClient(create_app(ASR(),Text(),TTS(),auth_token=None))
+    with client.websocket_connect("/v1/voice/session") as ws:
+        assert ws.receive_json()["reason"]=="demo_auth_not_configured"
+
 def test_websocket_denies_missing_consent():
     client=TestClient(create_app(ASR(),Text(),TTS(),auth_token="voice-demo-token"))
     with client.websocket_connect("/v1/voice/session") as ws:
@@ -96,6 +102,25 @@ def test_websocket_screening_blocks_unsafe_model_output_before_audio():
         assert ws.receive_json()["event"]=="human_review_required"
         try:ws.receive()
         except Exception:pass
+
+def test_websocket_rejects_untrusted_browser_origin():
+    client=TestClient(create_app(ASR(),Text(),TTS(),auth_token="voice-demo-token",allowed_origins=["https://trusted.example"]))
+    with client.websocket_connect("/v1/voice/session",headers={"origin":"https://evil.example"}) as ws:
+        # Server closes during the handshake; a rejected WebSocket is never accepted.
+        pass
+
+def test_websocket_rejects_invalid_evidence_id_list():
+    client=TestClient(create_app(ASR(),Text(),TTS(),auth_token="voice-demo-token"))
+    with client.websocket_connect("/v1/voice/session") as ws:
+        message=start();message["evidence_ids"]=["x"*129]
+        ws.send_json(message)
+        assert ws.receive_json()["reason"]=="invalid_evidence_id_list"
+
+def test_websocket_rejects_untrusted_browser_origin():
+    client=TestClient(create_app(ASR(),Text(),TTS(),auth_token="voice-demo-token",allowed_origins=["https://trusted.example"]))
+    with pytest.raises(Exception):
+        with client.websocket_connect("/v1/voice/session",headers={"origin":"https://evil.example"}) as ws:
+            ws.receive_json()
 
 def test_websocket_times_out_and_reports_safe_error():
     class SlowASR:
