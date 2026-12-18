@@ -57,11 +57,12 @@ def split_by_speaker(records:list[dict],holdout_modulus:int=5)->dict:
         (test if bucket==0 else train).extend(items)
     # Small corpora can hash entirely into one partition. Deterministically reserve
     # the lexicographically first group for holdout rather than silently leaking.
-    if not test:
+    if not test or not train:
+        # Deterministic one-group holdout fallback handles both hash extremes.
         speaker=sorted(grouped)[0]
-        test=grouped.pop(speaker)
-        train=[item for items in grouped.values() for item in items]
-    if not train: raise ValueError("at least one training group and one holdout group are required")
+        test=grouped[speaker]
+        train=[item for key,items in grouped.items() if key!=speaker for item in items]
+    if not train: raise ValueError("at least two independent groups are required for train/holdout partitions")
     a={x.get("speaker_id") or x["record_id"] for x in train}
     b={x.get("speaker_id") or x["record_id"] for x in test}
     if a & b: raise AssertionError("speaker leakage detected")
