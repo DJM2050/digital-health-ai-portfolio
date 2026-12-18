@@ -26,6 +26,16 @@ def _sha(path:Path)->str:
         for chunk in iter(lambda:stream.read(1024*1024),b""):digest.update(chunk)
     return digest.hexdigest()
 
+def _contains_forbidden_content(path:Path)->bool:
+    overlap=b""
+    width=max(map(len,_FORBIDDEN_CONTENT))-1
+    with path.open("rb") as stream:
+        for chunk in iter(lambda:stream.read(1024*1024),b""):
+            block=overlap+chunk
+            if any(marker in block for marker in _FORBIDDEN_CONTENT):return True
+            overlap=block[-width:] if width else b""
+    return False
+
 def _safe_relative(value:str)->PurePosixPath:
     rel=PurePosixPath(value)
     if rel.is_absolute() or not rel.parts or any(part in {"..","."} for part in rel.parts):
@@ -34,14 +44,17 @@ def _safe_relative(value:str)->PurePosixPath:
     return rel
 
 def _validate_file(source_root:Path,item:dict)->tuple[Path,PurePosixPath]:
+    if not isinstance(item,dict):raise ValueError("each bundle file entry must be an object")
     for key in ("source","destination","data_classification","licence_status","purpose"):
         if not isinstance(item.get(key),str) or not item[key].strip():
             raise ValueError(f"bundle entry requires {key}")
     source_rel=_safe_relative(item["source"])
     destination=_safe_relative(item["destination"])
     root=source_root.resolve()
-    candidate=root.joinpath(*source_rel.parts)
-    if candidate.is_symlink():raise ValueError("symlinked source files are not allowed")
+    candidate=root
+    for part in source_rel.parts:
+        candidate=candidate/part
+        if candidate.is_symlink():raise ValueError("symlinked source paths are not allowed")
     resolved=candidate.resolve()
     if root not in resolved.parents:raise ValueError("source path escapes source root")
     if not resolved.is_file():raise FileNotFoundError(f"source file not found: {item['source']}")
@@ -58,9 +71,8 @@ def _validate_file(source_root:Path,item:dict)->tuple[Path,PurePosixPath]:
         raise PermissionError("source/config/documentation licence status is not approved")
     if classification=="model_artifact" and item["licence_status"] not in {"approved","redistributable"}:
         raise PermissionError("model artifact requires explicit redistribution approval")
-    raw=resolved.read_bytes()
-    if any(marker in raw for marker in _FORBIDDEN_CONTENT):raise PermissionError("private-key material detected")
-    actual=hashlib.sha256(raw).hexdigest()
+    if _contains_forbidden_content(resolved):raise PermissionError("private-key material detected")
+    actual=_sha(resolved)
     if item.get("sha256") and item["sha256"]!=actual:raise ValueError(f"source checksum mismatch: {item['source']}")
     return resolved,destination
 
@@ -69,6 +81,7 @@ def build_bundle(source_root:str,manifest_path:str,output_path:str)->dict:
     manifest_file=Path(manifest_path).expanduser().resolve()
     if not root.is_dir() or not manifest_file.is_file():raise FileNotFoundError("source root and manifest must exist")
     source_manifest=json.loads(manifest_file.read_text(encoding="utf-8"))
+    if not isinstance(source_manifest,dict):raise ValueError("bundle manifest must be a JSON object")
     if source_manifest.get("schema")!=_MANIFEST_SCHEMA:raise ValueError("unsupported bundle manifest schema")
     if not isinstance(source_manifest.get("bundle_id"),str) or not source_manifest["bundle_id"].strip():
         raise ValueError("bundle_id is required")
