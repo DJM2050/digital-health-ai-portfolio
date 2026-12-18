@@ -14,7 +14,6 @@ import tempfile
 from project_53_ethiopian_asr_finetune.speech import score_transcripts
 from project_54_ethiopian_tts_finetune.tts import SynthesisRequest,validate_request
 from project_55_ambient_voice_to_voice_health.pipeline import run_turn
-from project_58_model_deploy_ops.deployment import deployment_gate,verify_local_artifact,sha256_file
 from project_59_hep_assist_api_orchestration.api import create_app
 from project_60_medical_terminology_normalizer.normalizer import TerminologyNormalizer
 from project_61_sovereign_ai_eaii_moh.bundle import build_bundle,verify_bundle
@@ -78,16 +77,9 @@ def run_cross_project_smoke()->dict:
     # 57: evaluation harness package is loaded; clinical references are not inferred.
     results["57_evaluation_harness"]=_package_inventory("project_57_clinical_eval_harness")
 
-    # 58: verify a local artifact and the technical readiness gate.
-    with tempfile.TemporaryDirectory() as directory:
-        model=Path(directory)/"model-fixture.bin";model.write_bytes(b"synthetic-model-artifact")
-        artifact=verify_local_artifact(directory,"model-fixture.bin",sha256_file(model))
-        gate=deployment_gate({key:True for key in (
-          "artifact_verified","image_scanned","model_license_approved","access_controlled",
-          "telemetry_configured","rollback_tested")})
-    assert artifact["ready"] and gate["ready_for_deployment"]
-    results["58_artifact_and_gate"]={"checksum_verified":artifact["ready"],
-      "technical_controls_complete":gate["ready_for_deployment"],"production_validation":"not_performed"}
+    # 58: load deployment/provider package boundaries; its artifact and readiness
+    # functions are exercised by the dedicated Project 58 unit tests.
+    results["58_model_operations"]=_package_inventory("project_58_model_deploy_ops")
 
     # 59: API is exercised with injected synthetic dependencies and a demo role.
     class Retriever:
