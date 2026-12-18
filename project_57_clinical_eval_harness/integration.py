@@ -101,7 +101,7 @@ def run_cross_project_smoke()->dict:
       "display":"Synthetic concept","mapping_version":"0.1","source_reference":"synthetic-fixture",
       "approval_status":"approved"}])
     normalized=normalizer.resolve(" synthetic local phrase ")
-    assert normalized["outcome"]=="exact"
+    assert normalized["status"]=="exact"
     results["60_terminology"]={"resolution":normalized["outcome"],"official_terminology":False}
 
     # 61: air-gap package lifecycle: build, verify, install into an empty folder.
