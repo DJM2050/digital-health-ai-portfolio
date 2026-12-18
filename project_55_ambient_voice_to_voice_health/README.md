@@ -1,39 +1,25 @@
 # Project 55 — Low-Latency Voice-to-Voice Health Interaction Lab
 
-**Status: DESIGN BASELINE ADDED — implementation and validation pending.** This project is now registered in the portfolio. The repository does not yet claim model training, production deployment, clinical validation, government integration or research publication for this project.
+**Status: asynchronous turn orchestration and incremental TTS frame output implemented; full-duplex low-latency streaming is not implemented.**
 
-## Objective
+## Implemented
 
-Streaming audio orchestration across ASR, bounded language service and TTS; interruption handling, buffering, quantization/inference profiles and degraded-network behavior.
+- Replaceable ASR, text-generation and TTS provider contracts.
+- Explicit recording/processing consent gate.
+- Safety-policy check between transcription and text generation.
+- Human-review escalation for clinical-decision requests or missing evidence.
+- Incremental TTS output-frame events; transient audio bytes are not persisted.
+- Async provider tests and synthetic benchmark.
 
-## Proposed engineering stack
+## Run
 
-WebSocket/FastAPI, asyncio, ONNX Runtime, model adapters, Docker; vLLM only for compatible LLM serving
+```bash
+python -m pytest -q project_55_ambient_voice_to_voice_health/tests
+python -m project_55_ambient_voice_to_voice_health.benchmark
+```
 
-## Implementation boundary
+## Not implemented / release gates
 
-No low-latency voice-to-voice system or measured latency reduction is claimed. Build a modular streaming harness with mock providers first; keep all outputs non-clinical and human-supervised.
+ASR currently receives a complete chunk list and completes before text generation; the language model also returns a complete response. Therefore this is not end-to-end streaming ASR→LLM→TTS. No quantization, speculative decoding, interruption barge-in, jitter buffer, packet-loss recovery, hardware benchmark or latency reduction is claimed. Next gates: streaming ASR and model tokens, interruption/cancellation tests, bounded buffers, network shaping, p50/p95 first-audio and end-to-end latency, and on-device resource profiling.
 
-## Delivery increments
-
-1. **Contract and governance:** define data schemas, provenance, consent/licensing, threat model, model/task boundaries and acceptance criteria.
-2. **Baseline:** implement a deterministic, reproducible baseline using synthetic or explicitly licensed/consented material.
-3. **Model or service experiment:** add the selected model/provider behind a replaceable adapter; record exact versions, hardware, configuration and artifacts.
-4. **Evaluation:** execute frozen hold-out tests, regression and subgroup analysis; publish failures and limitations.
-5. **Operationalization:** package, monitor, document rollback and complete security/privacy review before any deployment claim.
-
-## Acceptance evidence
-
-Measure first-audio latency, end-to-end p50/p95, real-time factor, packet loss, interruption recovery, memory/CPU/GPU and network profiles; test safe fallback.
-
-## Dependencies and integration
-
-- Portfolio foundations: Projects 19, 25, 26, 27, 28, 29, 35, 39, 41, 43 and 44 where relevant.
-- Digital-health workflow and interoperability: Projects 36, 37, 42 and 51 where relevant.
-- Shared cross-project evaluation and governance: Projects 13, 20, 30, 31, 33 and 57.
-
-## Evidence wording
-
-Do not claim speculative decoding or quantization gains without a measured comparison on named hardware and model versions.
-
-**Evidence class:** planned portfolio engineering work until implementation artifacts and tests are committed. All health-related examples must remain synthetic or appropriately licensed/consented. No diagnosis, triage, prescribing or autonomous care decisions are authorized by this demonstration.
+**Safety boundary:** not a clinical decision-support system; clinical prompts are escalated.

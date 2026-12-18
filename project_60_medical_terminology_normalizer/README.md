@@ -1,39 +1,24 @@
 # Project 60 — Amharic & Afaan Oromoo Health Terminology Normalization Workbench
 
-**Status: DESIGN BASELINE ADDED — implementation and validation pending.** This project is now registered in the portfolio. The repository does not yet claim model training, production deployment, clinical validation, government integration or research publication for this project.
+**Status: Unicode-safe exact alias lookup, explicit ambiguity handling and reviewer/provenance gate implemented.** Synthetic lexicon examples only.
 
-## Objective
+## Implemented
 
-Versioned local lexicons, orthographic variants, regional idioms, synonym candidates, ambiguity handling and human-reviewed mappings to approved terminology codes.
+- Unicode NFC normalization and whitespace canonicalization.
+- Exact approved-alias match.
+- Distinct ambiguous and unmapped outcomes; no automatic guessing.
+- Candidate addition stays pending unless reviewer, source provenance and explicit approval are supplied.
+- FastAPI endpoints and tests.
 
-## Proposed engineering stack
+## Run
 
-Python, Unicode normalization, Pydantic, SQLite, optional FHIR CodeSystem/ConceptMap exports
+```bash
+python -m pytest -q project_60_medical_terminology_normalizer/tests
+python -m project_60_medical_terminology_normalizer.benchmark
+```
 
-## Implementation boundary
+## Not implemented / release gates
 
-No clinically approved Ethiopian terminology corpus is included. Seed only synthetic examples; accept community/clinician contributions through a review and provenance workflow.
+No fuzzy/phonetic search, medical dictionary, Ethiopian national terminology mapping, ICD/SNOMED/LOINC licence integration or terminology-server connection. Reviewer IDs are caller-supplied metadata, not authenticated identities. No mapping is clinically approved by this repository. Add role-backed review, versioned lifecycle, deprecation semantics, bilingual clinician/terminologist approval and regression tests before use.
 
-## Delivery increments
-
-1. **Contract and governance:** define data schemas, provenance, consent/licensing, threat model, model/task boundaries and acceptance criteria.
-2. **Baseline:** implement a deterministic, reproducible baseline using synthetic or explicitly licensed/consented material.
-3. **Model or service experiment:** add the selected model/provider behind a replaceable adapter; record exact versions, hardware, configuration and artifacts.
-4. **Evaluation:** execute frozen hold-out tests, regression and subgroup analysis; publish failures and limitations.
-5. **Operationalization:** package, monitor, document rollback and complete security/privacy review before any deployment claim.
-
-## Acceptance evidence
-
-Unicode normalization tests; exact/fuzzy/ambiguous/unmapped outcomes; reviewer provenance; terminology versioning; regression corpus; no silent mapping of uncertain terms.
-
-## Dependencies and integration
-
-- Portfolio foundations: Projects 19, 25, 26, 27, 28, 29, 35, 39, 41, 43 and 44 where relevant.
-- Digital-health workflow and interoperability: Projects 36, 37, 42 and 51 where relevant.
-- Shared cross-project evaluation and governance: Projects 13, 20, 30, 31, 33 and 57.
-
-## Evidence wording
-
-Native-speaker contribution supports candidate review, not clinical terminology authority. Do not claim a validated national terminology set.
-
-**Evidence class:** planned portfolio engineering work until implementation artifacts and tests are committed. All health-related examples must remain synthetic or appropriately licensed/consented. No diagnosis, triage, prescribing or autonomous care decisions are authorized by this demonstration.
+**Evidence boundary:** native-speaker review can propose candidate aliases; it cannot alone certify clinical equivalence.

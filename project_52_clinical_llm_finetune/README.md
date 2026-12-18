@@ -1,39 +1,33 @@
 # Project 52 — Clinical LLM Adaptation & Preference-Evaluation Lab
 
-**Status: DESIGN BASELINE ADDED — implementation and validation pending.** This project is now registered in the portfolio. The repository does not yet claim model training, production deployment, clinical validation, government integration or research publication for this project.
+**Status: executable experiment planning and guarded local SFT handoff implemented; no fine-tuning run claimed.** Synthetic fixtures only.
 
-## Objective
+## Implemented
 
-Open-weight model selection, reproducible LoRA/QLoRA experiments, optional DPO research track, prompt/data governance, terminology-aware task evaluation and clinician-feedback workflow.
+- Pinned experiment metadata for base model, revision, license, dataset manifest digest and language scope.
+- SFT/DPO objective validation; DPO planning rejects missing permissioned preference pairs.
+- LoRA experiment plan with stable specification digest.
+- Training JSONL validation for source/target/language/permission fields.
+- Optional local-only SFT handoff to Project 27's PEFT launcher; the base checkpoint must already exist locally and the caller must confirm license approval.
+- CI tests and deterministic plan report.
 
-## Proposed engineering stack
+## Run
 
-Transformers, PEFT, TRL, bitsandbytes, PyTorch, MLflow (optional), JSONL/Parquet
+```bash
+python -m pytest -q project_52_clinical_llm_finetune/tests
+python -m project_52_clinical_llm_finetune.benchmark
+```
 
-## Implementation boundary
+Optional training dependencies are documented in [requirements-training.txt](requirements-training.txt). The local trainer is not executed in CI:
 
-No model has been fine-tuned in this project yet. Start with a reproducible model-card and baseline harness; use synthetic/de-identified, licensed data only. DPO/RLHF is a later gated experiment and must not optimize unsafe clinical compliance.
+```python
+from project_52_clinical_llm_finetune.train_local import train_local_sft
+train_local_sft("approved-sft.jsonl", "./local-base-model", "./adapter-output",
+                model_license_approved=True)
+```
 
-## Delivery increments
+## Not implemented / release gates
 
-1. **Contract and governance:** define data schemas, provenance, consent/licensing, threat model, model/task boundaries and acceptance criteria.
-2. **Baseline:** implement a deterministic, reproducible baseline using synthetic or explicitly licensed/consented material.
-3. **Model or service experiment:** add the selected model/provider behind a replaceable adapter; record exact versions, hardware, configuration and artifacts.
-4. **Evaluation:** execute frozen hold-out tests, regression and subgroup analysis; publish failures and limitations.
-5. **Operationalization:** package, monitor, document rollback and complete security/privacy review before any deployment claim.
+No model weights, clinical corpus, LoRA adapter, QLoRA run, DPO/RLHF run, or model-quality gain is published. The optional path is SFT only and inherits Project 27's architecture-specific PEFT constraints. DPO requires a separately reviewed preference-training implementation. Before any clinical use: verify model and dataset licences, data controller permissions, leakage-safe evaluation, model-card provenance, independent clinical review, subgroup evaluation, safety red-teaming and rollback.
 
-## Acceptance evidence
-
-Model/adapter provenance; frozen train/validation/test split; leakage checks; baseline vs adapted comparison; resource/VRAM log; model card; rollback; clinician review protocol.
-
-## Dependencies and integration
-
-- Portfolio foundations: Projects 19, 25, 26, 27, 28, 29, 35, 39, 41, 43 and 44 where relevant.
-- Digital-health workflow and interoperability: Projects 36, 37, 42 and 51 where relevant.
-- Shared cross-project evaluation and governance: Projects 13, 20, 30, 31, 33 and 57.
-
-## Evidence wording
-
-Fine-tuned a named model only after an actual run, with base revision, dataset provenance, hyperparameters, measured evaluation and independent review. Never imply clinical reasoning or safe diagnosis from benchmark scores.
-
-**Evidence class:** planned portfolio engineering work until implementation artifacts and tests are committed. All health-related examples must remain synthetic or appropriately licensed/consented. No diagnosis, triage, prescribing or autonomous care decisions are authorized by this demonstration.
+**Evidence boundary:** an experiment plan and input gate are software evidence, not proof of clinical reasoning or model fine-tuning.
