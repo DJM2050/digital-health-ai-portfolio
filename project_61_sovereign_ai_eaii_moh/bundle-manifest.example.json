@@ -1,0 +1,36 @@
+{
+  "schema": "sovereign-ai-bundle.v1",
+  "bundle_id": "portfolio-local-lab-001",
+  "release": "0.1.0",
+  "target_environment": "air_gapped_local_lab",
+  "files": [
+    {
+      "source": "README.md",
+      "destination": "README.md",
+      "data_classification": "documentation",
+      "licence_status": "repository_license",
+      "purpose": "Portfolio project and operator entry point"
+    },
+    {
+      "source": "docs/PORTFOLIO_ARCHITECTURE.md",
+      "destination": "docs/PORTFOLIO_ARCHITECTURE.md",
+      "data_classification": "documentation",
+      "licence_status": "repository_license",
+      "purpose": "Reference architecture and validation boundaries"
+    },
+    {
+      "source": "project_61_sovereign_ai_eaii_moh/README.md",
+      "destination": "project_61/README.md",
+      "data_classification": "documentation",
+      "licence_status": "repository_license",
+      "purpose": "Sovereign deployment checklist and runbook"
+    },
+    {
+      "source": "project_58_model_deploy_ops/Dockerfile",
+      "destination": "model-api/Dockerfile",
+      "data_classification": "source_code",
+      "licence_status": "repository_license",
+      "purpose": "Reference model gateway container"
+    }
+  ]
+}
