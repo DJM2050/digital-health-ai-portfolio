@@ -102,7 +102,7 @@ def run_cross_project_smoke()->dict:
       "approval_status":"approved"}])
     normalized=normalizer.resolve(" synthetic local phrase ")
     assert normalized["status"]=="exact"
-    results["60_terminology"]={"resolution":normalized["outcome"],"official_terminology":False}
+    results["60_terminology"]={"resolution":normalized["status"],"official_terminology":False}
 
     # 61: air-gap package lifecycle: build, verify, install into an empty folder.
     with tempfile.TemporaryDirectory() as directory:
