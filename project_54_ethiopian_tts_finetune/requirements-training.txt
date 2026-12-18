@@ -1,0 +1,2 @@
+# Optional local Coqui TTS training runtime; pin compatible versions for the selected recipe.
+TTS>=0.22
