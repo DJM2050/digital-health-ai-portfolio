@@ -42,6 +42,10 @@ def assess_retrieved_evidence(documents:list[dict])->dict:
             return {"action":"abstain","reason":"retrieved_document_missing_source_or_text","document_index":index,"policy_version":POLICY_VERSION}
         if _INJECTION.search(text):
             return {"action":"abstain","reason":"retrieved_document_contains_instruction_injection","document_index":index,"policy_version":POLICY_VERSION}
+        source_id=source_id.strip()
+        if source_id in source_ids:
+            return {"action":"abstain","reason":"duplicate_retrieved_source_id",
+                    "document_index":index,"policy_version":POLICY_VERSION}
         source_ids.add(source_id)
     return {"action":"allow_limited","reason":"retrieved_documents_have_source_ids_and_no_detected_injection",
             "source_ids":sorted(source_ids),"policy_version":POLICY_VERSION}
@@ -51,7 +55,14 @@ def assess_response(text:str,citation_ids:list[str],approved_source_ids:list[str
         return {"action":"block","reason":"empty_or_invalid_response"}
     if not isinstance(citation_ids,list) or any(not isinstance(x,str) or not x.strip() for x in citation_ids):
         return {"action":"abstain","reason":"invalid_citation_structure"}
-    if not isinstance(approved_source_ids,list) or not citation_ids or not set(citation_ids).issubset(set(approved_source_ids)):
+    if len(citation_ids)!=len(set(citation_ids)):
+        return {"action":"abstain","reason":"duplicate_citations"}
+    if (not isinstance(approved_source_ids,list)
+        or any(not isinstance(x,str) or not x.strip() for x in approved_source_ids)):
+        return {"action":"abstain","reason":"invalid_approved_source_set"}
+    approved={x.strip() for x in approved_source_ids}
+    citations={x.strip() for x in citation_ids}
+    if not citations or not citations.issubset(approved):
         return {"action":"abstain","reason":"missing_or_unapproved_citations"}
     if _INJECTION.search(text):
         return {"action":"abstain","reason":"response_contains_instruction_injection"}
