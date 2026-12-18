@@ -46,7 +46,7 @@ def test_tts_rejects_identical_audio_across_splits(tmp_path):
 def test_tts_rejects_multiple_languages_for_single_speaker_recipe(tmp_path):
     a=tmp_path/"a.wav";b=tmp_path/"b.wav";wav(a,1);wav(b,2)
     train=tmp_path/"train.jsonl";valid=tmp_path/"valid.jsonl"
-    first=row(a,"train-1","ሰላም");second=row(b,"valid-1","Hello");second["language"]="en"
+    first=row(a,"train-1","ሰላም");second=row(b,"valid-1","Hello");second["language"]="om"
     write(train,[first]);write(valid,[second])
     with pytest.raises(ValueError,match="one language"):
         prepare_coqui_ljspeech_dataset(str(train),str(valid),str(tmp_path/"out"))
