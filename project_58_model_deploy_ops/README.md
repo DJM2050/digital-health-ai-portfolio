@@ -17,7 +17,7 @@ python -m project_58_model_deploy_ops.benchmark
 docker build -f project_58_model_deploy_ops/Dockerfile -t health-ai-model-api:dev .
 ```
 
-The example Kubernetes image is a placeholder. Replace it with an immutable, signed image digest and add a reviewed model volume/provider before deployment.
+The example Kubernetes image uses the reserved `example` registry namespace and a demonstration version tag. It is intentionally not pullable. Publish and pin a signed immutable image digest, add a reviewed model volume/provider, and configure real storage-backed readiness before any deployment. The default readiness probe remains 503 until a valid local model artifact is configured.
 
 ## Not implemented / release gates
 

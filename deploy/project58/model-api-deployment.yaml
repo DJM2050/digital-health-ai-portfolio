@@ -16,7 +16,8 @@ spec:
       automountServiceAccountToken: false
       containers:
         - name: api
-          image: ghcr.io/djm2050/health-ai-model-api-reference:latest
+          # Example tag only. Publish and pin a signed immutable digest before deployment.
+          image: ghcr.io/example/health-ai-model-api-reference:0.1.0
           ports:
             - name: http
               containerPort: 8058
