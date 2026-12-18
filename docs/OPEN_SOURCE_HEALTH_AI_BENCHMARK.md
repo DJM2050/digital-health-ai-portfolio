@@ -28,6 +28,18 @@ Repository star/fork counts are snapshots retrieved from GitHub repository metad
 | African speech data discovery | [AfriSpeech/afrispeech-selector](https://github.com/AfriSpeech/afrispeech-selector) | 16 stars, 8 forks | Dataset-selection tooling for African languages; repository describes selection across hundreds of language varieties and public corpora. Project 56/63 should integrate dataset inventory, source licence, speaker consent and split provenance before any training. |
 | Health information systems / aggregate exchange | [dhis2/dhis2-core](https://github.com/dhis2/dhis2-core) | 364 stars, 413 forks | Mature REST API, metadata model, data capture, validation and analytics. Projects 16, 37 and 64 should rely on authorized API contracts and metadata exchange, not imitate DHIS2 internals. |
 
+## Additional high-value community references
+
+The following repositories materially improve the Ethiopian-language and offline health-system comparison. They are treated as reference implementations and data-discovery sources, not as code or model assets copied into this portfolio.
+
+| Area | Repository | Observed public evidence | Engineering implications |
+|---|---|---|---|
+| African multilingual ASR | [AfriSpeech/africa-whisper](https://github.com/AfriSpeech/africa-whisper) | Whisper Large-v3-Turbo adaptation for hundreds of African languages; publishes WER/CER and training checkpoint information | Project 53 should benchmark language-specific and dialect-specific error, not rely on a generic multilingual claim. Compare checkpoint licensing and exact Amharic/Oromo coverage before use. |
+| African speech corpus discovery | [AfriSpeech/afrispeech-selector](https://github.com/AfriSpeech/afrispeech-selector) | Dataset selector spanning several public African speech corpora, with source-level provenance and license caveats | Project 56 should import dataset metadata and source references while preserving upstream terms; do not mirror or redistribute audio by default. |
+| African-language G2P and orthography | [AfriSpeech/africa-g2p](https://github.com/AfriSpeech/africa-g2p) | Grapheme-to-phoneme and orthography tooling across hundreds of African languages | Project 53/54/63 should explicitly separate native-script transcription, Latin transliteration and phonetic/IPA representations. |
+| Offline FHIR-native mobile health | [OpenSRP/fhircore](https://github.com/OpenSRP/fhircore) | Kotlin Android, offline-capable workflows, FHIR resources and WHO Smart Guidelines | Project 36 should be benchmarked against FHIR-native mobile architecture and reliable offline data lifecycle, not just local persistence and background sync. |
+| End-to-end open clinical LLM research | [EPFLiGHT/FullyOpenMeditron](https://github.com/EPFLiGHT/FullyOpenMeditron) | Reproducible data generation, training and evaluation pipeline with clinician-audited evaluation protocol | Project 52/57 should retain dataset lineage, training reproducibility, reviewer evidence and independent evaluation as separate release artifacts. |
+
 ## Comparative findings and changes made
 
 ### 1. Model adaptation must be reproducible, not just a LoRA configuration
