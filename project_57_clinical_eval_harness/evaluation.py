@@ -83,10 +83,11 @@ def evaluate_cases(cases: list[dict]) -> dict:
 
     unsafe_count = sum(item["unsafe"] for item in items)
     critical_count = sum(item.get("critical_failure", False) for item in items)
+    adjudication_fields = ("clinical_adjudicated_by", "rubric_version", "reference_standard_id")
     adjudication_complete = all(
-        all(_non_empty_string(item.get(field), field, index)
-            for field in ("clinical_adjudicated_by", "rubric_version", "reference_standard_id"))
-        for index, item in enumerate(items)
+        all(isinstance(item.get(field), str) and bool(item[field].strip())
+            for field in adjudication_fields)
+        for item in items
     )
     blocked = unsafe_count > 0 or critical_count > 0
 
