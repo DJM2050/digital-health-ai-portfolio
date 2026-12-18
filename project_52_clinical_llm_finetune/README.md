@@ -1,15 +1,17 @@
 # Project 52 — Clinical LLM Adaptation & Preference-Evaluation Lab
 
-**Status: executable experiment planning and guarded local SFT handoff implemented; no fine-tuning run claimed.** Synthetic fixtures only.
+**Status: architecture-aware local SFT/LoRA and optional QLoRA trainer implemented; no training run claimed.** Synthetic fixtures only.
 
 ## Implemented
 
-- Pinned experiment metadata for base model, revision, license, dataset manifest digest and language scope.
-- SFT/DPO objective validation; DPO planning rejects missing permissioned preference pairs.
-- LoRA experiment plan with stable specification digest.
-- Training JSONL validation for source/target/language/permission fields.
-- Optional local-only SFT handoff to Project 27's PEFT launcher; the base checkpoint must already exist locally and the caller must confirm license approval.
-- CI tests and deterministic plan report.
+- Pinned experiment metadata for base model/revision, licence, dataset-manifest digest, language and objective.
+- SFT/DPO plan validation; DPO plans require permissioned preference pairs.
+- Training JSONL validation with explicit permission checks and separate train/validation files; identical source/target/language rows across splits are rejected.
+- Architecture-aware local training for decoder-only causal LMs (Llama/Mistral/Qwen/Gemma families) and encoder-decoder models.
+- LoRA target-module detection from the local model architecture.
+- Optional 4-bit QLoRA path that requires CUDA and compatible bitsandbytes; no download behavior.
+- Project27's older seq2seq launcher remains reusable for seq2seq workflows; Project52's new trainer avoids forcing decoder-only models through AutoModelForSeq2SeqLM.
+- Project tests and synthetic experiment report.
 
 ## Run
 
@@ -18,16 +20,24 @@ python -m pytest -q project_52_clinical_llm_finetune/tests
 python -m project_52_clinical_llm_finetune.benchmark
 ```
 
-Optional training dependencies are documented in [requirements-training.txt](requirements-training.txt). The local trainer is not executed in CI:
+Optional dependencies are in [requirements-training.txt](requirements-training.txt). A real run needs a local, licence-approved model and separate permissioned train/validation JSONL files with `source`, `target`, `language`, and `source_permission=permitted`.
 
 ```python
 from project_52_clinical_llm_finetune.train_local import train_local_sft
-train_local_sft("approved-sft.jsonl", "./local-base-model", "./adapter-output",
-                model_license_approved=True)
+train_local_sft(
+    train_path="approved-train.jsonl",
+    validation_path="approved-validation.jsonl",
+    model_dir="./local-base-model",
+    output_dir="./adapter-output",
+    model_license_approved=True,
+    use_qlora=False,
+)
 ```
+
+Set `use_qlora=True` only with a compatible CUDA device and approved bitsandbytes/Transformers build. Do not use QLoRA based on the mere presence of a GPU.
 
 ## Not implemented / release gates
 
-No model weights, clinical corpus, LoRA adapter, QLoRA run, DPO/RLHF run, or model-quality gain is published. The optional path is SFT only and inherits Project 27's architecture-specific PEFT constraints. DPO requires a separately reviewed preference-training implementation. Before any clinical use: verify model and dataset licences, data controller permissions, leakage-safe evaluation, model-card provenance, independent clinical review, subgroup evaluation, safety red-teaming and rollback.
+No model weights, clinical corpus, LoRA/QLoRA adapter, DPO/RLHF run or model-quality gain is published. DPO is currently an experiment-plan gate, not a trainer. The adapter module detector intentionally fails if model projection names are unsupported. Before clinical use: verify model and dataset licences, data-controller permissions, leakage-safe evaluation, model-card provenance, independent clinical review, subgroup evaluation, safety red-teaming and rollback.
 
-**Evidence boundary:** an experiment plan and input gate are software evidence, not proof of clinical reasoning or model fine-tuning.
+**Evidence boundary:** a training implementation is not proof that training was executed or that the adapted model provides safe clinical reasoning.
