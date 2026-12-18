@@ -60,3 +60,38 @@ def test_archive_tampering_and_unmanifested_files_are_detected(tmp_path):
             info=tarfile.TarInfo(member.name);info.size=len(data);info.mode=member.mode
             dst.addfile(info,io.BytesIO(data))
     with pytest.raises(ValueError,match="checksum mismatch"):verify_bundle(str(altered))
+
+
+
+def test_private_key_marker_is_detected_across_read_chunk_boundary(tmp_path):
+    root = tmp_path / "source"
+    root.mkdir()
+    marker = b"-----BEGIN PRIVATE KEY-----"
+    boundary = 1024 * 1024 - 8
+    (root / "artifact.txt").write_bytes(b"x" * boundary + marker + b"\n")
+    mf = tmp_path / "bundle.json"
+    manifest(mf, [entry("artifact.txt")])
+    with pytest.raises(PermissionError, match="private-key"):
+        build_bundle(str(root), str(mf), str(tmp_path / "secret.tar.gz"))
+
+
+def test_symlinked_parent_directory_is_rejected(tmp_path):
+    root = tmp_path / "source"
+    root.mkdir()
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    (outside / "data.txt").write_text("outside")
+    (root / "linked-dir").symlink_to(outside, target_is_directory=True)
+    mf = tmp_path / "bundle.json"
+    manifest(mf, [entry("linked-dir/data.txt")])
+    with pytest.raises(ValueError, match="symlinked source paths"):
+        build_bundle(str(root), str(mf), str(tmp_path / "symlink.tar.gz"))
+
+
+def test_non_object_manifest_entry_is_rejected(tmp_path):
+    root = tmp_path / "source"
+    root.mkdir()
+    mf = tmp_path / "bundle.json"
+    manifest(mf, ["not-an-object"])
+    with pytest.raises(ValueError, match="must be an object"):
+        build_bundle(str(root), str(mf), str(tmp_path / "invalid.tar.gz"))
