@@ -157,3 +157,26 @@ flowchart LR
 - Native-speaker review can contribute language feedback; it is not a substitute for representative datasets, independent linguistic review or clinical approval.
 - Clinical protocols, terminology mappings and decision-support behavior require accountable clinical governance and authorized reviewers.
 - Projects 52–64 extend rather than replace Projects 01–51. Reuse existing evaluation, safety, interoperability and platform foundations; avoid duplicate implementations.
+
+
+## Implementation update — executable baseline status
+
+Projects 52–64 now include source modules and project-level tests. Their implemented boundaries are summarized below; none is a claim of training or clinical release:
+
+| Project | Code and test evidence | Still gated |
+|---|---|---|
+| 52 | Experiment manifest validation, LoRA plan, SFT JSONL permission checks, local Project 27 training handoff | Training run, QLoRA/DPO, clinical validation |
+| 53 | Audio metadata validation, Unicode WER/CER, local-only CTC inference adapter | Representative audio, fine-tuning, accent/dialect evaluation |
+| 54 | Generic/cloned voice request validation, explicit cloning consent, local Coqui adapter | TTS fine-tuning and quality evaluation |
+| 55 | Consent-gated async orchestration and incremental TTS output events | Full-duplex audio, latency and network optimization |
+| 56 | Permissioned manifest, content hash and speaker-disjoint split | Real data, payload processing and augmentation |
+| 57 | Multi-task regression metrics, unsafe response release block | Clinician-adjudicated reference standard |
+| 58 | Artifact checksum, readiness API and hardened container/Kubernetes examples | Real serving backend and GPU/load evaluation |
+| 59 | FastAPI retrieval/model orchestration, citation gate, abstention, replay conflict | Production auth, persistent audit, client integration |
+| 60 | Unicode normalization and exact/ambiguous/unmapped terminology workflow | Approved medical terminology corpus and reviewer identity |
+| 61 | Fifteen-control sovereign readiness checklist | Authorized infrastructure and institutional approvals |
+| 62 | Pattern-based safety routing, source requirement and response citation check | Qualified clinical protocol review and multilingual red-team |
+| 63 | Slice-level WER/CER transcript scoring | Recorded audio model benchmarking and research publication |
+| 64 | Synthetic event contract, validation, replay/conflict and generic FHIR Parameters metadata envelope | Official eCHIS contract and authorized sandbox |
+
+Use the [open-source health AI benchmark](OPEN_SOURCE_HEALTH_AI_BENCHMARK.md) for comparative design review. Label this work **D — portfolio demonstration**, not **P — professional deployment**.

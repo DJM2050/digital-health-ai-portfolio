@@ -165,3 +165,24 @@ All 24–34 demonstrations use synthetic/local-only evidence. Automated tests es
 | eCHIS integration | [Project 64](../project_64_echis_integration/README.md) | Simulated contract design only, reusing Projects 17, 18 and 37. No live endpoint or government sandbox claimed. |
 
 These additions extend portfolio demonstration scope only. They do not change professional experience evidence or establish that the user has completed the proposed model training, deployment, clinical validation, research publication or government collaboration. Native-speaker feedback must not be represented as independent linguistic certification or clinical approval.
+
+
+## Implementation update — Projects 52–64
+
+| Capability | Executable portfolio evidence added | Status and remaining gate |
+|---|---|---|
+| Clinical LLM adaptation | Project 52 experiment validation, LoRA planning and optional local SFT handoff to Project 27 | **Partial D:** no model training, QLoRA, DPO/RLHF or clinical-quality gain claimed. Requires licensed corpus, local checkpoint, actual run and independent evaluation. |
+| Ethiopian ASR | Project 53 consent-aware audio manifest, Unicode WER/CER and local-only CTC adapter | **Partial D:** no real audio benchmark or model fine-tuning. Requires speaker-disjoint licensed corpus and language review. |
+| Ethiopian TTS | Project 54 local Coqui adapter and voice-cloning consent gates | **Partial D:** no TTS training/audio generation benchmark. Requires language-compatible local model and consented evaluation. |
+| Voice-to-voice | Project 55 async turn orchestration, safety gate and incremental TTS frames | **Partial D:** ASR and text generation are request/response; no full-duplex or latency claim. |
+| Multimodal data pipeline | Project 56 permission/provenance checks, content-hash deduplication and speaker-disjoint splits | **Partial D:** metadata only; no patient payloads, augmentation or real dataset ingestion. |
+| AI evaluation | Project 57 cross-task action/grounding/unsafe-output metrics and release gate | **Partial D:** synthetic software regression, not clinical accuracy or clinician validation. |
+| Model deployment | Project 58 local artifact SHA-256, path control, readiness API, hardened Docker/Kubernetes examples | **Partial D:** no vLLM/TGI/Triton/ONNX inference, GPU load test or production deployment. |
+| Application orchestration | Project 59 FastAPI retrieval/model injection, source citation validation, abstention and process-local idempotency | **Partial D:** no identity provider, durable storage, mobile client integration or LMH connection. |
+| Terminology | Project 60 Unicode exact-match normalizer and pending/ambiguous/unmapped review path | **Partial D:** synthetic lexicon only; no approved national dictionary or authenticated terminology authority. |
+| Sovereign AI | Project 61 fifteen-control deployment readiness assessment | **Blueprint D:** checklist only; no MoH/EAII collaboration, site access or deployment. |
+| Safety QA | Project 62 narrow request/response rules, injection block, escalation and citation allowlist | **Partial D:** regex baseline, not a clinical protocol or comprehensive multilingual safety system. |
+| Speech benchmarks | Project 63 WER/CER reporting by language/dialect/condition | **Partial D:** hand-authored synthetic transcript fixtures; no waveform benchmark or publication. |
+| eCHIS integration | Project 64 strict synthetic contract, idempotent replay/conflict logic and generic FHIR Parameters envelope | **Partial D:** not official eCHIS/FHIR mapping and not connected to a government sandbox. |
+
+These are portfolio-authored demonstrations, not evidence of employment delivery, clinical deployment, national integration or patient outcomes. No professional-experience claim is changed by these code additions.

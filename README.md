@@ -15,7 +15,7 @@ The portfolio is designed to demonstrate how an AI-enabled frontline health appl
 | Digital-health application engineering | FastAPI reference assistant, synthetic health knowledge content, evaluation and safety boundaries |
 | AI/ML and data science | Retrieval evaluation, operational ML lifecycle, drift diagnostics, synthetic public-health ETL and programme analytics |
 | Interoperability | Selected FHIR R4 structural checks, narrow HL7 v2 parsing, DHIS2 payload validation and a simulated eCHIS contract |
-| Offline-first engineering | Kotlin Android reference app, encrypted local payloads, Room persistence, outbox and sync integration tests in progress |
+| Offline-first engineering | Kotlin Android reference app, encrypted local payloads, Room persistence and sync outbox; emulator runtime acceptance deferred |
 | Platform and integration engineering | Role-protected gateway, durable sync API, request correlation, audit metadata and service metrics |
 | Reliability and operations | SLI/SLO assessment, incident lifecycle, evidence-grounded incident analysis and integrated recovery workflows |
 | Responsible AI and governance | Quality controls, abstention, evidence lineage boundaries, human approvals and model release gates |
@@ -92,31 +92,34 @@ The 34 projects are organized into four delivery waves: (A) frontline product an
 
 ## Applied Health AI/ML Engineering: Projects 52–64
 
-A 13-project extension covering clinical LLM adaptation, Ethiopian ASR/TTS, streaming voice interaction, multimodal data pipelines, clinical evaluation, model operations, API orchestration, terminology normalization, sovereign AI readiness, safety QA, speech benchmarks and eCHIS integration.
+A 13-project engineering extension with executable software baselines. Each project README distinguishes implemented code from model training, clinical validation and external integration that have not yet occurred.
 
-- **[Projects 52–64 master catalogue](docs/PROJECTS_52_64_AI_ENGINEERING_CATALOG.md)** — architecture, delivery waves, acceptance evidence and evidence boundaries.
-- **[Project 52 — Clinical LLM Adaptation & Preference-Evaluation Lab](project_52_clinical_llm_finetune/README.md)** — design baseline and implementation acceptance criteria.
-- **[Project 53 — Ethiopian Low-Resource ASR Adaptation Lab](project_53_ethiopian_asr_finetune/README.md)** — design baseline and implementation acceptance criteria.
-- **[Project 54 — Ethiopian Multilingual TTS Adaptation Lab](project_54_ethiopian_tts_finetune/README.md)** — design baseline and implementation acceptance criteria.
-- **[Project 55 — Low-Latency Voice-to-Voice Health Interaction Lab](project_55_ambient_voice_to_voice_health/README.md)** — design baseline and implementation acceptance criteria.
-- **[Project 56 — Health AI Multimodal Data Engineering Pipeline](project_56_health_ml_data_pipeline/README.md)** — design baseline and implementation acceptance criteria.
-- **[Project 57 — Clinical AI Evaluation & Regression Harness](project_57_clinical_eval_harness/README.md)** — design baseline and implementation acceptance criteria.
-- **[Project 58 — AI Model Serving, MLOps & Deployment Operations Lab](project_58_model_deploy_ops/README.md)** — design baseline and implementation acceptance criteria.
-- **[Project 59 — HEP Assist-Style API & Application Orchestration Reference](project_59_hep_assist_api_orchestration/README.md)** — design baseline and implementation acceptance criteria.
-- **[Project 60 — Amharic & Afaan Oromoo Health Terminology Normalization Workbench](project_60_medical_terminology_normalizer/README.md)** — design baseline and implementation acceptance criteria.
-- **[Project 61 — Sovereign AI Deployment & Government Readiness Blueprint](project_61_sovereign_ai_eaii_moh/README.md)** — design baseline and implementation acceptance criteria.
-- **[Project 62 — Clinical QA, Safety Guardrails & Human Oversight Test Lab](project_62_safety_guardrails_clinical_qa/README.md)** — design baseline and implementation acceptance criteria.
-- **[Project 63 — Low-Resource Ethiopian Speech Benchmark & Research Toolkit](project_63_low_resource_speech_benchmarks/README.md)** — design baseline and implementation acceptance criteria.
-- **[Project 64 — eCHIS Interoperability Adapter & Contract Test Lab](project_64_echis_integration/README.md)** — design baseline and implementation acceptance criteria.
+- **[Projects 52–64 master catalogue](docs/PROJECTS_52_64_AI_ENGINEERING_CATALOG.md)** — programme structure and delivery gates.
+- **[Open-source health AI benchmark](docs/OPEN_SOURCE_HEALTH_AI_BENCHMARK.md)** — comparison of ten core community projects plus specialist references, adopted patterns and remaining gaps.
+- **[Project 52 — Clinical LLM Adaptation & Preference-Evaluation Lab](project_52_clinical_llm_finetune/README.md)** — Experiment validation, permission checks and local-only SFT handoff; no model training claimed.
+- **[Project 53 — Ethiopian Low-Resource ASR Adaptation Lab](project_53_ethiopian_asr_finetune/README.md)** — WER/CER metrics, audio manifest checks and local CTC adapter; no fine-tuning claimed.
+- **[Project 54 — Ethiopian Multilingual TTS Adaptation Lab](project_54_ethiopian_tts_finetune/README.md)** — Coqui local adapter and voice-consent gates; no TTS training claimed.
+- **[Project 55 — Low-Latency Voice-to-Voice Health Interaction Lab](project_55_ambient_voice_to_voice_health/README.md)** — Consent-gated turn orchestration and incremental TTS frames; no full-duplex latency claim.
+- **[Project 56 — Health AI Multimodal Data Engineering Pipeline](project_56_health_ml_data_pipeline/README.md)** — Permission/provenance manifest, duplicate detection and speaker-disjoint splits.
+- **[Project 57 — Clinical AI Evaluation & Regression Harness](project_57_clinical_eval_harness/README.md)** — Cross-task safety/grounding regression; clinical accuracy not computed.
+- **[Project 58 — AI Model Serving, MLOps & Deployment Operations Lab](project_58_model_deploy_ops/README.md)** — Local artifact checks, readiness API and hardened deployment examples; no inference backend claimed.
+- **[Project 59 — HEP Assist-Style API & Application Orchestration Reference](project_59_hep_assist_api_orchestration/README.md)** — Source-gated FastAPI orchestration, abstention and request replay checks.
+- **[Project 60 — Amharic & Afaan Oromoo Health Terminology Normalization Workbench](project_60_medical_terminology_normalizer/README.md)** — Unicode normalization, exact/ambiguous/unmapped handling and review gates.
+- **[Project 61 — Sovereign AI Deployment & Government Readiness Blueprint](project_61_sovereign_ai_eaii_moh/README.md)** — Fail-closed deployment-control checklist; no government deployment claimed.
+- **[Project 62 — Clinical QA, Safety Guardrails & Human Oversight Test Lab](project_62_safety_guardrails_clinical_qa/README.md)** — Pattern-based safety routing and citation abstention; not clinically validated.
+- **[Project 63 — Low-Resource Ethiopian Speech Benchmark & Research Toolkit](project_63_low_resource_speech_benchmarks/README.md)** — Language/dialect/condition WER/CER slices over synthetic text; no audio model result.
+- **[Project 64 — eCHIS Interoperability Adapter & Contract Test Lab](project_64_echis_integration/README.md)** — Synthetic versioned event contract, idempotency and validation; no official endpoint.
 
-**Status:** all 13 projects are registered as design baselines; implementation and validation are pending. The catalogue deliberately does not claim model fine-tuning, speech-model training, clinical validation, GPU-scale deployment, published benchmarks or government collaboration. Existing Projects 01–51 remain intact.
+**Status:** source modules, deterministic fixtures and test suites are now present for Projects 52–64. GitHub Actions verification is being added to the CI matrix. Actual LLM/ASR/TTS training, representative audio/text corpora, full streaming inference, GPU serving, clinical reference-standard evaluation and authorized government/health-system integrations remain gated. Existing Projects 01–51 are retained.
+
+
 
 ## Portfolio at a glance
 
 | Project / asset | What it demonstrates | Status and inspection |
 |---|---|---|
 | **35 — Digital Health AI Assistant** | FastAPI, grounded retrieval, synthetic FHIR fixtures, source attribution, abstention, safety checks and evaluation | Runnable reference implementation; [evaluation protocol](docs/PROJECT35_AI_EVALUATION.md) |
-| **36 — Offline-first Android** | Kotlin, Room, encrypted local payloads, durable outbox, WorkManager and Project 42 sync contract | **WAITING:** APK/JVM build checks pass; emulator persistence and live sync integration workflow is still running. [Project 36 README](project-36-android/README.md) |
+| **36 — Offline-first Android** | Kotlin, Room, encrypted local payloads, durable outbox, WorkManager and Project 42 sync contract | **Implementation milestone closed; runtime acceptance deferred:** APK/JVM build checks pass, but emulator instrumentation was cancelled and is not verified. [Project 36 README](project-36-android/README.md) |
 | **37 — Interoperability sandbox** | Selected FHIR resource checks, narrow HL7 v2 ADT/ORU parsing, DHIS2 payload-shape validation and simulated eCHIS contract | Synthetic reference implementation; [Project 37 README](project-37-interoperability/README.md) |
 | **38 — Public-health analytics** | Synthetic ETL, data validation, SQLite, regional aggregation and time-ordered baseline evaluation | Runnable aggregate-data demonstration; [Project 38 README](project-38-public-health-analytics/README.md) |
 | **39 — AI governance** | Quality, abstention, data-quality, lineage, incident and human-approval controls | Synthetic governance control plane; [Project 39 README](project-39-ai-governance/README.md) |

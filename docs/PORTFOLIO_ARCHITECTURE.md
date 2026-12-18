@@ -172,3 +172,46 @@ Stable canonical request fingerprints derive the Project 42 and Project 48 idemp
 CI evidence on 16 December 2026: commit `2f9e628b4b3d59c99c6ee5378d3f476aa1d09ba2` passed 135 repository tests, including 20 Project 51 tests. The non-root Docker build, containerized HTTP workflow, authenticated durable-ledger lookup and hash-chain integrity check passed. New tests cover app-restart persistence, run-ID/request binding, attempt history, authenticated lookup and payload-free journal storage. All tests use synthetic payloads and deterministic fault-injection ASGI apps.
 
 **Still required before production:** distributed workflow orchestration and multi-instance coordination, retry budgets/backoff, circuit breakers, distributed tracing, managed identity/secrets, TLS, externally protected hash anchoring/signatures, off-host retention, database encryption/retention and backup/restore testing, performance testing, and authorized health-system integration. Project 36's Android emulator/device end-to-end test remains pending and is not inferred from Project 51's server-side sync contract tests.
+
+
+## Applied Health AI/ML extension architecture — Projects 52–64
+
+The new engineering series is organized as replaceable layers rather than a single monolithic model:
+
+```mermaid
+flowchart LR
+  DATA[56 Data provenance and curation] --> TERM[60 Terminology normalization]
+  DATA --> LLM[52 LLM adaptation]
+  DATA --> ASR[53 ASR adaptation]
+  DATA --> TTS[54 TTS adaptation]
+  ASR --> VOICE[55 Voice orchestration]
+  LLM --> VOICE
+  TTS --> VOICE
+  TERM --> LLM
+  EVAL[57 Cross-task evaluation] --> LLM
+  EVAL --> ASR
+  EVAL --> TTS
+  SAFE[62 Safety and human review] --> EVAL
+  SAFE --> VOICE
+  LLM --> OPS[58 Model operations]
+  ASR --> OPS
+  TTS --> OPS
+  OPS --> API[59 Application orchestration]
+  API --> ECHIS[64 Simulated eCHIS contract]
+  SOV[61 Sovereign readiness] --> OPS
+  SPEECH[63 Speech benchmark] --> ASR
+  SPEECH --> TTS
+```
+
+Projects 56/60 establish data and terminology controls before training. Project 57 evaluates outputs independently; Project 62 supplies a conservative, explicitly limited safety baseline. Project 58 owns artifact/deployment controls, while Project 59 composes providers and Projects 64/37/17 maintain interoperability boundaries. This is reference-only: modules are not connected to production data, a real clinical LLM, government endpoints or a national health information exchange.
+
+### Engineering acceptance and current boundaries
+
+| Layer | Implemented | Not yet evidenced |
+|---|---|---|
+| Data and terminology | Permissioned metadata manifest, hashes, speaker split, Unicode exact-match review | Licensed representative corpus, PII-reviewed payload store, official medical lexicon |
+| Model and speech | Experiment plan, local PEFT SFT handoff, local CTC and Coqui adapters | Actual training, QLoRA/DPO, ASR/TTS evaluation on representative audio |
+| Voice/application | Consent gate, policy decision, incremental TTS events, source-gated API | Full-duplex streaming, identity/RBAC, distributed idempotency, mobile/web production integration |
+| Evaluation/safety | Deterministic cross-task regression, citation gate, conservative rule baseline | Clinical reference standard, clinician sign-off, comprehensive multilingual adversarial validation |
+| Deployment/interoperability | Artifact checksum, deployment controls, mock contract and replay checks | vLLM/TGI/Triton execution, GPU scale, official FHIR/eCHIS contracts, live sandbox acceptance |
+
