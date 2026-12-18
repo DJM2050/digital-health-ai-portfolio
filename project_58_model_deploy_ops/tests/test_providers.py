@@ -79,3 +79,18 @@ def test_invalid_and_duplicate_documents_are_rejected():
             {"source_id": "s", "text": "one"},
             {"source_id": "s", "text": "two"},
         ], "en")
+
+
+
+def test_non_empty_answer_requires_a_retrieved_source_citation():
+    provider = provider_for({"text": "Uncited answer", "citation_ids": []})
+    with pytest.raises(RuntimeError, match="requires at least one"):
+        provider.generate("q", [{"source_id": "s", "text": "t"}], "en")
+
+
+def test_response_rejects_unexpected_fields():
+    provider = provider_for({
+        "text": "Answer", "citation_ids": ["s"], "debug": "unexpected"
+    })
+    with pytest.raises(RuntimeError, match="exactly text and citation_ids"):
+        provider.generate("q", [{"source_id": "s", "text": "t"}], "en")
