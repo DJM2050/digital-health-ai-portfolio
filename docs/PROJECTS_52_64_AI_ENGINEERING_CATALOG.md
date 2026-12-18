@@ -38,7 +38,7 @@ flowchart LR
 
 **Directory:** [`project_52_clinical_llm_finetune/`](../project_52_clinical_llm_finetune/README.md)  
 **Scope:** Open-weight model selection, reproducible LoRA/QLoRA experiments, optional DPO research track, prompt/data governance, terminology-aware task evaluation and clinician-feedback workflow.  
-**Implementation status:** Experiment planning and local-only architecture-aware SFT/LoRA/QLoRA entry point implemented; no training run claimed.  
+**Implementation status:** Experiment planning, local-only architecture-aware SFT/LoRA/QLoRA training, and local DPO trainer with reviewer/rights/leakage gates implemented; no training run claimed.  
 **Acceptance:** Model/adapter provenance; frozen train/validation/test split; leakage checks; baseline vs adapted comparison; resource/VRAM log; model card; rollback; clinician review protocol.  
 **Claim boundary:** Fine-tuned a named model only after an actual run, with base revision, dataset provenance, hyperparameters, measured evaluation and independent review. Never imply clinical reasoning or safe diagnosis from benchmark scores.
 
@@ -165,7 +165,7 @@ Projects 52–64 now include source modules and project-level tests. Their imple
 
 | Project | Code and test evidence | Still gated |
 |---|---|---|
-| 52 | Experiment manifest validation, LoRA plan, SFT JSONL permission checks, local Project 27 training handoff | Training run, QLoRA/DPO, clinical validation |
+| 52 | Experiment manifest validation, architecture-aware local SFT/LoRA/QLoRA trainer, separate DPO trainer with permissioned reviewer evidence and split leakage checks | Training run, trained model/adapter, online PPO/RLHF, clinical validation |
 | 53 | Audio metadata validation, Unicode WER/CER, local-only CTC inference adapter | Representative audio, fine-tuning, accent/dialect evaluation |
 | 54 | Generic/cloned voice request validation, explicit cloning consent, local Coqui adapter | TTS fine-tuning and quality evaluation |
 | 55 | Consent-gated async orchestration and incremental TTS output events | Full-duplex audio, latency and network optimization |
@@ -177,6 +177,6 @@ Projects 52–64 now include source modules and project-level tests. Their imple
 | 61 | Fifteen-control sovereign readiness checklist | Authorized infrastructure and institutional approvals |
 | 62 | Pattern-based safety routing, source requirement and response citation check | Qualified clinical protocol review and multilingual red-team |
 | 63 | Slice-level WER/CER transcript scoring | Recorded audio model benchmarking and research publication |
-| 64 | Synthetic event contract, validation, replay/conflict and generic FHIR Parameters metadata envelope | Official eCHIS contract and authorized sandbox |
+| 64 | Synthetic event contract, SQLite-backed durable idempotency/restart recovery, Project 17 mock-contract bridge and generic FHIR Parameters metadata envelope | Official eCHIS contract, encryption/access controls and authorized sandbox |
 
 Use the [open-source health AI benchmark](OPEN_SOURCE_HEALTH_AI_BENCHMARK.md) for comparative design review. Label this work **D — portfolio demonstration**, not **P — professional deployment**.

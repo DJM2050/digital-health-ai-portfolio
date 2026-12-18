@@ -7,9 +7,9 @@ class Strict(BaseModel):model_config=ConfigDict(extra="forbid")
 class Event(Strict):
     event_id:str;contract_version:str;event_type:str;occurred_at:str
     source_system:str;idempotency_key:str;data:dict
-def create_app(store=None):
+def create_app(store=None,database_path:str|None=None):
     app=FastAPI(title="Project 64 — eCHIS Integration Adapter",version="0.1.0")
-    app.state.store=store or SQLiteEventStore(os.getenv("PROJECT64_EVENT_DATABASE","project_64_echis_integration/output/events.sqlite3"))
+    app.state.store=store or SQLiteEventStore(database_path or os.getenv("PROJECT64_EVENT_DATABASE",":memory:"))
     @app.get("/health/live")
     def health():return {"status":"ok","data_mode":"synthetic-only","official_echis_contract":False,"event_store":"sqlite"}
     @app.get("/v1/contract")

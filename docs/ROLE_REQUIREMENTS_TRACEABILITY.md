@@ -171,7 +171,7 @@ These additions extend portfolio demonstration scope only. They do not change pr
 
 | Capability | Executable portfolio evidence added | Status and remaining gate |
 |---|---|---|
-| Clinical LLM adaptation | Project 52 experiment validation, LoRA planning and optional local SFT handoff to Project 27 | **Partial D:** no model training, QLoRA, DPO/RLHF or clinical-quality gain claimed. Requires licensed corpus, local checkpoint, actual run and independent evaluation. |
+| Clinical LLM adaptation | Project 52 experiment validation, LoRA planning and optional local SFT handoff to Project 27 | **Partial D:** local SFT/LoRA/optional QLoRA and DPO trainer code is present, but no model training, QLoRA/DPO execution, online PPO/RLHF or clinical-quality gain is claimed. Requires licensed corpus, local checkpoint, actual run and independent evaluation. |
 | Ethiopian ASR | Project 53 consent-aware audio manifest, Unicode WER/CER and local-only CTC adapter | **Partial D:** no real audio benchmark or model fine-tuning. Requires speaker-disjoint licensed corpus and language review. |
 | Ethiopian TTS | Project 54 local Coqui adapter and voice-cloning consent gates | **Partial D:** no TTS training/audio generation benchmark. Requires language-compatible local model and consented evaluation. |
 | Voice-to-voice | Project 55 async turn orchestration, safety gate and incremental TTS frames | **Partial D:** ASR and text generation are request/response; no full-duplex or latency claim. |
