@@ -20,3 +20,43 @@ def test_wer_is_micro_aggregated_and_macro_reported():
 def test_requires_language_slice_metadata_and_nonempty_suite():
     with pytest.raises(ValueError):evaluate_slices([])
     with pytest.raises(ValueError):evaluate_slices([{"language":"am"}])
+
+
+
+def test_empty_reference_and_malformed_metadata_are_rejected():
+    with pytest.raises(ValueError, match="reference must contain"):
+        evaluate_slices([{
+            "language": "am", "dialect": "unspecified", "condition": "clean",
+            "reference": "   ", "hypothesis": "some words",
+        }])
+    with pytest.raises(ValueError, match="must be an object"):
+        evaluate_slices(["not-a-case"])
+    with pytest.raises(ValueError, match="must be non-empty"):
+        evaluate_slices([{
+            "language": "am", "dialect": " ", "condition": "clean",
+            "reference": "valid reference", "hypothesis": "",
+        }])
+
+
+def test_macro_cer_and_character_counts_are_reported():
+    result = evaluate_slices([{
+        "language": "om", "dialect": "standard", "condition": "clean",
+        "reference": "akkam", "hypothesis": "akkam",
+        "data_status": "synthetic",
+    }])
+    row = result["slices"][0]
+    assert row["cer"] == 0
+    assert row["macro_utterance_cer"] == 0
+    assert row["reference_characters"] == 5
+    assert row["character_edits"] == 0
+
+
+def test_unsupported_language_and_blank_condition_are_rejected():
+    base = {
+        "language": "xx", "dialect": "standard", "condition": "clean",
+        "reference": "reference", "hypothesis": "hypothesis",
+    }
+    with pytest.raises(ValueError, match="unsupported language"):
+        evaluate_slices([base])
+    with pytest.raises(ValueError, match="dialect and condition"):
+        evaluate_slices([{**base, "language": "am", "condition": " "}])
