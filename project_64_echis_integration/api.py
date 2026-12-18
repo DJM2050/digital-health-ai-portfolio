@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from pydantic import BaseModel,ConfigDict
 from .contract import CONTRACT_VERSION,InMemoryEventStore,validate_event
+from .project17_bridge import validate_against_project17
 class Strict(BaseModel):model_config=ConfigDict(extra="forbid")
 class Event(Strict):
     event_id:str;contract_version:str;event_type:str;occurred_at:str
