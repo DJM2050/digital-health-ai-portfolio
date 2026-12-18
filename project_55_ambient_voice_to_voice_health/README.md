@@ -1,26 +1,35 @@
 # Project 55 — Low-Latency Voice-to-Voice Health Interaction Lab
 
-**Status: asynchronous turn orchestration and incremental TTS frame output implemented; full-duplex low-latency streaming is not implemented.**
+**Status: bounded WebSocket audio transport, consent and demo-token checks, safety-gated orchestration and incremental TTS frame output implemented.** ASR and text generation remain request/response; this is not full-duplex real-time voice AI.
 
 ## Implemented
 
-- Replaceable ASR, text-generation and TTS provider contracts.
-- Explicit recording/processing consent gate.
-- Safety-policy check between transcription and text generation.
-- Human-review escalation for clinical-decision requests or missing evidence.
-- Model response must pass citation and clinical-language screening before any TTS frame is emitted.
-- Incremental TTS output-frame events; transient audio bytes are not persisted.
-- Async provider tests and synthetic benchmark.
+- WebSocket session protocol: start, bounded binary audio chunks, audio end, cancellation and streamed output frames.
+- Per-session explicit processing consent and demo bearer token checked with constant-time comparison.
+- Chunk and total byte limits to bound memory consumption.
+- Provider timeouts and non-sensitive error reporting.
+- ASR transcript is checked by Project 62 before text generation.
+- Generated response must pass citation and clinical-language screening before any TTS frame is emitted.
+- Audio frames are streamed as binary WebSocket messages; raw audio is not persisted by the application.
+- Test coverage for consent, authentication, bounds, timeouts, clinical request escalation and unsafe model output.
 
 ## Run
 
 ```bash
+export PROJECT55_DEMO_TOKEN="replace-with-a-local-demo-secret"
 python -m pytest -q project_55_ambient_voice_to_voice_health/tests
-python -m project_55_ambient_voice_to_voice_health.benchmark
+uvicorn project_55_ambient_voice_to_voice_health.api:app --host 127.0.0.1 --port 8055
 ```
+
+A client must send a JSON start message with `event=start`, explicit `language` (`en`, `am` or `om`), `consent_confirmed=true`, and the demo token; then send binary audio chunks and a JSON `audio_end` event. The default ASR/text/TTS providers are intentionally unconfigured. Inject real local providers through `create_app` for a controlled experiment. There is no external model endpoint configured in the default app.
 
 ## Not implemented / release gates
 
-ASR currently receives a complete chunk list and completes before text generation; the language model also returns a complete response. Therefore this is not end-to-end streaming ASR→LLM→TTS. No quantization, speculative decoding, interruption barge-in, jitter buffer, packet-loss recovery, hardware benchmark or latency reduction is claimed. Next gates: streaming ASR and model tokens, interruption/cancellation tests, bounded buffers, network shaping, p50/p95 first-audio and end-to-end latency, and on-device resource profiling.
+- Audio is buffered in bounded memory then passed to a complete-request ASR provider; incremental ASR decoding and true bidirectional token/audio streaming are not implemented.
+- No audio codec validation, sample-rate conversion, VAD, jitter buffer, barge-in, streaming cancellation within an active provider, network quality adaptation or offline queue.
+- No real ASR, LLM or TTS provider is configured by default.
+- No quantization, speculative decoding, hardware benchmark or latency-reduction claim.
+- Demo token map is not OIDC/JWT, identity federation or production device/user authorization.
+- No physical device, browser microphone or mobile client acceptance testing.
 
-**Safety boundary:** not a clinical decision-support system; clinical prompts are escalated.
+Measure first-audio latency, end-to-end p50/p95, real-time factor, packet loss, interruption recovery and device/network resources before claiming low-latency performance. Clinical decision requests and unsupported evidence must be escalated or abstained; the pattern rules are not clinical validation.
