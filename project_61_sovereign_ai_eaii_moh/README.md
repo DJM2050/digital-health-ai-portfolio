@@ -5,6 +5,8 @@
 ## Implemented
 
 - Fifteen-control readiness matrix covering residency, egress, encryption, secrets, image signatures, scanning, RBAC, backup/restore, offline installation, monitoring, runbooks and approvals.
+- Explicit allowlist-based air-gap bundle builder with path/symlink containment, secret/database/private-key exclusions, redistribution-rights gates, per-file SHA-256 manifest and archive verification.
+- Bundle verifier rejects links/devices, traversal, duplicate paths, extra files and checksum changes; integrity is not a digital signature.
 - Fail-closed readiness decision with missing control IDs.
 - Example local-lab deployment profile.
 - Synthetic benchmark and tests.
@@ -14,6 +16,10 @@
 ```bash
 python -m pytest -q project_61_sovereign_ai_eaii_moh/tests
 python -m project_61_sovereign_ai_eaii_moh.benchmark
+
+# Build and verify an approved air-gap bundle
+python -m project_61_sovereign_ai_eaii_moh.bundle_cli build ./bundle-source ./bundle-manifest.json ./sovereign-ai-lab.tar.gz
+python -m project_61_sovereign_ai_eaii_moh.bundle_cli verify ./sovereign-ai-lab.tar.gz
 ```
 
 ## Not implemented / release gates
