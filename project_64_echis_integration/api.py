@@ -1,6 +1,7 @@
+import os
 from fastapi import FastAPI
 from pydantic import BaseModel,ConfigDict
-from .contract import CONTRACT_VERSION,InMemoryEventStore,validate_event
+from .contract import CONTRACT_VERSION,SQLiteEventStore,validate_event
 from .project17_bridge import validate_against_project17
 class Strict(BaseModel):model_config=ConfigDict(extra="forbid")
 class Event(Strict):
@@ -8,9 +9,9 @@ class Event(Strict):
     source_system:str;idempotency_key:str;data:dict
 def create_app(store=None):
     app=FastAPI(title="Project 64 — eCHIS Integration Adapter",version="0.1.0")
-    app.state.store=store or InMemoryEventStore()
+    app.state.store=store or SQLiteEventStore(os.getenv("PROJECT64_EVENT_DATABASE","project_64_echis_integration/output/events.sqlite3"))
     @app.get("/health/live")
-    def health():return {"status":"ok","data_mode":"synthetic-only","official_echis_contract":False}
+    def health():return {"status":"ok","data_mode":"synthetic-only","official_echis_contract":False,"event_store":"sqlite"}
     @app.get("/v1/contract")
     def contract():return {"contract_version":CONTRACT_VERSION,"event_types":["household_visit","referral","service_contact","stock_movement"]}
     @app.post("/v1/validate")

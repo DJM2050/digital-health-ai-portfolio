@@ -1,5 +1,5 @@
 from fastapi.testclient import TestClient
-from project_64_echis_integration.contract import CONTRACT_VERSION,InMemoryEventStore,to_fhir_parameters,validate_event
+from project_64_echis_integration.contract import CONTRACT_VERSION,SQLiteEventStore,to_fhir_parameters,validate_event
 from project_64_echis_integration.api import create_app
 
 def event(**extra):
@@ -15,16 +15,39 @@ def test_validation_and_generic_fhir_envelope():
     assert fhir["resourceType"]=="Parameters"
 
 def test_idempotent_replay_and_changed_payload_conflict():
-    store=InMemoryEventStore()
+    store=SQLiteEventStore()
     assert store.ingest(event())["status"]=="accepted"
     assert store.ingest(event())["status"]=="replayed"
     assert store.ingest(event(data={"synthetic":False}))["status"]=="conflict"
     assert store.count()==1
+    store.close()
 
 def test_invalid_or_wrong_version_event_is_rejected():
     assert validate_event(event(contract_version="official-v1"))
+    assert validate_event(event(occurred_at="2026-01-01T10:00:00"))
+    assert validate_event(["not","an","object"])
 
 def test_api_discloses_mock_contract_status():
     client=TestClient(create_app())
     assert client.get("/health/live").json()["official_echis_contract"] is False
     assert client.post("/v1/events",json=event()).json()["status"]=="accepted"
+
+def test_sqlite_store_survives_restart_and_never_creates_duplicates(tmp_path):
+    database=tmp_path/"events.sqlite"
+    store=SQLiteEventStore(str(database))
+    first=store.ingest(event())
+    assert first["status"]=="accepted" and first["durable"] is True
+    store.close()
+    recovered=SQLiteEventStore(str(database))
+    assert recovered.count()==1
+    assert recovered.get_by_id("e1")["data"]=={"synthetic":True}
+    assert recovered.ingest(event())["status"]=="replayed"
+    assert recovered.count()==1
+    recovered.close()
+
+def test_event_id_cannot_be_reused_with_different_key(tmp_path):
+    store=SQLiteEventStore(str(tmp_path/"events.sqlite"))
+    assert store.ingest(event())["status"]=="accepted"
+    duplicate=event(idempotency_key="different-key")
+    assert store.ingest(duplicate)=={"status":"conflict","reason":"event_id_already_exists"}
+    store.close()
