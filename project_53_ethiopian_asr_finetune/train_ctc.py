@@ -7,6 +7,7 @@ from __future__ import annotations
 from pathlib import Path
 import hashlib
 import json
+from project_53_ethiopian_asr_finetune.speech import word_error_counts, character_error_counts
 
 LANGUAGES={"am","om","ti"}
 

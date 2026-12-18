@@ -25,3 +25,24 @@ def test_api_keeps_official_terminology_boundary_explicit():
     client=TestClient(create_app())
     assert client.get("/health/live").json()["official_terminology"] is False
     assert client.post("/v1/resolve",json={"surface":"  ሰላም "}).json()["status"]=="unmapped"
+
+def test_project19_code_crosswalk_is_reused_without_duplicate_seed_data():
+    from fastapi.testclient import TestClient
+    from project_60_medical_terminology_normalizer.api import create_app
+    client=TestClient(create_app())
+    result=client.post("/v1/resolve-code",json={
+        "source_system":"SYN-ECHIS","source_code":"ANC1","source_display":"Antenatal first contact"
+    }).json()
+    assert result["outcome"]=="exact"
+    assert result["mapping"]["target_code"]=="ANC_FIRST_CONTACT"
+    assert result["mapping"]["source_reference"]=="demo-terminology-2026.1"
+
+def test_project19_unmapped_code_enters_review_queue():
+    from fastapi.testclient import TestClient
+    from project_60_medical_terminology_normalizer.api import create_app
+    client=TestClient(create_app())
+    result=client.post("/v1/resolve-code",json={
+        "source_system":"SYN-ECHIS","source_code":"UNKNOWN-9"
+    }).json()
+    assert result["outcome"]=="unmapped"
+    assert result["review_queue_id"]

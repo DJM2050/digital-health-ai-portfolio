@@ -22,3 +22,14 @@ def test_project17_bridge_requires_facility_mapping():
 def test_unsupported_project17_event_type_is_rejected_by_contract():
     result=validate_against_project17(event(event_type="service_contact"))
     assert result["status"]=="rejected"
+
+def test_project64_api_exposes_project17_mock_contract_validation():
+    from fastapi.testclient import TestClient
+    from project_64_echis_integration.api import create_app
+    client=TestClient(create_app())
+    body=event()
+    result=client.post("/v1/validate/project17",json=body).json()
+    assert result["status"]=="valid"
+    missing=event(data={"synthetic":True})
+    rejected=client.post("/v1/validate/project17",json=missing).json()
+    assert rejected["status"]=="rejected"
