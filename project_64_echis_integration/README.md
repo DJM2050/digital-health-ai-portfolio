@@ -4,7 +4,8 @@
 
 ## Implemented
 
-- Strict portfolio-owned event envelope with contract version and allowed event types.
+- Strict portfolio-owned event envelope with contract version, allowed event types and a 1 MiB serialized event limit.
+- Rejects non-JSON-serializable payloads and malformed event-type values before persistence.
 - ISO-8601 timestamp and required field checks.
 - SQLite event store with unique event/idempotency constraints, canonical payload digest, transactional insert and exact replay acknowledgement.
 - Restart recovery and collision handling for changed payloads or event-ID reuse.
