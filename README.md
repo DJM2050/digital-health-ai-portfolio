@@ -27,22 +27,22 @@ For a hiring manager, technical reviewer or delivery partner, the recommended se
 
 1. **[Role requirement traceability](docs/ROLE_REQUIREMENTS_TRACEABILITY.md)** — map role requirements to professional experience, project evidence and remaining gaps.
 2. **[Ethiopian local-language health AI validation protocol](docs/ETHIOPIAN_LOCAL_LANGUAGE_HEALTH_AI_VALIDATION_PROTOCOL.md)** — Amharic and Afaan Oromoo NLP/speech evaluation, native-speaker contribution, independent review and local deployment requirements.
-3. **[Portfolio architecture](docs/PORTFOLIO_ARCHITECTURE.md)** — understand the target system and how the demonstrations fit together.
-3. **[Projects 01–34 master catalogue](docs/PROJECTS_01_34_ROLE_ALIGNED_CATALOG.md)** — review the new role-aligned engineering programme and its implementation status.
-4. **[Portfolio-wide assurance and release readiness](docs/PORTFOLIO_ASSURANCE_AND_RELEASE_READINESS.md)** — inspect verified CI evidence, cross-project status, critical open gates and production-readiness boundaries.
-4. **[Project 01 product-discovery pack](project_01_hew_product_discovery/README.md)** — inspect the initial HEW workflow and requirements evidence.
-5. **[Project 02 workflow engine](project_02_hew_task_workflow/README.md)** — inspect the executable state machine, API, audit trail and test suite.
-6. **[Project 03 maternal and newborn continuity simulator](project_03_mnh_continuity/README.md)** — inspect synthetic care milestones, referral handoffs and event integrity.
-7. **[Project 04 child-health workflow](project_04_child_health/README.md)** — inspect synthetic case coordination, human-entered escalation, facility handoff and follow-up.
-8. **[Project 05 immunization session operations](project_05_immunization_ops/README.md)** — inspect approved-profile configuration, session capacity, attendance and missed-visit follow-up.
-9. **[Project 06 referral coordination](project_06_referral_coordination/README.md)** — inspect cross-facility referral acknowledgement, counter-referral, overdue queues and reconciliation.
-10. **[Project 07 supervisor field operations console](project_07_supervisor_console/README.md)** — inspect workload aggregation, overdue task/referral queues, sync metadata, exception handling and snapshot validation.
-11. **[Project 51 end-to-end workflow](project_51_end_to_end_workflow/README.md)** — inspect the integrated workflow, resilience, execution ledger and integrity controls.
-12. **[Project 23 indicator and cohort analytics](project_23_indicator_analytics/README.md)** — inspect governed synthetic definitions, cohort windows, denominator logic, suppression and reproducibility.
-13. **[Projects 35–38](#core-digital-health-engineering)** — review the application, mobile, interoperability and data foundations.
-14. **[Projects 39–50](#integrated-platform-assurance-and-programme-intelligence)** — inspect governance, operations, ML and programme intelligence.
-15. **[Professional experience evidence](docs/PROFESSIONAL_EXPERIENCE_EVIDENCE.md)** — separate employment experience from repository-authored demonstrations.
-16. **[Evidence and validation standard](docs/EVIDENCE_AND_VALIDATION_STANDARD.md)** — review what each test or demonstration does and does not prove.
+4. **[Portfolio architecture](docs/PORTFOLIO_ARCHITECTURE.md)** — understand the target system and how the demonstrations fit together.
+5. **[Projects 01–34 master catalogue](docs/PROJECTS_01_34_ROLE_ALIGNED_CATALOG.md)** — review the new role-aligned engineering programme and its implementation status.
+6. **[Portfolio-wide assurance and release readiness](docs/PORTFOLIO_ASSURANCE_AND_RELEASE_READINESS.md)** — inspect verified CI evidence, cross-project status, critical open gates and production-readiness boundaries.
+7. **[Project 01 product-discovery pack](project_01_hew_product_discovery/README.md)** — inspect the initial HEW workflow and requirements evidence.
+8. **[Project 02 workflow engine](project_02_hew_task_workflow/README.md)** — inspect the executable state machine, API, audit trail and test suite.
+9. **[Project 03 maternal and newborn continuity simulator](project_03_mnh_continuity/README.md)** — inspect synthetic care milestones, referral handoffs and event integrity.
+10. **[Project 04 child-health workflow](project_04_child_health/README.md)** — inspect synthetic case coordination, human-entered escalation, facility handoff and follow-up.
+11. **[Project 05 immunization session operations](project_05_immunization_ops/README.md)** — inspect approved-profile configuration, session capacity, attendance and missed-visit follow-up.
+12. **[Project 06 referral coordination](project_06_referral_coordination/README.md)** — inspect cross-facility referral acknowledgement, counter-referral, overdue queues and reconciliation.
+13. **[Project 07 supervisor field operations console](project_07_supervisor_console/README.md)** — inspect workload aggregation, overdue task/referral queues, sync metadata, exception handling and snapshot validation.
+14. **[Project 51 end-to-end workflow](project_51_end_to_end_workflow/README.md)** — inspect the integrated workflow, resilience, execution ledger and integrity controls.
+15. **[Project 23 indicator and cohort analytics](project_23_indicator_analytics/README.md)** — inspect governed synthetic definitions, cohort windows, denominator logic, suppression and reproducibility.
+16. **[Projects 35–38](#core-digital-health-engineering)** — review the application, mobile, interoperability and data foundations.
+17. **[Projects 39–50](#integrated-platform-assurance-and-programme-intelligence)** — inspect governance, operations, ML and programme intelligence.
+18. **[Professional experience evidence](docs/PROFESSIONAL_EXPERIENCE_EVIDENCE.md)** — separate employment experience from repository-authored demonstrations.
+19. **[Evidence and validation standard](docs/EVIDENCE_AND_VALIDATION_STANDARD.md)** — review what each test or demonstration does and does not prove.
 
 ## New role-aligned engineering series: Projects 01–34
 
@@ -204,7 +204,7 @@ Projects 39–51 extend the core demonstrations into an integrated view of gover
 
 ### Project 51 — Current verification
 
-The latest Project 51 workflow on commit `120c3121ee09a07a150e5f12277ed5a6a5eaff0b` completed successfully.
+The latest Project 51 workflow on the current baseline commit `746dbb4732b93883da274abb4b01f625f201a8ad` completed successfully in [run 50376910409](https://github.com/DJM2050/digital-health-ai-portfolio/actions/runs/50376910409).
 
 The workflow exercises the correlated end-to-end path and its resilience/integrity checks. The implementation includes a payload-free SQLite execution ledger, run/attempt history, request fingerprint binding, authenticated run inspection, a per-run SHA-256 event chain and append-only protections against event alteration.
 
@@ -278,6 +278,10 @@ See [Professional Experience Evidence](docs/PROFESSIONAL_EXPERIENCE_EVIDENCE.md)
 **Application deadline stated in the vacancy materials:** 4 January 2027, 11:59 PM East Africa Time.
 
 This repository is an evidence portfolio supporting role evaluation. It is not a substitute for an employer's technical, clinical, security, privacy or governance approval.
+
+## Current verified baseline — 19 December 2026
+
+Commit `746dbb4732b93883da274abb4b01f625f201a8ad` passed all four configured workflows: [repository CI](https://github.com/DJM2050/digital-health-ai-portfolio/actions/runs/50376910332), [Project 51 end-to-end integration](https://github.com/DJM2050/digital-health-ai-portfolio/actions/runs/50376910409), [Projects 52–64 integration](https://github.com/DJM2050/digital-health-ai-portfolio/actions/runs/50376910438) and [supply-chain security review](https://github.com/DJM2050/digital-health-ai-portfolio/actions/runs/50376910315). See the [portfolio-wide assurance and release-readiness record](docs/PORTFOLIO_ASSURANCE_AND_RELEASE_READINESS.md) for the precise scope and remaining acceptance gates.
 
 ## Validation and current status
 
