@@ -31,10 +31,18 @@ def test_train_validation_speaker_leakage_is_rejected(tmp_path):
         validate_ctc_manifests(str(train),str(valid),str(model),True)
 
 def test_valid_manifests_require_distinct_speakers_and_audio(tmp_path):
-    audio1=tmp_path/"a.wav";audio2=tmp_path/"b.wav";wav(audio1);wav(audio2)
+    audio1=tmp_path/"a.wav";audio2=tmp_path/"b.wav";wav(audio1,0);wav(audio2,1000)
     model=tmp_path/"model";model.mkdir()
     train=tmp_path/"train.jsonl";valid=tmp_path/"valid.jsonl"
     write(train,[record(audio1,"speaker-a")]);write(valid,[record(audio2,"speaker-b","akkam","om")])
     result=validate_ctc_manifests(str(train),str(valid),str(model),True)
     assert result["speaker_disjoint"] and result["audio_disjoint"]
     assert result["languages"]==["am","om"]
+
+def test_identical_audio_under_two_paths_is_rejected(tmp_path):
+    audio1=tmp_path/"a.wav";audio2=tmp_path/"b.wav";wav(audio1,0);wav(audio2,0)
+    model=tmp_path/"model";model.mkdir()
+    train=tmp_path/"train.jsonl";valid=tmp_path/"valid.jsonl"
+    write(train,[record(audio1,"speaker-a")]);write(valid,[record(audio2,"speaker-b","akkam","om")])
+    with pytest.raises(ValueError,match="audio asset leakage"):
+        validate_ctc_manifests(str(train),str(valid),str(model),True)
