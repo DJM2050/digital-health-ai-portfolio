@@ -27,9 +27,9 @@ jobs:
         run: python -m pytest -q project_31_devsecops_supply_chain/tests
       - name: Generate CycloneDX and basic secret-scan reports
         run: python -m project_31_devsecops_supply_chain.benchmark
-      - name: Run Bandit advisory SAST scan
+      - name: Run Bandit advisory SAST scan across core and Projects 52–64
         continue-on-error: true
-        run: bandit -r project_25_governed_model_gateway project_27_low_resource_adaptation project_29_ai_redteam project_30_privacy_threat_model project_31_devsecops_supply_chain -f json -o project_31_devsecops_supply_chain/output/bandit-report.json
+        run: bandit -r project_25_governed_model_gateway project_27_low_resource_adaptation project_29_ai_redteam project_30_privacy_threat_model project_31_devsecops_supply_chain project_52_clinical_llm_finetune project_53_ethiopian_asr_finetune project_54_ethiopian_tts_finetune project_55_ambient_voice_to_voice_health project_56_health_ml_data_pipeline project_57_clinical_eval_harness project_58_model_deploy_ops project_59_hep_assist_api_orchestration project_60_medical_terminology_normalizer project_61_sovereign_ai_eaii_moh project_62_safety_guardrails_clinical_qa project_63_low_resource_speech_benchmarks project_64_echis_integration -f json -o project_31_devsecops_supply_chain/output/bandit-report.json
       - name: Run pip-audit advisory dependency scan
         continue-on-error: true
         run: pip-audit -r requirements.txt -f json -o project_31_devsecops_supply_chain/output/pip-audit-report.json
