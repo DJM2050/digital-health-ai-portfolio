@@ -5,7 +5,9 @@
 ## Implemented
 
 - Pinned experiment metadata for base model/revision, licence, dataset-manifest digest, language and objective.
-- SFT/DPO plan validation; DPO plans require permissioned preference pairs.
+- SFT/DPO plan validation; DPO requires separate permissioned preference pairs and qualified reviewer evidence.
+- Optional local-only DPO trainer for decoder-only causal models; it validates separate train/validation manifests, rejects prompt leakage, checks preference rights/reviewer role, and supports LoRA or optional QLoRA.
+- Clinical preference examples require a qualified clinical reviewer; language review alone cannot approve clinical preference labels.
 - Training JSONL validation with explicit permission checks and separate train/validation files; identical source/target/language rows across splits are rejected.
 - Architecture-aware local training for decoder-only causal LMs (Llama/Mistral/Qwen/Gemma families) and encoder-decoder models.
 - LoRA target-module detection from the local model architecture, causal prompt-loss masking and target-token checks.
@@ -40,6 +42,6 @@ Set `use_qlora=True` only with a compatible CUDA device and approved bitsandbyte
 
 ## Not implemented / release gates
 
-No model weights, clinical corpus, LoRA/QLoRA adapter, DPO/RLHF run or model-quality gain is published. DPO is currently an experiment-plan gate, not a trainer. The adapter module detector intentionally fails if model projection names are unsupported. Before clinical use: verify model and dataset licences, data-controller permissions, leakage-safe evaluation, model-card provenance, independent clinical review, subgroup evaluation, safety red-teaming and rollback.
+No model weights, clinical corpus, LoRA/QLoRA adapter, DPO/RLHF run or model-quality gain is published. DPO is implemented as an optional local trainer but has not been executed; it is not online PPO/RLHF and does not use a reward model. The adapter module detector intentionally fails if model projection names are unsupported. Before clinical use: verify model and dataset licences, data-controller permissions, leakage-safe evaluation, model-card provenance, independent clinical review, subgroup evaluation, safety red-teaming and rollback.
 
 **Evidence boundary:** a training implementation is not proof that training was executed or that the adapted model provides safe clinical reasoning.

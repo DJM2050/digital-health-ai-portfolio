@@ -1,0 +1,3 @@
+# Optional local DPO training stack. Pin exact compatible versions for the model/accelerator.
+-r requirements-training.txt
+trl>=0.18
