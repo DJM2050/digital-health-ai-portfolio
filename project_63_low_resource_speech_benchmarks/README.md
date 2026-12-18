@@ -5,7 +5,8 @@
 ## Implemented
 
 - Language, dialect and recording-condition slices.
-- Corpus-level micro WER/CER by language/dialect/condition, plus macro-averaged utterance WER using Project 53's Unicode-normalized edit-distance implementation.
+- Corpus-level micro WER/CER and macro-averaged utterance WER/CER by language/dialect/condition using Project 53's Unicode-normalized edit-distance implementation.
+- Strict case metadata and language validation; empty reference transcripts are rejected rather than assigned a misleading zero-denominator score.
 - Synthetic text probe cases for Amharic, Afaan Oromoo and Tigrinya.
 - Explicit flags that audio inference and research publication have not occurred.
 - Tests and benchmark report.
