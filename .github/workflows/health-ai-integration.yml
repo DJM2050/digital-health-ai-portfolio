@@ -1,0 +1,61 @@
+name: Health AI Projects 52–64 Integration
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'project_52_clinical_llm_finetune/**'
+      - 'project_53_ethiopian_asr_finetune/**'
+      - 'project_54_ethiopian_tts_finetune/**'
+      - 'project_55_ambient_voice_to_voice_health/**'
+      - 'project_56_health_ml_data_pipeline/**'
+      - 'project_57_clinical_eval_harness/**'
+      - 'project_58_model_deploy_ops/**'
+      - 'project_59_hep_assist_api_orchestration/**'
+      - 'project_60_medical_terminology_normalizer/**'
+      - 'project_61_sovereign_ai_eaii_moh/**'
+      - 'project_62_safety_guardrails_clinical_qa/**'
+      - 'project_63_low_resource_speech_benchmarks/**'
+      - 'project_64_echis_integration/**'
+      - '.github/workflows/health-ai-integration.yml'
+  pull_request:
+    paths:
+      - 'project_52_clinical_llm_finetune/**'
+      - 'project_53_ethiopian_asr_finetune/**'
+      - 'project_54_ethiopian_tts_finetune/**'
+      - 'project_55_ambient_voice_to_voice_health/**'
+      - 'project_56_health_ml_data_pipeline/**'
+      - 'project_57_clinical_eval_harness/**'
+      - 'project_58_model_deploy_ops/**'
+      - 'project_59_hep_assist_api_orchestration/**'
+      - 'project_60_medical_terminology_normalizer/**'
+      - 'project_61_sovereign_ai_eaii_moh/**'
+      - 'project_62_safety_guardrails_clinical_qa/**'
+      - 'project_63_low_resource_speech_benchmarks/**'
+      - 'project_64_echis_integration/**'
+      - '.github/workflows/health-ai-integration.yml'
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install repository requirements
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Run integrated Projects 52–64 smoke test
+        run: python -m pytest -q project_57_clinical_eval_harness/tests/test_portfolio_integration.py
+      - name: Generate cross-project evidence report
+        run: python -m project_57_clinical_eval_harness.integration
+      - name: Upload integration evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: projects-52-64-integration-evidence
+          path: project_57_clinical_eval_harness/output/projects-52-64-integration.json
+          if-no-files-found: error
