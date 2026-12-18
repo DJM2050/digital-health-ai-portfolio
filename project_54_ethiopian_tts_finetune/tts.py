@@ -35,13 +35,15 @@ class CoquiLocalProvider:
         if errors:raise ValueError("; ".join(errors))
         if not self.model_path.is_file() or not self.config_path.is_file():
             raise FileNotFoundError("local TTS model and config are required; network downloads are disabled")
-        try:from TTS.api import TTS
-        except ImportError as exc:raise RuntimeError("install the optional Coqui TTS runtime before use") from exc
-        engine=TTS(model_path=str(self.model_path),config_path=str(self.config_path),progress_bar=False,gpu=False)
+        reference=None
         if request.voice_mode=="cloned":
             reference=Path(request.speaker_reference)
             if not reference.is_file():
                 raise FileNotFoundError("consented speaker reference audio file was not found")
+        try:from TTS.api import TTS
+        except ImportError as exc:raise RuntimeError("install the optional Coqui TTS runtime before use") from exc
+        engine=TTS(model_path=str(self.model_path),config_path=str(self.config_path),progress_bar=False,gpu=False)
+        if reference is not None:
             engine.tts_to_file(text=request.text,speaker_wav=str(reference),
                                language=request.language,file_path=output_path)
         else:

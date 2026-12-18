@@ -176,7 +176,7 @@ def train_local_sft(train_path: str, validation_path: str, model_dir: str,
       "clinical_validation":"not_performed"}
     Path(output_dir).mkdir(parents=True,exist_ok=True)
     (Path(output_dir)/"training-provenance.json").write_text(
-        json.dumps(provenance,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+        json.dumps(provenance,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     return provenance
 
 if __name__=="__main__":
