@@ -2,13 +2,13 @@
 
 **Repository:** `DJM2050/digital-health-ai-portfolio`  
 **Branch:** `main`  
-**Assurance baseline commit:** `627c331a1f7ea89d51a977f7684328ff2d5cbbb7`  
-**Assessment date:** 17 December 2026  
-**Scope:** Projects 01–51, shared CI, Project 51 integration, supply-chain scans and release-readiness boundaries.
+**Assurance baseline commit:** `746dbb4732b93883da274abb4b01f625f201a8ad`  
+**Assessment date:** 19 December 2026  
+**Scope:** Projects 01–64, shared CI, Projects 52–64 integration, Project 51 integration, supply-chain scans and release-readiness boundaries.
 
 ## Executive assessment
 
-The repository contains the complete numbered project series 01–51. Projects 01–34 provide role-aligned product, workflow, interoperability, analytics, AI assurance, security, deployment, QA and adoption evidence. Projects 35–51 provide the companion AI/digital-health service, mobile, platform, data, governance, operations and end-to-end workflow demonstrations.
+The repository contains the numbered project series 01–64. Projects 01–34 provide role-aligned product, workflow, interoperability, analytics, AI assurance, security, deployment, QA and adoption evidence. Projects 35–51 provide the digital-health service, mobile, platform, data, governance, operations and end-to-end workflow demonstrations. Projects 52–64 add applied health AI/ML engineering baselines for model adaptation, Ethiopian speech, multimodal data, evaluation, deployment, API orchestration, terminology, sovereign readiness, safety, speech benchmarking and eCHIS contract integration.
 
 The latest root README commit was validated by three GitHub Actions workflows. All required jobs completed successfully:
 
@@ -92,3 +92,40 @@ Repository demonstrations are authored portfolio work. They must not be describe
 3. Extend Project 51 with externally reviewable release evidence and stronger distributed-operation design only when the architecture and test environment can substantiate it.
 4. Prepare a single reviewer demo path with clean setup, deterministic synthetic data, commands, expected outputs and explicit limitations.
 5. Keep production-readiness claims blocked until authorized integration, security, clinical, privacy and field gates are independently satisfied.
+
+
+## Projects 52–64 — applied Health AI/ML engineering assurance
+
+**Current baseline:** commit `746dbb4732b93883da274abb4b01f625f201a8ad` on `main`.
+
+The following four GitHub Actions workflows completed successfully for this commit:
+
+| Workflow | Run | Result | Evidence boundary |
+|---|---:|---|---|
+| Repository CI | [50376910332](https://github.com/DJM2050/digital-health-ai-portfolio/actions/runs/50376910332) | success | Configured repository tests and Qdrant integration passed. |
+| Project 51 end-to-end integration | [50376910409](https://github.com/DJM2050/digital-health-ai-portfolio/actions/runs/50376910409) | success | Configured Project 51 workflow and integrity/recovery checks passed. |
+| Projects 52–64 integration | [50376910438](https://github.com/DJM2050/digital-health-ai-portfolio/actions/runs/50376910438) | success | Configured integration suite for the 52–64 engineering extension passed. |
+| Supply-chain security review | [50376910315](https://github.com/DJM2050/digital-health-ai-portfolio/actions/runs/50376910315) | success | Configured advisory review completed; this is not an independent security certification. |
+
+The 13 projects have executable software baselines and project-level tests. The benchmark document records comparisons with established open-source health, speech, model-serving and interoperability projects. These are design and engineering comparisons, not evidence that the portfolio matches their maturity, community adoption or production scale.
+
+### Remaining gates for Projects 52–64
+
+- **52:** no actual SFT/LoRA/QLoRA or DPO training run, trained model artifact or clinical validation is claimed.
+- **53–54:** no representative consented speech corpus, Ethiopian-language model fine-tuning, TTS training or native-speaker quality acceptance is claimed.
+- **55:** no full-duplex audio or measured end-to-end latency/network optimization is claimed.
+- **56:** no real patient dataset or real audio payload processing is claimed; data manifests and split controls are software baselines.
+- **57:** no clinician-adjudicated reference standard or clinical accuracy is claimed.
+- **58:** no executed production serving backend, GPU benchmark, autoscaling or load result is claimed.
+- **59:** no production identity provider, persistent audit deployment or client integration is claimed.
+- **60:** no approved national medical terminology corpus or validated clinical mapping is claimed.
+- **61:** no authorized sovereign infrastructure, EAII/MOH approval or institutional deployment is claimed.
+- **62:** safety routing is a pattern-based engineering control, not clinically validated guardrails or comprehensive multilingual red-team assurance.
+- **63:** no recorded-audio benchmark or research publication is claimed.
+- **64:** the eCHIS bridge uses synthetic contracts; no official eCHIS specification, authorized sandbox or government acceptance is claimed.
+
+### Portfolio-wide open gates
+
+Project 36 Android emulator/device persistence and live Project 42 synchronization remain deferred until a successful supported instrumentation run is published. Independent clinical and language review, authorized FHIR/DHIS2/eCHIS conformance, independent security/privacy assessment, physical field UAT and production operations acceptance also remain open.
+
+A successful CI run establishes only the checks actually configured in that workflow. It does not establish clinical safety, field readiness, production deployment, institutional endorsement or measurable health impact.
