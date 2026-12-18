@@ -10,7 +10,7 @@
 - Clinical-decision prompt escalation before model invocation.
 - Default retrieval reuses Project 44's explicit-language offline content pack for English, Amharic and Afaan Oromoo; it does not duplicate that corpus.
 - Default response is extractive and returns retrieved text verbatim. No LLM or external endpoint is required for the default end-to-end path.
-- Optional OpenAI-compatible model endpoint via Project 58's provider adapter (`HEP_ASSIST_MODEL_BASE_URL`, `HEP_ASSIST_MODEL_NAME`, optional `HEP_ASSIST_MODEL_API_KEY`); HTTPS required except localhost. Model-assisted results are explicitly labelled unvalidated.
+- Optional OpenAI-compatible model endpoint via Project 58's provider adapter (`HEP_ASSIST_MODEL_BASE_URL`, `HEP_ASSIST_MODEL_NAME`, optional `HEP_ASSIST_MODEL_API_KEY`); HTTPS required except localhost. The API labels model-assisted results as unvalidated and does not claim the endpoint is connected until an inference request is made.
 - Retrieval-first execution; abstains if documents are absent or do not contain both source IDs and text.
 - Project 62 retrieved-evidence inspection; documents containing detected instruction-injection phrases are not passed to the model.
 - Response citation validation against retrieved source IDs; unsafe/uncited response text is not returned.

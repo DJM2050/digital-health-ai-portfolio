@@ -51,3 +51,9 @@ def test_event_id_cannot_be_reused_with_different_key(tmp_path):
     duplicate=event(idempotency_key="different-key")
     assert store.ingest(duplicate)=={"status":"conflict","reason":"event_id_already_exists"}
     store.close()
+
+def test_default_api_store_isolated_in_memory_unless_explicitly_configured(monkeypatch):
+    monkeypatch.delenv("PROJECT64_EVENT_DATABASE",raising=False)
+    client=TestClient(create_app())
+    assert client.get("/health/live").json()["event_store"]=="sqlite"
+    assert client.app.state.store.database_path==":memory:"

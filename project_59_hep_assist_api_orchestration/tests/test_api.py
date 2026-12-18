@@ -82,6 +82,7 @@ def test_default_provider_reuses_project44_amharic_content_without_external_llm(
     assert result["citations"]==["visit-preparation"]
     assert result["generation_mode"]=="extractive_reference"
     assert result["clinical_decision_support"] is False
+    assert "ወደ ጤና" in result["text"]
 
 def test_default_provider_reuses_project44_afaan_oromoo_content():
     c=TestClient(create_app(token_roles_config=TOKENS))
@@ -91,6 +92,7 @@ def test_default_provider_reuses_project44_afaan_oromoo_content():
     assert result["status"]=="answered"
     assert result["citations"]==["visit-preparation"]
     assert result["generation_mode"]=="extractive_reference"
+    assert "Dhaqna fayyaa" in result["text"]
 
 def test_default_provider_abstains_when_language_content_not_supported():
     c=TestClient(create_app(token_roles_config=TOKENS))

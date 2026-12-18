@@ -124,14 +124,14 @@ def create_app(retriever=None,response_model=None,token_roles_config:dict[str,st
     @app.get("/health/live")
     def health():
         return {"status":"ok","service":"project-59","data_mode":"synthetic-only",
-                "external_model_connected":False,"oidc_connected":False}
+                "model_provider_configured":isinstance(app.state.response_model,LocalOpenAICompatibleProvider),"oidc_connected":False}
 
     @app.get("/health/ready")
     def readiness():
         configured=bool(current_tokens())
         return JSONResponse(status_code=200 if configured else 503,
             content={"ready":configured,"demo_bearer_auth_configured":configured,
-                     "external_model_connected":False,"durable_audit":db_path!=":memory:"})
+                     "model_provider_configured":isinstance(app.state.response_model,LocalOpenAICompatibleProvider),"durable_audit":db_path!=":memory:"})
 
     @app.post("/v1/assist")
     def assist(request:AssistRequest,actor:dict=Depends(require_roles("frontline_worker","supervisor","platform_admin"))):
