@@ -62,7 +62,7 @@ flowchart LR
 
 **Directory:** [`project_55_ambient_voice_to_voice_health/`](../project_55_ambient_voice_to_voice_health/README.md)  
 **Scope:** Streaming audio orchestration across ASR, bounded language service and TTS; interruption handling, buffering, quantization/inference profiles and degraded-network behavior.  
-**Initial status:** Design baseline registered; implementation pending.  
+**Implementation status:** Executable software baseline and project-level tests are present; see the implementation update at the end of this catalogue for the exact implemented boundary and remaining gates.  
 **Acceptance:** Measure first-audio latency, end-to-end p50/p95, real-time factor, packet loss, interruption recovery, memory/CPU/GPU and network profiles; test safe fallback.  
 **Claim boundary:** Do not claim speculative decoding or quantization gains without a measured comparison on named hardware and model versions.
 
@@ -70,7 +70,7 @@ flowchart LR
 
 **Directory:** [`project_56_health_ml_data_pipeline/`](../project_56_health_ml_data_pipeline/README.md)  
 **Scope:** Ingestion and curation contracts for synthetic clinical text and consented speech; quality checks, augmentation lineage, phonetic/transcription metadata and dataset versioning.  
-**Initial status:** Design baseline registered; implementation pending.  
+**Implementation status:** Executable software baseline and project-level tests are present; see the implementation update at the end of this catalogue for the exact implemented boundary and remaining gates.  
 **Acceptance:** Schema validation; duplicate and corruption detection; PII screening; provenance; augmentation lineage; split integrity; reproducible manifests and deletion workflow.  
 **Claim boundary:** Describe dataset scale and modalities only from actual manifests. Do not imply access to national or employer health datasets.
 
@@ -78,7 +78,7 @@ flowchart LR
 
 **Directory:** [`project_57_clinical_eval_harness/`](../project_57_clinical_eval_harness/README.md)  
 **Scope:** A common evaluation contract for grounded LLM responses, ASR, TTS and terminology; safety, abstention, subgroup, regression and reviewer adjudication reporting.  
-**Initial status:** Design baseline registered; implementation pending.  
+**Implementation status:** Executable software baseline and project-level tests are present; see the implementation update at the end of this catalogue for the exact implemented boundary and remaining gates.  
 **Acceptance:** Versioned datasets; deterministic replay; task-specific metrics; false-safe/unsafe analysis; language slices; confidence intervals where sample sizes permit; release gate and report provenance.  
 **Claim boundary:** Do not call synthetic task accuracy clinical accuracy. Clinical validation requires approved protocols, qualified reviewers and representative data.
 
@@ -86,7 +86,7 @@ flowchart LR
 
 **Directory:** [`project_58_model_deploy_ops/`](../project_58_model_deploy_ops/README.md)  
 **Scope:** Model packaging, inference API, GPU/CPU profiles, serving adapters for vLLM/TGI/Triton/ONNX Runtime, container orchestration, observability and rollback.  
-**Initial status:** Design baseline registered; implementation pending.  
+**Implementation status:** Executable software baseline and project-level tests are present; see the implementation update at the end of this catalogue for the exact implemented boundary and remaining gates.  
 **Acceptance:** Reproducible image; model checksum; readiness/liveness; load and concurrency tests; p50/p95 throughput/latency; resource telemetry; autoscaling/rollback runbook; SBOM.  
 **Claim boundary:** Name only the serving backends actually executed. Kubernetes manifests alone do not prove a scaled deployment.
 
@@ -94,7 +94,7 @@ flowchart LR
 
 **Directory:** [`project_59_hep_assist_api_orchestration/`](../project_59_hep_assist_api_orchestration/README.md)  
 **Scope:** API scaffolding and orchestration boundary connecting identity, workflow context, retrieval/model services, safety policy, audit metadata and mobile/web clients.  
-**Initial status:** Design baseline registered; implementation pending.  
+**Implementation status:** Executable software baseline and project-level tests are present; see the implementation update at the end of this catalogue for the exact implemented boundary and remaining gates.  
 **Acceptance:** OpenAPI contract; RBAC and negative tests; timeout/retry budgets; correlation IDs; payload minimization; idempotency; client contract tests; safe abstention.  
 **Claim boundary:** Use “HEP Assist-style reference integration” rather than claiming HEP Assist development or LMH system access.
 
@@ -102,7 +102,7 @@ flowchart LR
 
 **Directory:** [`project_60_medical_terminology_normalizer/`](../project_60_medical_terminology_normalizer/README.md)  
 **Scope:** Versioned local lexicons, orthographic variants, regional idioms, synonym candidates, ambiguity handling and human-reviewed mappings to approved terminology codes.  
-**Initial status:** Design baseline registered; implementation pending.  
+**Implementation status:** Executable software baseline and project-level tests are present; see the implementation update at the end of this catalogue for the exact implemented boundary and remaining gates.  
 **Acceptance:** Unicode normalization tests; exact/fuzzy/ambiguous/unmapped outcomes; reviewer provenance; terminology versioning; regression corpus; no silent mapping of uncertain terms.  
 **Claim boundary:** Native-speaker contribution supports candidate review, not clinical terminology authority. Do not claim a validated national terminology set.
 
@@ -110,7 +110,7 @@ flowchart LR
 
 **Directory:** [`project_61_sovereign_ai_eaii_moh/`](../project_61_sovereign_ai_eaii_moh/README.md)  
 **Scope:** On-prem/hybrid reference topology, infrastructure sizing, model/data residency controls, secure operations, standards mapping, capacity building and handover documentation.  
-**Initial status:** Design baseline registered; implementation pending.  
+**Implementation status:** Executable software baseline and project-level tests are present; see the implementation update at the end of this catalogue for the exact implemented boundary and remaining gates.  
 **Acceptance:** Threat model; data-flow/residency map; capacity assumptions; offline installation rehearsal; backup/restore; supply-chain evidence; operator runbooks; training materials.  
 **Claim boundary:** State collaboration only with documented authorization, named counterpart, approved scope and verifiable delivery records.
 
@@ -118,7 +118,7 @@ flowchart LR
 
 **Directory:** [`project_62_safety_guardrails_clinical_qa/`](../project_62_safety_guardrails_clinical_qa/README.md)  
 **Scope:** Policy enforcement and test cases for clinical-protocol boundaries, unsafe requests, prompt injection, unsupported claims, escalation, content versioning and QA/UAT.  
-**Initial status:** Design baseline registered; implementation pending.  
+**Implementation status:** Executable software baseline and project-level tests are present; see the implementation update at the end of this catalogue for the exact implemented boundary and remaining gates.  
 **Acceptance:** Hazard-to-control traceability; adversarial and regression suite; fail-closed behavior; escalation coverage; reviewer sign-off; release checklist; incident and rollback path.  
 **Claim boundary:** Do not describe as clinically validated guardrails without protocol-owner approval and independent clinical evaluation.
 
@@ -126,7 +126,7 @@ flowchart LR
 
 **Directory:** [`project_63_low_resource_speech_benchmarks/`](../project_63_low_resource_speech_benchmarks/README.md)  
 **Scope:** Open evaluation scripts and benchmark methodology for Amharic, Afaan Oromoo and Tigrinya speech tasks, with dialect, domain, noise and code-switch metadata.  
-**Initial status:** Design baseline registered; implementation pending.  
+**Implementation status:** Executable software baseline and project-level tests are present; see the implementation update at the end of this catalogue for the exact implemented boundary and remaining gates.  
 **Acceptance:** Reproducible splits; benchmark card; WER/CER by language and slice; annotation protocol; inter-annotator agreement; licensing and privacy review; reproducible baseline.  
 **Claim boundary:** Claim open-source contribution/publication only after public release, attribution, reproducibility and accepted publication or documented community adoption.
 
@@ -134,7 +134,7 @@ flowchart LR
 
 **Directory:** [`project_64_echis_integration/`](../project_64_echis_integration/README.md)  
 **Scope:** Versioned adapter boundary, payload mapping, validation, authentication placeholders, retry/idempotency and reconciliation for frontline digital-health workflows.  
-**Initial status:** Design baseline registered; implementation pending.  
+**Implementation status:** Executable software baseline and project-level tests are present; see the implementation update at the end of this catalogue for the exact implemented boundary and remaining gates.  
 **Acceptance:** Versioned schemas; positive/negative fixtures; mapping register; identity and consent boundary; idempotent replay; error quarantine; authorized sandbox evidence.  
 **Claim boundary:** Use “eCHIS-compatible prototype” until official specifications, access, security review and government acceptance are evidenced.
 
