@@ -3,10 +3,10 @@ import wave
 import pytest
 from project_53_ethiopian_asr_finetune.train_ctc import validate_ctc_manifests
 
-def wav(path):
+def wav(path,value=0):
+    frame=int(value).to_bytes(2,"little",signed=True)
     with wave.open(str(path),"wb") as f:
-        f.setnchannels(1);f.setsampwidth(2);f.setframerate(16000);f.writeframes(b"\x00\x00"*160)
-
+        f.setnchannels(1);f.setsampwidth(2);f.setframerate(16000);f.writeframes(frame*160)
 def record(audio_path,speaker,text="ሰላም",language="am"):
     return {"audio_path":str(audio_path),"text":text,"language":language,"speaker_id":speaker,
       "consent_status":"approved","source_permission":"permitted"}
