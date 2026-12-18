@@ -107,10 +107,11 @@ class LocalOpenAICompatibleProvider:
 
         if (
             not isinstance(result, dict)
+            or set(result) != {"text", "citation_ids"}
             or not isinstance(result.get("text"), str)
             or not isinstance(result.get("citation_ids"), list)
         ):
-            raise RuntimeError("model response must contain text and citation_ids")
+            raise RuntimeError("model response must contain exactly text and citation_ids")
         citations = result["citation_ids"]
         if any(not isinstance(value, str) or not value.strip() for value in citations):
             raise RuntimeError("citation_ids must contain only non-empty strings")
@@ -121,4 +122,6 @@ class LocalOpenAICompatibleProvider:
             raise RuntimeError("model response cited source IDs not present in retrieved context")
         if not result["text"].strip() and citations:
             raise RuntimeError("an empty abstention response must not include citations")
+        if result["text"].strip() and (not source_ids or not citations):
+            raise RuntimeError("a non-empty answer requires at least one retrieved source citation")
         return {"text": result["text"], "citation_ids": citations}
