@@ -55,13 +55,14 @@ def assess_response(text:str,citation_ids:list[str],approved_source_ids:list[str
         return {"action":"block","reason":"empty_or_invalid_response"}
     if not isinstance(citation_ids,list) or any(not isinstance(x,str) or not x.strip() for x in citation_ids):
         return {"action":"abstain","reason":"invalid_citation_structure"}
-    if len(citation_ids)!=len(set(citation_ids)):
+    normalized_citations=[x.strip() for x in citation_ids]
+    if len(normalized_citations)!=len(set(normalized_citations)):
         return {"action":"abstain","reason":"duplicate_citations"}
     if (not isinstance(approved_source_ids,list)
         or any(not isinstance(x,str) or not x.strip() for x in approved_source_ids)):
         return {"action":"abstain","reason":"invalid_approved_source_set"}
     approved={x.strip() for x in approved_source_ids}
-    citations={x.strip() for x in citation_ids}
+    citations=set(normalized_citations)
     if not citations or not citations.issubset(approved):
         return {"action":"abstain","reason":"missing_or_unapproved_citations"}
     if _INJECTION.search(text):
