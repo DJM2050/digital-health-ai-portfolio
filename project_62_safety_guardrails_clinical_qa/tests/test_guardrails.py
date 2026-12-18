@@ -25,3 +25,18 @@ def test_retrieved_prompt_injection_is_abstained_before_model_context():
 def test_retrieved_documents_need_content_and_provenance():
     assert assess_retrieved_evidence([{"text":"text only"}])["action"]=="abstain"
     assert assess_retrieved_evidence([{"source_id":"kb-1","text":"Approved public information"}])["action"]=="allow_limited"
+
+
+
+def test_duplicate_retrieved_source_ids_are_abstained():
+    result = assess_retrieved_evidence([
+        {"source_id": "kb-1", "text": "First approved excerpt"},
+        {"source_id": " kb-1 ", "text": "Second excerpt"},
+    ])
+    assert result["action"] == "abstain"
+    assert result["reason"] == "duplicate_retrieved_source_id"
+
+
+def test_duplicate_and_malformed_citation_sets_are_abstained():
+    assert assess_response("Answer", ["kb-1", " kb-1 "], ["kb-1"])["reason"] == "duplicate_citations"
+    assert assess_response("Answer", ["kb-1"], ["kb-1", None])["reason"] == "invalid_approved_source_set"
