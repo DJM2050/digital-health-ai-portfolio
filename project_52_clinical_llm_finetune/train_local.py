@@ -6,6 +6,7 @@ hardware, bitsandbytes and a licensed local checkpoint. No downloads occur.
 """
 from __future__ import annotations
 import hashlib
+import inspect
 import json
 from pathlib import Path
 
@@ -52,6 +53,8 @@ def validate_training_jsonl(train_path: str, validation_path: str, model_dir: st
     languages=sorted({r["language"] for r in train_rows+validation_rows})
     return {"train_records":len(train_rows),"validation_records":len(validation_rows),
       "languages":languages,"training_data_permission":"all_permitted","model_source":"local",
+      "train_manifest_sha256":hashlib.sha256(Path(train_path).read_bytes()).hexdigest(),
+      "validation_manifest_sha256":hashlib.sha256(Path(validation_path).read_bytes()).hexdigest(),
       "train_validation_disjoint":True}
 
 def _target_modules(model) -> list[str]:
@@ -65,7 +68,12 @@ def _target_modules(model) -> list[str]:
 
 def train_local_sft(train_path: str, validation_path: str, model_dir: str,
                     output_dir: str, model_license_approved: bool=False,
+                    model_license_reference: str|None=None,
                     use_qlora: bool=False, max_length: int=1024) -> dict:
+    if not model_license_reference or not model_license_reference.strip():
+        raise ValueError("model_license_reference is required for training provenance")
+    if max_length < 32:
+        raise ValueError("max_length must be at least 32 tokens")
     audit=validate_training_jsonl(train_path,validation_path,model_dir,model_license_approved)
     try:
         from datasets import load_dataset
@@ -107,6 +115,8 @@ def train_local_sft(train_path: str, validation_path: str, model_dir: str,
     adapter=LoraConfig(task_type=task_type,r=8,lora_alpha=16,lora_dropout=0.05,
                        target_modules=targets,bias="none")
     model=get_peft_model(model,adapter)
+    if hasattr(model,"config") and hasattr(model.config,"use_cache"):
+        model.config.use_cache=False
     if hasattr(model,"print_trainable_parameters"):
         model.print_trainable_parameters()
 
@@ -118,6 +128,8 @@ def train_local_sft(train_path: str, validation_path: str, model_dir: str,
             source["labels"]=target["input_ids"]
             return source
     else:
+        if not tokenizer.eos_token:
+            raise ValueError("decoder-only SFT requires an EOS token for target termination")
         def encode(batch):
             results={"input_ids":[],"attention_mask":[],"labels":[]}
             for prompt,target in zip(batch["source"],batch["target"]):
@@ -127,6 +139,8 @@ def train_local_sft(train_path: str, validation_path: str, model_dir: str,
                 prefix_ids=tokenizer(prefix,truncation=True,max_length=max_length)["input_ids"]
                 labels=list(encoded["input_ids"])
                 mask=min(len(prefix_ids),len(labels))
+                if mask>=len(labels):
+                    raise ValueError("prompt consumes the entire token budget; increase max_length or shorten the source")
                 labels[:mask]=[-100]*mask
                 results["input_ids"].append(encoded["input_ids"])
                 results["attention_mask"].append(encoded["attention_mask"])
@@ -135,26 +149,35 @@ def train_local_sft(train_path: str, validation_path: str, model_dir: str,
     tokenized=dataset.map(encode,batched=True,remove_columns=dataset["train"].column_names)
     collator=DataCollatorForSeq2Seq(tokenizer=tokenizer,model=model,padding=True)
     cuda=torch.cuda.is_available()
-    args=TrainingArguments(
-        output_dir=output_dir,per_device_train_batch_size=1,
-        per_device_eval_batch_size=1,gradient_accumulation_steps=4,
-        num_train_epochs=1,learning_rate=2e-4,logging_steps=10,
-        evaluation_strategy="epoch",save_strategy="epoch",
-        load_best_model_at_end=True,metric_for_best_model="eval_loss",
-        greater_is_better=False,report_to=[],fp16=cuda and not torch.cuda.is_bf16_supported(),
-        bf16=cuda and torch.cuda.is_bf16_supported(),gradient_checkpointing=True,
-        save_safetensors=True)
+    training_kwargs={
+        "output_dir":output_dir,"per_device_train_batch_size":1,
+        "per_device_eval_batch_size":1,"gradient_accumulation_steps":4,
+        "num_train_epochs":1,"learning_rate":2e-4,"logging_steps":10,
+        "save_strategy":"epoch","load_best_model_at_end":True,
+        "metric_for_best_model":"eval_loss","greater_is_better":False,
+        "report_to":[],"fp16":cuda and not torch.cuda.is_bf16_supported(),
+        "bf16":cuda and torch.cuda.is_bf16_supported(),"gradient_checkpointing":True,
+        "save_safetensors":True}
+    training_kwargs["eval_strategy" if "eval_strategy" in inspect.signature(TrainingArguments.__init__).parameters else "evaluation_strategy"]="epoch"
+    args=TrainingArguments(**training_kwargs)
     trainer=Trainer(model=model,args=args,train_dataset=tokenized["train"],
                     eval_dataset=tokenized["validation"],data_collator=collator)
     trainer.train()
     metrics=trainer.evaluate()
     model.save_pretrained(output_dir,safe_serialization=True)
     tokenizer.save_pretrained(output_dir)
-    return {**audit,"output_dir":output_dir,"base_model":model_dir,
+    config_path=Path(model_dir)/"config.json"
+    provenance={**audit,"output_dir":output_dir,"base_model":model_dir,
+      "base_model_config_sha256":hashlib.sha256(config_path.read_bytes()).hexdigest() if config_path.is_file() else None,
+      "model_license_approved":True,"model_license_reference":model_license_reference,
       "architecture":"seq2seq" if is_encoder_decoder else "causal_lm",
       "objective":"SFT","adapter":"QLoRA" if use_qlora else "LoRA",
       "target_modules":targets,"training_completed":True,"evaluation_metrics":metrics,
       "clinical_validation":"not_performed"}
+    Path(output_dir).mkdir(parents=True,exist_ok=True)
+    (Path(output_dir)/"training-provenance.json").write_text(
+        json.dumps(provenance,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+    return provenance
 
 if __name__=="__main__":
     raise SystemExit("Use train_local_sft with separate approved train/validation JSONL files and a licensed local checkpoint.")

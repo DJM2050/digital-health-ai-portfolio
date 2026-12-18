@@ -8,7 +8,8 @@
 - SFT/DPO plan validation; DPO plans require permissioned preference pairs.
 - Training JSONL validation with explicit permission checks and separate train/validation files; identical source/target/language rows across splits are rejected.
 - Architecture-aware local training for decoder-only causal LMs (Llama/Mistral/Qwen/Gemma families) and encoder-decoder models.
-- LoRA target-module detection from the local model architecture.
+- LoRA target-module detection from the local model architecture, causal prompt-loss masking and target-token checks.
+- Version-tolerant Transformers evaluation-strategy configuration and training-provenance JSON with dataset/config digests and licence reference.
 - Optional 4-bit QLoRA path that requires CUDA and compatible bitsandbytes; no download behavior.
 - Project27's older seq2seq launcher remains reusable for seq2seq workflows; Project52's new trainer avoids forcing decoder-only models through AutoModelForSeq2SeqLM.
 - Project tests and synthetic experiment report.
@@ -30,6 +31,7 @@ train_local_sft(
     model_dir="./local-base-model",
     output_dir="./adapter-output",
     model_license_approved=True,
+    model_license_reference="model card URL or local licence approval record",
     use_qlora=False,
 )
 ```
