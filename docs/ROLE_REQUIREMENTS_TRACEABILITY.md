@@ -145,3 +145,23 @@ All 24–34 demonstrations use synthetic/local-only evidence. Automated tests es
 
 
 **Automated validation:** Full repository tests, Projects 24–34 API checks and evidence benchmarks passed in [CI run 50054115863](https://github.com/DJM2050/digital-health-ai-portfolio/actions/runs/50054115863). Project 31's separate advisory Bandit/pip-audit workflow completed and uploaded reports in [security run 50054115772](https://github.com/DJM2050/digital-health-ai-portfolio/actions/runs/50054115772). These results validate the automated code paths only; they do not establish clinical, legal, institutional, production or field acceptance.
+
+
+## Projects 52–64 — Applied Health AI/ML Engineering Extension
+
+| Vacancy capability | Portfolio evidence added | Current evidence status and remaining gate |
+|---|---|---|
+| Clinical LLM selection/adaptation, LoRA/QLoRA and preference evaluation | [Project 52](../project_52_clinical_llm_finetune/README.md) | Design baseline only. No fine-tuning, DPO/RLHF or clinical reasoning validation claimed. Requires reproducible training, leakage-safe data, model card and qualified review. |
+| Ethiopian-language ASR and TTS | [Projects 53–54](../project_53_ethiopian_asr_finetune/README.md) · [Project 54](../project_54_ethiopian_tts_finetune/README.md) | Design baselines only. No model training or representative corpus claimed. Requires consent/licensing, speaker-disjoint splits, WER/CER or intelligibility review. |
+| Streaming voice-to-voice and constrained inference | [Project 55](../project_55_ambient_voice_to_voice_health/README.md) | Design baseline only. No latency optimization, quantization or speculative decoding result claimed. Requires measured hardware/network benchmarks. |
+| Multimodal data curation and phonetic/audio preprocessing | [Project 56](../project_56_health_ml_data_pipeline/README.md) | Design baseline only; synthetic fixtures planned. Requires data provenance, consent/licensing, PII controls and reproducible manifests. |
+| Clinical AI evaluation and regression | [Project 57](../project_57_clinical_eval_harness/README.md) | Design baseline; intended to extend Projects 26, 29, 35 and 44. Synthetic metrics are not clinical validation. |
+| Model serving, deployment and operations | [Project 58](../project_58_model_deploy_ops/README.md) | Design baseline only. No vLLM/TGI/Triton production serving or GPU-scale deployment claimed. Requires measured load, observability and rollback evidence. |
+| HEP Assist-style API orchestration | [Project 59](../project_59_hep_assist_api_orchestration/README.md) | Reference design only; not a Last Mile Health product or integration. Requires contract, RBAC, security and client integration tests. |
+| Local terminology normalization | [Project 60](../project_60_medical_terminology_normalizer/README.md) | Design baseline only. No approved national terminology corpus claimed; ambiguous mappings require human review. |
+| Sovereign AI / government readiness | [Project 61](../project_61_sovereign_ai_eaii_moh/README.md) | Blueprint only. No MoH/EAII collaboration, access, endorsement or deployment claimed. Requires authorized engagement and local deployment rehearsal. |
+| Clinical safety guardrails and QA | [Project 62](../project_62_safety_guardrails_clinical_qa/README.md) | Design baseline only. Clinical protocols and release approval require accountable clinical owners. |
+| Low-resource speech benchmark and research | [Project 63](../project_63_low_resource_speech_benchmarks/README.md) | Design baseline only. No public benchmark corpus, paper or open-source community contribution claimed. Requires licensing, annotation and reproducibility. |
+| eCHIS integration | [Project 64](../project_64_echis_integration/README.md) | Simulated contract design only, reusing Projects 17, 18 and 37. No live endpoint or government sandbox claimed. |
+
+These additions extend portfolio demonstration scope only. They do not change professional experience evidence or establish that the user has completed the proposed model training, deployment, clinical validation, research publication or government collaboration. Native-speaker feedback must not be represented as independent linguistic certification or clinical approval.

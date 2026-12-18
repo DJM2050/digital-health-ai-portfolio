@@ -88,6 +88,29 @@ A new 34-project programme extends the portfolio with frontline product discover
 
 The 34 projects are organized into four delivery waves: (A) frontline product and workflow foundation, (B) content/clinical safety/interoperability, (C) data/analytics/AI assurance, and (D) security/deployment/quality/adoption.
 
+
+
+## Applied Health AI/ML Engineering: Projects 52–64
+
+A 13-project extension covering clinical LLM adaptation, Ethiopian ASR/TTS, streaming voice interaction, multimodal data pipelines, clinical evaluation, model operations, API orchestration, terminology normalization, sovereign AI readiness, safety QA, speech benchmarks and eCHIS integration.
+
+- **[Projects 52–64 master catalogue](docs/PROJECTS_52_64_AI_ENGINEERING_CATALOG.md)** — architecture, delivery waves, acceptance evidence and evidence boundaries.
+- **[Project 52 — Clinical LLM Adaptation & Preference-Evaluation Lab](project_52_clinical_llm_finetune/README.md)** — design baseline and implementation acceptance criteria.
+- **[Project 53 — Ethiopian Low-Resource ASR Adaptation Lab](project_53_ethiopian_asr_finetune/README.md)** — design baseline and implementation acceptance criteria.
+- **[Project 54 — Ethiopian Multilingual TTS Adaptation Lab](project_54_ethiopian_tts_finetune/README.md)** — design baseline and implementation acceptance criteria.
+- **[Project 55 — Low-Latency Voice-to-Voice Health Interaction Lab](project_55_ambient_voice_to_voice_health/README.md)** — design baseline and implementation acceptance criteria.
+- **[Project 56 — Health AI Multimodal Data Engineering Pipeline](project_56_health_ml_data_pipeline/README.md)** — design baseline and implementation acceptance criteria.
+- **[Project 57 — Clinical AI Evaluation & Regression Harness](project_57_clinical_eval_harness/README.md)** — design baseline and implementation acceptance criteria.
+- **[Project 58 — AI Model Serving, MLOps & Deployment Operations Lab](project_58_model_deploy_ops/README.md)** — design baseline and implementation acceptance criteria.
+- **[Project 59 — HEP Assist-Style API & Application Orchestration Reference](project_59_hep_assist_api_orchestration/README.md)** — design baseline and implementation acceptance criteria.
+- **[Project 60 — Amharic & Afaan Oromoo Health Terminology Normalization Workbench](project_60_medical_terminology_normalizer/README.md)** — design baseline and implementation acceptance criteria.
+- **[Project 61 — Sovereign AI Deployment & Government Readiness Blueprint](project_61_sovereign_ai_eaii_moh/README.md)** — design baseline and implementation acceptance criteria.
+- **[Project 62 — Clinical QA, Safety Guardrails & Human Oversight Test Lab](project_62_safety_guardrails_clinical_qa/README.md)** — design baseline and implementation acceptance criteria.
+- **[Project 63 — Low-Resource Ethiopian Speech Benchmark & Research Toolkit](project_63_low_resource_speech_benchmarks/README.md)** — design baseline and implementation acceptance criteria.
+- **[Project 64 — eCHIS Interoperability Adapter & Contract Test Lab](project_64_echis_integration/README.md)** — design baseline and implementation acceptance criteria.
+
+**Status:** all 13 projects are registered as design baselines; implementation and validation are pending. The catalogue deliberately does not claim model fine-tuning, speech-model training, clinical validation, GPU-scale deployment, published benchmarks or government collaboration. Existing Projects 01–51 remain intact.
+
 ## Portfolio at a glance
 
 | Project / asset | What it demonstrates | Status and inspection |
