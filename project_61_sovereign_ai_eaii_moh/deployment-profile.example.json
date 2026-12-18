@@ -1,0 +1,21 @@
+{
+  "profile_id": "synthetic-sovereign-reference-001",
+  "environment": "local-lab",
+  "data_residency_documented": false,
+  "external_egress_restricted": false,
+  "encryption_at_rest": false,
+  "encryption_in_transit": false,
+  "managed_secrets": false,
+  "signed_images": false,
+  "vulnerability_scan": false,
+  "rbac_verified": false,
+  "backup_restore_tested": false,
+  "offline_install_tested": false,
+  "monitoring_configured": false,
+  "operator_runbook": false,
+  "data_controller_approval": false,
+  "security_authority_approval": false,
+  "clinical_owner_approval": false,
+  "government_collaboration": "not_claimed",
+  "deployment_performed": false
+}

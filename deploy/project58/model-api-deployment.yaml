@@ -1,0 +1,77 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: health-ai-model-api-reference
+  namespace: health-ai-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: health-ai-model-api-reference
+  template:
+    metadata:
+      labels:
+        app: health-ai-model-api-reference
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: api
+          image: ghcr.io/djm2050/health-ai-model-api-reference:latest
+          ports:
+            - name: http
+              containerPort: 8058
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 1
+              memory: 512Mi
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: http
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: http
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+              readOnly: false
+      volumes:
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: health-ai-model-api-reference
+  namespace: health-ai-lab
+spec:
+  selector:
+    app: health-ai-model-api-reference
+  ports:
+    - name: http
+      port: 8058
+      targetPort: http
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: health-ai-model-api-default-deny-egress
+  namespace: health-ai-lab
+spec:
+  podSelector:
+    matchLabels:
+      app: health-ai-model-api-reference
+  policyTypes:
+    - Egress
+  egress: []

@@ -1,0 +1,3 @@
+# Optional: pin and test a model-specific environment before use.
+# Project 52 reuses the local-only PEFT trainer in Project 27.
+-r ../project_27_low_resource_adaptation/requirements-peft.txt

@@ -1,0 +1,4 @@
+# Optional local-only CTC inference dependencies; select compatible versions for the model.
+transformers>=4.40
+torch>=2.2
+soundfile>=0.12
