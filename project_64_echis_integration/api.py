@@ -1,0 +1,20 @@
+from fastapi import FastAPI
+from pydantic import BaseModel,ConfigDict
+from .contract import CONTRACT_VERSION,InMemoryEventStore,validate_event
+class Strict(BaseModel):model_config=ConfigDict(extra="forbid")
+class Event(Strict):
+    event_id:str;contract_version:str;event_type:str;occurred_at:str
+    source_system:str;idempotency_key:str;data:dict
+def create_app(store=None):
+    app=FastAPI(title="Project 64 — eCHIS Integration Adapter",version="0.1.0")
+    app.state.store=store or InMemoryEventStore()
+    @app.get("/health/live")
+    def health():return {"status":"ok","data_mode":"synthetic-only","official_echis_contract":False}
+    @app.get("/v1/contract")
+    def contract():return {"contract_version":CONTRACT_VERSION,"event_types":["household_visit","referral","service_contact","stock_movement"]}
+    @app.post("/v1/validate")
+    def validate(body:Event):return {"valid":not validate_event(body.model_dump()),"errors":validate_event(body.model_dump())}
+    @app.post("/v1/events")
+    def ingest(body:Event):return app.state.store.ingest(body.model_dump())
+    return app
+app=create_app()
