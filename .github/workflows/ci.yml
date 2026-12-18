@@ -21,7 +21,7 @@ jobs:
           cache: "pip"
       - run: pip install -r requirements.txt
       - name: Run repository and Project 43 tests
-        run: python -m pytest -q tests project_01_hew_product_discovery/tests project_02_hew_task_workflow/tests project_03_mnh_continuity/tests project_04_child_health/tests project_05_immunization_ops/tests project_06_referral_coordination/tests project_07_supervisor_console/tests project_08_offline_knowledge/tests project_09_device_trust/tests project_10_content_governance/tests project_11_speech_accessibility/tests project_12_clinical_content_registry/tests project_13_clinical_safety/tests project_14_fhir_profiles/tests project_15_hl7_fhir_mapping/tests project_16_dhis2_exchange/tests project_17_echis_contracts/tests project_18_mediation/tests project_19_terminology/tests project_20_data_quality/tests project_21_lakehouse/tests project_22_forecasting/tests project_23_indicator_analytics/tests project_24_geographic_coverage/tests project_25_governed_model_gateway/tests project_26_rag_evaluation/tests project_27_low_resource_adaptation/tests project_28_multilingual_speech_pipeline/tests project_29_ai_redteam/tests project_30_privacy_threat_model/tests project_31_devsecops_supply_chain/tests project_32_sovereign_deployment_dr/tests project_33_qa_field_simulation/tests project_34_training_tot/tests project-37-interoperability/tests project_38_public_health_analytics/tests project_39_ai_governance/tests project_40_dashboard/tests project_41_platform/tests project_42_sync_service/tests project_43_operational_mlops/tests project_44_multilingual_assistant/tests project_45_observability/tests project_46_control_plane/tests project_47_incident_intelligence/tests project_48_integrated_incident_pipeline/tests project_49_programme_performance/tests project_50_executive_intelligence/tests project_51_end_to_end_workflow/tests
+        run: python -m pytest -q tests project_01_hew_product_discovery/tests project_02_hew_task_workflow/tests project_03_mnh_continuity/tests project_04_child_health/tests project_05_immunization_ops/tests project_06_referral_coordination/tests project_07_supervisor_console/tests project_08_offline_knowledge/tests project_09_device_trust/tests project_10_content_governance/tests project_11_speech_accessibility/tests project_12_clinical_content_registry/tests project_13_clinical_safety/tests project_14_fhir_profiles/tests project_15_hl7_fhir_mapping/tests project_16_dhis2_exchange/tests project_17_echis_contracts/tests project_18_mediation/tests project_19_terminology/tests project_20_data_quality/tests project_21_lakehouse/tests project_22_forecasting/tests project_23_indicator_analytics/tests project_24_geographic_coverage/tests project_25_governed_model_gateway/tests project_26_rag_evaluation/tests project_27_low_resource_adaptation/tests project_28_multilingual_speech_pipeline/tests project_29_ai_redteam/tests project_30_privacy_threat_model/tests project_31_devsecops_supply_chain/tests project_32_sovereign_deployment_dr/tests project_33_qa_field_simulation/tests project_34_training_tot/tests project-37-interoperability/tests project_38_public_health_analytics/tests project_39_ai_governance/tests project_40_dashboard/tests project_41_platform/tests project_42_sync_service/tests project_43_operational_mlops/tests project_44_multilingual_assistant/tests project_45_observability/tests project_46_control_plane/tests project_47_incident_intelligence/tests project_48_integrated_incident_pipeline/tests project_49_programme_performance/tests project_50_executive_intelligence/tests project_51_end_to_end_workflow/tests project_52_clinical_llm_finetune/tests project_53_ethiopian_asr_finetune/tests project_54_ethiopian_tts_finetune/tests project_55_ambient_voice_to_voice_health/tests project_56_health_ml_data_pipeline/tests project_57_clinical_eval_harness/tests project_58_model_deploy_ops/tests project_59_hep_assist_api_orchestration/tests project_60_medical_terminology_normalizer/tests project_61_sovereign_ai_eaii_moh/tests project_62_safety_guardrails_clinical_qa/tests project_63_low_resource_speech_benchmarks/tests project_64_echis_integration/tests
       - name: Generate Project 08 signed offline content bundle
         run: python -m project_08_offline_knowledge.run
       - name: Validate Project 09 device trust API
@@ -144,6 +144,34 @@ jobs:
         run: python -m project_50_executive_intelligence.run --root . --output-dir project_50_executive_intelligence/output
       - name: Validate complete Project 51 cross-service workflow
         run: python -m pytest -q project_51_end_to_end_workflow/tests
+      - name: Generate Project 52 clinical LLM experiment plan
+        run: python -m project_52_clinical_llm_finetune.benchmark
+      - name: Generate Project 53 Ethiopian ASR text benchmark
+        run: python -m project_53_ethiopian_asr_finetune.benchmark
+      - name: Generate Project 54 Ethiopian TTS readiness report
+        run: python -m project_54_ethiopian_tts_finetune.benchmark
+      - name: Generate Project 55 voice orchestration report
+        run: python -m project_55_ambient_voice_to_voice_health.benchmark
+      - name: Generate Project 56 data provenance manifest
+        run: python -m project_56_health_ml_data_pipeline.benchmark
+      - name: Generate Project 57 cross-task evaluation report
+        run: python -m project_57_clinical_eval_harness.benchmark
+      - name: Generate Project 58 deployment readiness report
+        run: python -m project_58_model_deploy_ops.benchmark
+      - name: Validate Project 58 model serving API readiness
+        run: python -c "from fastapi.testclient import TestClient; from project_58_model_deploy_ops.api import create_app; c=TestClient(create_app()); assert c.get('/health/live').status_code == 200 and c.get('/health/ready').status_code == 503"
+      - name: Generate Project 59 API orchestration report
+        run: python -m project_59_hep_assist_api_orchestration.benchmark
+      - name: Generate Project 60 terminology normalization report
+        run: python -m project_60_medical_terminology_normalizer.benchmark
+      - name: Generate Project 61 sovereign readiness report
+        run: python -m project_61_sovereign_ai_eaii_moh.benchmark
+      - name: Generate Project 62 clinical QA guardrail report
+        run: python -m project_62_safety_guardrails_clinical_qa.benchmark
+      - name: Generate Project 63 low-resource speech benchmark report
+        run: python -m project_63_low_resource_speech_benchmarks.benchmark
+      - name: Generate Project 64 eCHIS adapter report
+        run: python -m project_64_echis_integration.benchmark
       - name: Upload AI evaluation, governance, dashboard, ML, multilingual and operations evidence
         uses: actions/upload-artifact@v4
         with:
@@ -176,6 +204,19 @@ jobs:
             project_27_low_resource_adaptation/output/adaptation-plan.json
             project_28_multilingual_speech_pipeline/output/speech-evaluation.json
             project_29_ai_redteam/output/redteam-regression.json
+            project_52_clinical_llm_finetune/output/adaptation-plan.json
+            project_53_ethiopian_asr_finetune/output/transcript-benchmark.json
+            project_54_ethiopian_tts_finetune/output/tts-readiness.json
+            project_55_ambient_voice_to_voice_health/output/voice-pipeline-report.json
+            project_56_health_ml_data_pipeline/output/dataset-manifest.json
+            project_57_clinical_eval_harness/output/evaluation-report.json
+            project_58_model_deploy_ops/output/deployment-readiness.json
+            project_59_hep_assist_api_orchestration/output/api-orchestration-report.json
+            project_60_medical_terminology_normalizer/output/normalizer-report.json
+            project_61_sovereign_ai_eaii_moh/output/sovereign-readiness.json
+            project_62_safety_guardrails_clinical_qa/output/guardrail-report.json
+            project_63_low_resource_speech_benchmarks/output/speech-benchmark.json
+            project_64_echis_integration/output/integration-report.json
             project_30_privacy_threat_model/output/privacy-threat-assessment.json
             project_31_devsecops_supply_chain/output/sbom.cdx.json
             project_31_devsecops_supply_chain/output/secret-scan.json
