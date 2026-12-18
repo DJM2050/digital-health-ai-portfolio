@@ -14,6 +14,8 @@ from pydantic import BaseModel,ConfigDict,Field
 
 from project_62_safety_guardrails_clinical_qa.guardrails import (
     assess_request,assess_response,assess_retrieved_evidence)
+from project_44_multilingual_assistant.core import retrieve as retrieve_project44
+from project_58_model_deploy_ops.providers import LocalOpenAICompatibleProvider
 
 class Strict(BaseModel):
     model_config=ConfigDict(extra="forbid")
@@ -23,13 +25,39 @@ class AssistRequest(Strict):
     question:str=Field(min_length=3,max_length=4000)
     language:str=Field(pattern="^(en|am|om|ti)$")
 
-class Retriever:
+class Project44Retriever:
+    """Reuse the portfolio's explicit-language offline source pack."""
     def retrieve(self,question:str,language:str)->list[dict]:
-        return []
+        if language not in {"en","am","om"}:
+            return []
+        try:
+            result=retrieve_project44(question,language)
+        except ValueError:
+            return []
+        if result.get("status")!="answered" or not result.get("source_id"):
+            return []
+        return [{"source_id":result["source_id"],"title":result.get("title","Reference"),
+          "text":result.get("answer",""),"score":result.get("score"),
+          "review_status":result.get("review_status"),"route":result.get("route"),
+          "source":result.get("source")}]
 
-class ResponseModel:
+class ExtractiveResponseModel:
+    """Safe offline default: return retrieved text verbatim, without LLM generation."""
+    mode="extractive_reference"
     def generate(self,question:str,documents:list[dict],language:str)->dict:
-        raise RuntimeError("model provider is not configured")
+        text="\\n\\n".join(
+            f"{document.get('title','Reference')}: {document['text']}"
+            for document in documents)
+        return {"text":text,"citation_ids":[document["source_id"] for document in documents]}
+
+def _build_response_model():
+    base_url=os.getenv("HEP_ASSIST_MODEL_BASE_URL")
+    model_name=os.getenv("HEP_ASSIST_MODEL_NAME")
+    if bool(base_url)!=bool(model_name):
+        raise ValueError("HEP_ASSIST_MODEL_BASE_URL and HEP_ASSIST_MODEL_NAME must be configured together")
+    if base_url and model_name:
+        return LocalOpenAICompatibleProvider(base_url,model_name,api_key=os.getenv("HEP_ASSIST_MODEL_API_KEY"))
+    return ExtractiveResponseModel()
 
 def _tokens_from_environment()->dict[str,str]:
     raw=os.getenv("HEP_ASSIST_TOKENS","")
@@ -44,8 +72,8 @@ def _tokens_from_environment()->dict[str,str]:
 def create_app(retriever=None,response_model=None,token_roles_config:dict[str,str]|None=None,
                audit_database_path:str|None=None):
     app=FastAPI(title="Project 59 — HEP Assist-Style API Orchestration",version="0.2.0")
-    app.state.retriever=retriever or Retriever()
-    app.state.response_model=response_model or ResponseModel()
+    app.state.retriever=retriever or Project44Retriever()
+    app.state.response_model=response_model or _build_response_model()
     app.state.token_roles_config=dict(token_roles_config) if token_roles_config is not None else None
     db_path=audit_database_path if audit_database_path is not None else os.getenv("HEP_ASSIST_AUDIT_DATABASE_PATH",":memory:")
     if db_path!=":memory:":Path(db_path).parent.mkdir(parents=True,exist_ok=True)
@@ -148,7 +176,7 @@ def create_app(retriever=None,response_model=None,token_roles_config:dict[str,st
                         response={"status":"abstained","reason":safety["reason"],"citations":[]}
                     else:
                         response={"status":"answered","text":text,"citations":citations,
-                                  "clinical_decision_support":False}
+                                  "clinical_decision_support":False,"generation_mode":getattr(app.state.response_model,"mode","model_assisted_unvalidated")}
         record_audit(request.request_id,actor["role"],response["status"],len(response.get("citations",[])))
         app.state.idempotency[request.request_id]={"fingerprint":fingerprint,"response":response}
         if len(app.state.idempotency)>2048:

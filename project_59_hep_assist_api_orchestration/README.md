@@ -8,6 +8,9 @@
 - Demo bearer-token authorization with `frontline_worker`, `supervisor` and `platform_admin` roles; audit endpoint restricted to `platform_admin` and `auditor`.
 - Fail-closed readiness when no token configuration is present.
 - Clinical-decision prompt escalation before model invocation.
+- Default retrieval reuses Project 44's explicit-language offline content pack for English, Amharic and Afaan Oromoo; it does not duplicate that corpus.
+- Default response is extractive and returns retrieved text verbatim. No LLM or external endpoint is required for the default end-to-end path.
+- Optional OpenAI-compatible model endpoint via Project 58's provider adapter (`HEP_ASSIST_MODEL_BASE_URL`, `HEP_ASSIST_MODEL_NAME`, optional `HEP_ASSIST_MODEL_API_KEY`); HTTPS required except localhost. Model-assisted results are explicitly labelled unvalidated.
 - Retrieval-first execution; abstains if documents are absent or do not contain both source IDs and text.
 - Project 62 retrieved-evidence inspection; documents containing detected instruction-injection phrases are not passed to the model.
 - Response citation validation against retrieved source IDs; unsafe/uncited response text is not returned.
@@ -32,12 +35,12 @@ Example non-clinical request:
 
 ```bash
 curl -X POST http://127.0.0.1:8059/v1/assist \
-  -H "Authorization: Bearer $HEP_ASSIST_TOKENS_WORKER" \
+  -H "Authorization: Bearer $demo-worker-token" \
   -H "Content-Type: application/json" \
   -d '{"request_id":"demo-request-001","question":"summarize public guidance","language":"en"}'
 ```
 
-For the demo, tokens are supplied as JSON in `HEP_ASSIST_TOKENS`; use a real secret manager in an authorized environment. Default retrieval and model providers do not connect to any external service. The sample request therefore abstains unless a provider is injected or configured by a controlled extension.
+For the demo, tokens are supplied as JSON in `HEP_ASSIST_TOKENS`; use a real secret manager in an authorized environment. The default path uses Project 44's local, synthetic content and returns extractive answers; it never connects externally. An optional local vLLM/TGI-compatible endpoint can be configured with the variables above. Tigrinya is accepted by the API contract but currently abstains because Project 44's approved-language fixture pack only contains English, Amharic and Afaan Oromoo.
 
 ## Not implemented / release gates
 

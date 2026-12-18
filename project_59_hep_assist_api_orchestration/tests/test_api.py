@@ -39,7 +39,9 @@ def test_clinical_request_escalates_without_model_execution():
     assert r.json()["status"]=="escalation_required"
 
 def test_no_sources_abstains_and_request_id_is_idempotent():
-    c=TestClient(create_app(token_roles_config=TOKENS))
+    class EmptyRetriever:
+        def retrieve(self,question,language):return []
+    c=TestClient(create_app(retriever=EmptyRetriever(),token_roles_config=TOKENS))
     body=payload()
     assert c.post("/v1/assist",json=body,headers=headers()).json()["status"]=="abstained"
     assert c.post("/v1/assist",json=body,headers=headers()).json()["status"]=="abstained"
@@ -70,3 +72,29 @@ def test_readiness_and_audit_are_authorized_and_metadata_only(tmp_path):
     stored=sqlite3.connect(db).execute("SELECT * FROM assist_audit").fetchall()
     assert len(stored)==1
     assert "summarize public guidance" not in str(stored)
+
+def test_default_provider_reuses_project44_amharic_content_without_external_llm():
+    c=TestClient(create_app(token_roles_config=TOKENS))
+    result=c.post("/v1/assist",json=payload(
+        question="ወደ ጤና ተቋም ለመሄድ ዝግጅት",language="am"),
+        headers=headers()).json()
+    assert result["status"]=="answered"
+    assert result["citations"]==["visit-preparation"]
+    assert result["generation_mode"]=="extractive_reference"
+    assert result["clinical_decision_support"] is False
+
+def test_default_provider_reuses_project44_afaan_oromoo_content():
+    c=TestClient(create_app(token_roles_config=TOKENS))
+    result=c.post("/v1/assist",json=payload(
+        question="Dhaqna fayyaa daawwachuuf qophaa'uu",language="om"),
+        headers=headers()).json()
+    assert result["status"]=="answered"
+    assert result["citations"]==["visit-preparation"]
+    assert result["generation_mode"]=="extractive_reference"
+
+def test_default_provider_abstains_when_language_content_not_supported():
+    c=TestClient(create_app(token_roles_config=TOKENS))
+    result=c.post("/v1/assist",json=payload(
+        question="Explain health guidance",language="ti"),
+        headers=headers()).json()
+    assert result["status"]=="abstained"
