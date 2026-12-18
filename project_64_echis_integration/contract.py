@@ -13,6 +13,7 @@ from pathlib import Path
 
 CONTRACT_VERSION="portfolio.mock.v1"
 EVENT_TYPES={"household_visit","referral","service_contact","stock_movement"}
+MAX_EVENT_BYTES=1024*1024
 REQUIRED={"event_id","contract_version","event_type","occurred_at","source_system","idempotency_key","data"}
 
 def validate_event(payload:dict)->list[str]:
@@ -24,7 +25,8 @@ def validate_event(payload:dict)->list[str]:
     if missing:errors.append(f"missing fields: {sorted(missing)}")
     if extra:errors.append(f"unsupported fields: {sorted(extra)}")
     if payload.get("contract_version")!=CONTRACT_VERSION:errors.append("unsupported portfolio mock contract version")
-    if payload.get("event_type") not in EVENT_TYPES:errors.append("unsupported event_type")
+    event_type=payload.get("event_type")
+    if not isinstance(event_type,str) or event_type not in EVENT_TYPES:errors.append("unsupported event_type")
     for key in ("event_id","source_system","idempotency_key"):
         value=payload.get(key)
         if not isinstance(value,str) or not value.strip():errors.append(f"{key} is required")
@@ -36,6 +38,12 @@ def validate_event(payload:dict)->list[str]:
     except (TypeError,ValueError,AttributeError):
         errors.append("occurred_at must be timezone-aware ISO-8601")
     if not isinstance(payload.get("data"),dict):errors.append("data must be an object")
+    try:
+        encoded=json.dumps(payload,sort_keys=True,separators=(",",":"),ensure_ascii=False)
+        if len(encoded.encode("utf-8"))>MAX_EVENT_BYTES:
+            errors.append(f"event exceeds {MAX_EVENT_BYTES} byte limit")
+    except (TypeError,ValueError):
+        errors.append("event must contain JSON-serializable values")
     return errors
 
 def payload_digest(payload:dict)->str:
@@ -45,12 +53,12 @@ def payload_digest(payload:dict)->str:
 class SQLiteEventStore:
     """Durable idempotency store with unique event and idempotency constraints."""
     def __init__(self,database_path:str=":memory:"):
-        self.database_path=database_path
-        if database_path!=":memory:":
-            Path(database_path).expanduser().resolve().parent.mkdir(parents=True,exist_ok=True)
-        self._db=sqlite3.connect(database_path,timeout=10,check_same_thread=False)
+        self.database_path=database_path if database_path==":memory:" else str(Path(database_path).expanduser())
+        if self.database_path!=":memory:":
+            Path(self.database_path).resolve().parent.mkdir(parents=True,exist_ok=True)
+        self._db=sqlite3.connect(self.database_path,timeout=10,check_same_thread=False)
         self._db.execute("PRAGMA foreign_keys=ON")
-        if database_path!=":memory:":
+        if self.database_path!=":memory:":
             self._db.execute("PRAGMA journal_mode=WAL")
             self._db.execute("PRAGMA synchronous=FULL")
         self._db.execute("""CREATE TABLE IF NOT EXISTS received_events(
