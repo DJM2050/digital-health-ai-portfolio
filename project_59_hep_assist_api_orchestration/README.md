@@ -1,27 +1,46 @@
 # Project 59 — HEP Assist-Style API & Application Orchestration Reference
 
-**Status: runnable FastAPI orchestration reference with injectable retrieval/model adapters, source gates, safety checks and request idempotency implemented.** Synthetic references only.
+**Status: runnable FastAPI orchestration reference with demo bearer-token roles, source gates, retrieved-document injection checks, citation validation, SQLite audit and bounded request idempotency implemented.** Synthetic references only; not a Last Mile Health product.
 
 ## Implemented
 
-- Strict request schema and language allowlist.
-- Clinical-decision prompt escalation before model execution.
-- Retrieval-first execution; abstains when no source IDs are returned.
-- Response citation validation against retrieved source IDs.
-- Metadata-only in-memory audit entries; raw prompts are not stored.
-- Request-ID replay handling and changed-payload conflict detection.
-- TestClient integration tests.
+- Strict request schema and English/Amharic/Afaan Oromoo/Tigrinya language allowlist.
+- Demo bearer-token authorization with `frontline_worker`, `supervisor` and `platform_admin` roles; audit endpoint restricted to `platform_admin` and `auditor`.
+- Fail-closed readiness when no token configuration is present.
+- Clinical-decision prompt escalation before model invocation.
+- Retrieval-first execution; abstains if documents are absent or do not contain both source IDs and text.
+- Project 62 retrieved-evidence inspection; documents containing detected instruction-injection phrases are not passed to the model.
+- Response citation validation against retrieved source IDs; unsafe/uncited response text is not returned.
+- SQLite metadata-only audit with hashed request IDs; raw prompts, generated text, source content and credentials are not persisted.
+- Request-ID replay and changed-question/language conflict detection; bounded in-process idempotency cache.
+- Response security/cache headers and correlation ID.
+- FastAPI integration tests, synthetic benchmark and report.
 
 ## Run
 
+From repository root:
+
 ```bash
+export HEP_ASSIST_TOKENS='{"demo-worker-token":"frontline_worker","demo-supervisor-token":"supervisor","demo-admin-token":"platform_admin","demo-auditor-token":"auditor"}'
+export HEP_ASSIST_AUDIT_DATABASE_PATH=./project59-audit.sqlite3
 python -m pytest -q project_59_hep_assist_api_orchestration/tests
 python -m project_59_hep_assist_api_orchestration.benchmark
 uvicorn project_59_hep_assist_api_orchestration.api:app --host 127.0.0.1 --port 8059
 ```
 
+Example non-clinical request:
+
+```bash
+curl -X POST http://127.0.0.1:8059/v1/assist \
+  -H "Authorization: Bearer $HEP_ASSIST_TOKENS_WORKER" \
+  -H "Content-Type: application/json" \
+  -d '{"request_id":"demo-request-001","question":"summarize public guidance","language":"en"}'
+```
+
+For the demo, tokens are supplied as JSON in `HEP_ASSIST_TOKENS`; use a real secret manager in an authorized environment. Default retrieval and model providers do not connect to any external service. The sample request therefore abstains unless a provider is injected or configured by a controlled extension.
+
 ## Not implemented / release gates
 
-No LMH/HEP Assist connection, production identity provider, RBAC, durable audit store, distributed idempotency, encrypted transport configuration, rate limits, bounded retries, model serving or mobile/web client integration. Default providers do not connect to external services. This is not a Last Mile Health product and does not provide clinical decision support.
+No OIDC/OAuth2/JWT verification, token expiry/refresh/rotation/revocation, identity federation, rate limiting, request budgets, durable distributed idempotency, TLS termination, WAF, production model serving, mobile/web client or LMH integration. The local static bearer map is a demo access-control boundary only. SQLite audit must be backed up, access-controlled and externally protected before an operational claim. The cache is process-local and does not coordinate multiple replicas.
 
-**Production gate:** approved use case, official API contracts, identity and role model, security/privacy review, durable storage, independent clinical evaluation and stakeholder authorization.
+This is not a Last Mile Health system and does not provide clinical decision support. Real use requires approved use cases and source collections, official API contracts, institutional identity integration, security/privacy review, accountable clinical governance, independent evaluation and stakeholder authorization.

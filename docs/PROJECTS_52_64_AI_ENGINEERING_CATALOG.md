@@ -2,7 +2,7 @@
 
 **Purpose:** extend the existing Digital Health AI & Engineering Portfolio with a focused engineering track covering clinical-language model adaptation, Ethiopian speech technologies, multimodal data engineering, evaluation, deployment, safety, sovereign AI and interoperability.
 
-**Status convention:** all 13 projects are registered as design baselines in this commit. This is not evidence that model fine-tuning, ASR/TTS training, GPU serving, clinical validation, national deployment or government collaboration has occurred. Each project README defines its first implementation increments and acceptance evidence.
+**Status convention:** the 13 projects were initially registered as design baselines and have since advanced to executable software baselines described in the implementation update below. This does not establish model fine-tuning, ASR/TTS training, GPU serving, clinical validation, national deployment or government collaboration.
 
 ## Programme architecture
 
@@ -38,7 +38,7 @@ flowchart LR
 
 **Directory:** [`project_52_clinical_llm_finetune/`](../project_52_clinical_llm_finetune/README.md)  
 **Scope:** Open-weight model selection, reproducible LoRA/QLoRA experiments, optional DPO research track, prompt/data governance, terminology-aware task evaluation and clinician-feedback workflow.  
-**Initial status:** Design baseline registered; implementation pending.  
+**Implementation status:** Experiment planning and local-only architecture-aware SFT/LoRA/QLoRA entry point implemented; no training run claimed.  
 **Acceptance:** Model/adapter provenance; frozen train/validation/test split; leakage checks; baseline vs adapted comparison; resource/VRAM log; model card; rollback; clinician review protocol.  
 **Claim boundary:** Fine-tuned a named model only after an actual run, with base revision, dataset provenance, hyperparameters, measured evaluation and independent review. Never imply clinical reasoning or safe diagnosis from benchmark scores.
 
@@ -46,7 +46,7 @@ flowchart LR
 
 **Directory:** [`project_53_ethiopian_asr_finetune/`](../project_53_ethiopian_asr_finetune/README.md)  
 **Scope:** Audio dataset governance, speech preprocessing, language/dialect metadata, Whisper/SeamlessM4T/MMS adapter experiments, code-switch-aware transcription and WER/CER evaluation.  
-**Initial status:** Design baseline registered; implementation pending.  
+**Implementation status:** Permission-aware metadata, speaker splits and baseline tooling implemented; no real data or training run claimed.  
 **Acceptance:** Consent/licence register; speaker-disjoint splits; sampling/normalization audit; WER/CER by language, dialect and condition; code-switch slices; human adjudication; model card.  
 **Claim boundary:** Report fine-tuning only after training and held-out evaluation. Native-speaker review is not equivalent to a representative speech corpus or independent linguistic certification.
 
@@ -54,7 +54,7 @@ flowchart LR
 
 **Directory:** [`project_54_ethiopian_tts_finetune/`](../project_54_ethiopian_tts_finetune/README.md)  
 **Scope:** Text/audio alignment, pronunciation lexicons, speaker consent, VITS/XTTS experiment boundary, synthesis quality, intelligibility and streaming-ready inference interface.  
-**Initial status:** Design baseline registered; implementation pending.  
+**Implementation status:** Local synthesis adapter and voice consent gates implemented; no training or audio generation benchmark claimed.  
 **Acceptance:** Speaker consent and withdrawal; text normalization; held-out speakers; intelligibility and pronunciation review; latency/RTF; artifact and voice-safety checks.  
 **Claim boundary:** Claim fine-tuning only with training logs, consent evidence, held-out evaluation and listener review. Streaming optimization needs measured end-to-end latency.
 

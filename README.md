@@ -103,14 +103,14 @@ A 13-project engineering extension with executable software baselines. Each proj
 - **[Project 56 — Health AI Multimodal Data Engineering Pipeline](project_56_health_ml_data_pipeline/README.md)** — Permission/provenance manifest, duplicate detection and speaker-disjoint splits.
 - **[Project 57 — Clinical AI Evaluation & Regression Harness](project_57_clinical_eval_harness/README.md)** — Cross-task safety/grounding regression; clinical accuracy not computed.
 - **[Project 58 — AI Model Serving, MLOps & Deployment Operations Lab](project_58_model_deploy_ops/README.md)** — Local artifact checks, readiness API and hardened deployment examples; no inference backend claimed.
-- **[Project 59 — HEP Assist-Style API & Application Orchestration Reference](project_59_hep_assist_api_orchestration/README.md)** — Source-gated FastAPI orchestration, abstention and request replay checks.
+- **[Project 59 — HEP Assist-Style API & Application Orchestration Reference](project_59_hep_assist_api_orchestration/README.md)** — Role-scoped FastAPI orchestration, retrieved-document injection checks, citation gating, SQLite metadata audit and bounded request replay.
 - **[Project 60 — Amharic & Afaan Oromoo Health Terminology Normalization Workbench](project_60_medical_terminology_normalizer/README.md)** — Unicode normalization, exact/ambiguous/unmapped handling and review gates.
 - **[Project 61 — Sovereign AI Deployment & Government Readiness Blueprint](project_61_sovereign_ai_eaii_moh/README.md)** — Fail-closed deployment-control checklist; no government deployment claimed.
 - **[Project 62 — Clinical QA, Safety Guardrails & Human Oversight Test Lab](project_62_safety_guardrails_clinical_qa/README.md)** — Pattern-based safety routing and citation abstention; not clinically validated.
 - **[Project 63 — Low-Resource Ethiopian Speech Benchmark & Research Toolkit](project_63_low_resource_speech_benchmarks/README.md)** — Language/dialect/condition WER/CER slices over synthetic text; no audio model result.
 - **[Project 64 — eCHIS Interoperability Adapter & Contract Test Lab](project_64_echis_integration/README.md)** — Synthetic versioned event contract, idempotency and validation; no official endpoint.
 
-**Status:** source modules, deterministic fixtures and test suites are now present for Projects 52–64. GitHub Actions verification is being added to the CI matrix. Actual LLM/ASR/TTS training, representative audio/text corpora, full streaming inference, GPU serving, clinical reference-standard evaluation and authorized government/health-system integrations remain gated. Existing Projects 01–51 are retained.
+**Status:** source modules, deterministic fixtures and project-level tests are present for Projects 52–64. GitHub Actions now runs their tests and benchmark reports in the main CI pipeline. Actual LLM/ASR/TTS training, representative audio/text corpora, full streaming inference, GPU serving, clinical reference-standard evaluation and authorized government/health-system integrations remain gated. Existing Projects 01–51 are retained.
 
 
 
