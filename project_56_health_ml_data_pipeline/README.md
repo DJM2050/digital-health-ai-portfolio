@@ -4,7 +4,8 @@
 
 ## Implemented
 
-- Required provenance, source permission, licence reference, rights status, consent status, annotation status, modality, language and content digest checks.\n- Supervised-training readiness is withheld when annotation review is incomplete.
+- Required provenance, source permission, licence reference, rights status, consent status, annotation status, modality, language and content digest checks.
+- Supervised-training readiness is withheld when annotation review is incomplete.
 - Duplicate record and duplicate-content detection.
 - Speaker-grouped SHA-256 holdout split to reduce speaker leakage, with deterministic small-corpus fallback and minimum independent-group checks.
 - Manifest digest and machine-readable report.
