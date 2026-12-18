@@ -145,7 +145,13 @@ def verify_bundle(bundle_path:str)->dict:
             if name in sums:raise ValueError("duplicate checksum index entry")
             sums[name]=digest
         for name,digest in expected.items():
-            actual=hashlib.sha256(archive.extractfile(name).read()).hexdigest()
+            stream=archive.extractfile(name)
+            if stream is None:raise ValueError(f"bundle content is unreadable: {name}")
+            hasher=hashlib.sha256()
+            with stream:
+                for chunk in iter(lambda:stream.read(1024*1024),b""):
+                    hasher.update(chunk)
+            actual=hasher.hexdigest()
             if actual!=digest or sums.get(name)!=digest:raise ValueError(f"bundle content checksum mismatch: {name}")
         if set(sums)!=set(expected)|{"bundle-manifest.json"}:raise ValueError("checksum index has missing or extra entries")
         if sums.get("bundle-manifest.json")!=hashlib.sha256(manifest_bytes).hexdigest():
