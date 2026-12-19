@@ -1,5 +1,7 @@
 # Digital Health, AI & Engineering Leadership Portfolio
 
+<p align="center"><img src="assets/digital-health-banner.svg" alt="Digital Health AI and interoperability engineering portfolio banner" width="100%"/></p>
+
 **Dereje Mitiku Jara | Technology Strategy, Digital Health, AI/ML & Engineering Leadership**
 
 A practical engineering and leadership evidence portfolio connecting digital-health architecture, AI/ML, data science, interoperability, offline-first mobile engineering, platform operations, software assurance and Ethiopia health-system experience.
