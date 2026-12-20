@@ -14,6 +14,13 @@ The portfolio is designed to demonstrate how an AI-enabled frontline health appl
 
 > **Evidence before claims.** This repository distinguishes professional experience from runnable portfolio demonstrations and planned capabilities. Passing automated tests does not establish clinical safety, field readiness, production deployment or health impact.
 
+
+## Digital health safety & interoperability architecture
+
+<p align="center"><img src="assets/diagrams/digital-health-safe-interoperability.svg" alt="Offline-first frontline health workflow with encrypted local persistence, sync reconciliation, eCHIS, DHIS2, FHIR and HL7 interoperability, evidence-grounded AI services and human clinical oversight" width="100%"/></p>
+
+The reference design makes offline operation, interoperability boundaries, privacy controls and human decision authority explicit. AI outputs are advisory; clinical decisions remain with authorized health workers and clinicians. Synthetic demonstrations do not establish clinical validation, regulatory approval or field deployment.
+
 ## Executive snapshot
 
 | Capability area | Evidence in this repository |
