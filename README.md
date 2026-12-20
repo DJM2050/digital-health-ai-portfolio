@@ -1,5 +1,9 @@
 # Digital Health, AI & Engineering Leadership Portfolio
 
+
+> **BARI Technologies** · *Technology That Moves Business Forward.*  
+> This is BARI Technologies' digital-health engineering showcase. It remains a distinct sector portfolio with its own clinical-safety, interoperability and evidence boundaries; the corporate master brand and shared design standards are maintained in the [BARI Technologies AI/ML portfolio](https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0).
+
 <p align="center"><img src="assets/digital-health-banner.svg" alt="Digital Health AI and interoperability engineering portfolio banner" width="100%"/></p>
 
 **Dereje Mitiku Jara | Technology Strategy, Digital Health, AI/ML & Engineering Leadership**
