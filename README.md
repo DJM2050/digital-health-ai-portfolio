@@ -1,5 +1,9 @@
 # Digital Health, AI & Engineering Leadership Portfolio
 
+
+> **BARI Technologies** · *Technology That Moves Business Forward.*  
+> This is BARI Technologies' digital-health engineering showcase. It remains a distinct sector portfolio with its own clinical-safety, interoperability and evidence boundaries; the corporate master brand and shared design standards are maintained in the [BARI Technologies AI/ML portfolio](https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0).
+
 <p align="center"><img src="assets/digital-health-banner.svg" alt="Digital Health AI and interoperability engineering portfolio banner" width="100%"/></p>
 
 **Dereje Mitiku Jara | Technology Strategy, Digital Health, AI/ML & Engineering Leadership**
@@ -9,6 +13,13 @@ A practical engineering and leadership evidence portfolio connecting digital-hea
 The portfolio is designed to demonstrate how an AI-enabled frontline health application can be designed, built, integrated, tested, governed and operated in low-connectivity environments. It combines professional experience evidence with independently inspectable software demonstrations.
 
 > **Evidence before claims.** This repository distinguishes professional experience from runnable portfolio demonstrations and planned capabilities. Passing automated tests does not establish clinical safety, field readiness, production deployment or health impact.
+
+
+## Digital health safety & interoperability architecture
+
+<p align="center"><img src="assets/diagrams/digital-health-safe-interoperability.svg" alt="Offline-first frontline health workflow with encrypted local persistence, sync reconciliation, eCHIS, DHIS2, FHIR and HL7 interoperability, evidence-grounded AI services and human clinical oversight" width="100%"/></p>
+
+The reference design makes offline operation, interoperability boundaries, privacy controls and human decision authority explicit. AI outputs are advisory; clinical decisions remain with authorized health workers and clinicians. Synthetic demonstrations do not establish clinical validation, regulatory approval or field deployment.
 
 ## Executive snapshot
 
